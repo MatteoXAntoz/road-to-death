@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="1_ic"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_tuer_zug.glb" id="2_mesh"]
+
+[sub_resource type="BoxShape3D" id="box_door"]
+size = Vector3(0.92, 2.08, 0.10)
+
+[sub_resource type="BoxShape3D" id="box_int"]
+size = Vector3(1.15, 2.15, 0.85)
+
+[node name="Door" type="Node3D"]
+
+[node name="Hinge" type="Node3D" parent="."]
+
+[node name="Body" type="StaticBody3D" parent="Hinge"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="Hinge/Body" instance=ExtResource("2_mesh")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.04, 0)
+shape = SubResource("box_door")
+
+[node name="Interactable" type="Area3D" parent="Hinge/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.04, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_ic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/Body/Interactable"]
+shape = SubResource("box_int")

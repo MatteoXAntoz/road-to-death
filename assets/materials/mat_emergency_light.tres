@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "mat_emergency_light"
+albedo_color = Color(0.75, 0.20, 0.12, 1)
+emission_enabled = true
+emission = Color(0.92, 0.24, 0.12, 1)
+emission_energy_multiplier = 2.4
+roughness = 0.3

@@ -1,0 +1,870 @@
+[gd_scene load_steps=85 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_01_controller.gd" id="1_lvl"]
+[ext_resource type="Script" path="res://scripts/core/perspective_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://scripts/core/character_switch_manager.gd" id="3_sw"]
+[ext_resource type="Script" path="res://scripts/core/cutscene_player.gd" id="4_cp"]
+[ext_resource type="Script" path="res://scripts/core/objective_manager.gd" id="5_om"]
+[ext_resource type="Script" path="res://scripts/core/vehicle_train_controller.gd" id="6_tr"]
+[ext_resource type="PackedScene" path="res://scenes/characters/character_base.tscn" id="7_cbase"]
+[ext_resource type="PackedScene" path="res://scenes/zombies/zombie_base.tscn" id="8_zbase"]
+[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="9_door"]
+[ext_resource type="PackedScene" path="res://scenes/props/door_side.tscn" id="10_dside"]
+[ext_resource type="PackedScene" path="res://scenes/props/barricade_prop.tscn" id="11_bar"]
+[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="12_pick"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="13_int"]
+[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_002_marek.glb" id="14_marek_m"]
+[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_003_lena.glb" id="15_lena_m"]
+[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_001_elias.glb" id="16_elias_m"]
+[ext_resource type="PackedScene" path="res://assets/models/zom/ast_zom_007_fahrgast.glb" id="17_zp_m"]
+[ext_resource type="PackedScene" path="res://assets/models/zom/ast_zom_006_gleisarbeiter.glb" id="18_zw_m"]
+[ext_resource type="PackedScene" path="res://assets/models/wpn/ast_wpn_007_taschenlampe.glb" id="19_fl_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_010_vierkant.glb" id="20_key_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_010_schraubenschluessel.glb" id="21_wr_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_011_handy.glb" id="22_ph_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_011_funkgeraet.glb" id="23_rad_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_002_gepaeckwagen.glb" id="24_cart_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_kinderwagen.glb" id="25_str_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_bremsklotz.glb" id="26_chk_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_gitter.glb" id="27_gr_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_weiche.glb" id="28_sw_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_handbremse.glb" id="29_hb_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_kupplung.glb" id="30_cpl_m"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="31_trn_ext"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_cockpit.glb" id="32_cab"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_hell.glb" id="33_wag_h"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_dunkel.glb" id="34_wag_d"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_tunnelportal.glb" id="35_portal"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_tunnel_bogen.glb" id="36_arch"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_gleis.glb" id="37_track"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_oberleitung.glb" id="38_cat"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_signal.glb" id="39_sig"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_prellbock.glb" id="40_buf"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_baum_dunkel.glb" id="41_tree"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_seitengang.glb" id="42_sidep"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_wartungsschacht.glb" id="43_shaft"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_bag/vintage_suitcase_1k.gltf" id="44_ph_bag"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_crate/wooden_crate_01_1k.gltf" id="45_ph_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_barrel/Barrel_01_1k.gltf" id="46_ph_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_lantern/Lantern_01_1k.gltf" id="47_ph_lan"]
+[ext_resource type="Material" path="res://assets/materials/mat_tunnel_gravel.tres" id="48_grav"]
+[ext_resource type="Material" path="res://assets/materials/mat_wet_asphalt.tres" id="49_asph"]
+[ext_resource type="Material" path="res://assets/materials/mat_skyline.tres" id="50_sky"]
+[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_002_marek.tres" id="51_d_marek"]
+[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_003_lena.tres" id="52_d_lena"]
+[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_001_elias.tres" id="53_d_elias"]
+[ext_resource type="Resource" path="res://assets/data/zombies/ast_zom_007_fahrgast.tres" id="54_d_zp"]
+[ext_resource type="Resource" path="res://assets/data/zombies/ast_zom_006_gleisarbeiter.tres" id="55_d_zw"]
+
+[sub_resource type="Environment" id="env_l01"]
+background_mode = 1
+background_color = Color(0.055, 0.068, 0.088, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.20, 0.24, 0.30, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.14
+fog_enabled = true
+fog_light_color = Color(0.13, 0.16, 0.21, 1)
+fog_density = 0.022
+adjustment_enabled = true
+adjustment_saturation = 0.72
+
+[sub_resource type="NavigationMesh" id="navmesh_l01"]
+agent_radius = 0.34
+agent_height = 1.75
+
+[sub_resource type="BoxShape3D" id="floor_col"]
+size = Vector3(60, 0.4, 150)
+
+[sub_resource type="PlaneMesh" id="floor_mesh"]
+size = Vector2(60, 150)
+
+[sub_resource type="PlaneMesh" id="walkway_mesh"]
+size = Vector2(1.4, 62)
+
+[sub_resource type="PlaneMesh" id="skyline_mesh"]
+size = Vector2(96, 44)
+
+[sub_resource type="BoxShape3D" id="cab_floor_col"]
+size = Vector3(2.84, 0.16, 14.6)
+
+[sub_resource type="BoxShape3D" id="dark_floor_col"]
+size = Vector3(2.84, 0.16, 11.0)
+
+[sub_resource type="BoxShape3D" id="wall_right_col"]
+size = Vector3(0.14, 2.35, 14.6)
+
+[sub_resource type="BoxShape3D" id="wall_left_front_col"]
+size = Vector3(0.14, 2.35, 11.0)
+
+[sub_resource type="BoxShape3D" id="wall_left_rear_col"]
+size = Vector3(0.14, 2.35, 2.4)
+
+[sub_resource type="BoxShape3D" id="wall_dark_side_col"]
+size = Vector3(0.14, 2.35, 11.0)
+
+[sub_resource type="BoxShape3D" id="wall_nose_col"]
+size = Vector3(2.90, 2.35, 0.35)
+
+[sub_resource type="BoxShape3D" id="bulk_side_col"]
+size = Vector3(0.96, 2.35, 0.14)
+
+[sub_resource type="BoxShape3D" id="step_ramp_col"]
+size = Vector3(0.65, 0.14, 1.15)
+
+[sub_resource type="BoxShape3D" id="tun_wall_col"]
+size = Vector3(0.45, 5.0, 62.0)
+
+[sub_resource type="BoxShape3D" id="shaft_wall_col"]
+size = Vector3(0.35, 3.6, 8.2)
+
+[sub_resource type="BoxShape3D" id="shaft_back_col"]
+size = Vector3(4.2, 4.0, 0.4)
+
+[sub_resource type="BoxShape3D" id="grate_col"]
+size = Vector3(1.65, 2.25, 0.14)
+
+[sub_resource type="BoxShape3D" id="int_zone"]
+size = Vector3(1.8, 1.8, 1.8)
+
+[sub_resource type="BoxShape3D" id="int_zone_sm"]
+size = Vector3(1.3, 1.8, 1.3)
+
+[sub_resource type="BoxShape3D" id="ambush_zone"]
+size = Vector3(2.4, 2.2, 4.2)
+
+[sub_resource type="ParticleProcessMaterial" id="rain_mat"]
+emission_shape = 3
+emission_box_extents = Vector3(16, 1, 28)
+direction = Vector3(0, -1, 0)
+spread = 4.0
+initial_velocity_min = 13.0
+initial_velocity_max = 17.0
+
+[sub_resource type="BoxMesh" id="rain_drop"]
+size = Vector3(0.016, 0.46, 0.016)
+
+[sub_resource type="ParticleProcessMaterial" id="win_rain_mat"]
+emission_shape = 3
+emission_box_extents = Vector3(0.3, 0.4, 0.7)
+direction = Vector3(0.35, -1, 0)
+spread = 8.0
+initial_velocity_min = 6.0
+initial_velocity_max = 9.0
+
+[sub_resource type="ParticleProcessMaterial" id="exp_mat"]
+direction = Vector3(0, 1, 0)
+spread = 65.0
+initial_velocity_min = 7.0
+initial_velocity_max = 20.0
+
+[sub_resource type="SphereMesh" id="exp_puff"]
+radius = 1.6
+height = 3.2
+
+[sub_resource type="ParticleProcessMaterial" id="spark_mat"]
+direction = Vector3(0, 0.4, 1)
+spread = 35.0
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+
+[sub_resource type="BoxMesh" id="spark_mesh"]
+size = Vector3(0.04, 0.04, 0.12)
+
+[node name="Level01ZugTunnel" type="Node3D"]
+script = ExtResource("1_lvl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_l01")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.454, 0.454, 0, 0.707, 0.707, -0.642, -0.541, 0.541, 14, 24, 38)
+light_color = Color(0.56, 0.66, 0.80, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="PerspectiveRig" type="Node3D" parent="."]
+script = ExtResource("2_rig")
+
+[node name="CharacterSwitchManager" type="Node" parent="."]
+script = ExtResource("3_sw")
+
+[node name="CutscenePlayer" type="Node" parent="."]
+script = ExtResource("4_cp")
+perspective_rig_path = NodePath("../PerspectiveRig")
+markers_root_path = NodePath("../CutsceneMarkers")
+
+[node name="ObjectiveManager" type="Node" parent="."]
+script = ExtResource("5_om")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh_l01")
+
+[node name="TunnelFloor" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/TunnelFloor"]
+shape = SubResource("floor_col")
+
+[node name="BallastVisual" type="MeshInstance3D" parent="NavigationRegion3D/TunnelFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("floor_mesh")
+surface_material_override/0 = ExtResource("48_grav")
+
+[node name="WalkwayLeft" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.02, -13)
+mesh = SubResource("walkway_mesh")
+surface_material_override/0 = ExtResource("49_asph")
+
+[node name="WalkwayRight" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.02, -13)
+mesh = SubResource("walkway_mesh")
+surface_material_override/0 = ExtResource("49_asph")
+
+[node name="TunnelWorld" type="Node3D" parent="."]
+
+[node name="IntroExteriorTrain" parent="TunnelWorld" instance=ExtResource("31_trn_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 44)
+
+[node name="TunnelPortal" parent="TunnelWorld" instance=ExtResource("35_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
+
+[node name="Arch1" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
+[node name="Arch2" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="Arch3" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Arch4" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Arch5" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="Arch6" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+
+[node name="Arch7" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -34)
+
+[node name="Arch8" parent="TunnelWorld" instance=ExtResource("36_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+
+[node name="TunnelWallLeftCol" type="StaticBody3D" parent="TunnelWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 2.5, -13)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/TunnelWallLeftCol"]
+shape = SubResource("tun_wall_col")
+
+[node name="TunnelWallRightCol" type="StaticBody3D" parent="TunnelWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 2.5, -4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/TunnelWallRightCol"]
+shape = SubResource("tun_wall_col")
+
+[node name="TrackExt1" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 46)
+
+[node name="TrackExt2" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38)
+
+[node name="TrackExt3" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="TrackExt4" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)
+
+[node name="Track1" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
+[node name="Track2" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="Track3" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Track4" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Track5" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="Track6" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+
+[node name="Track7" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -34)
+
+[node name="Track8" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+
+[node name="SidingTrack" parent="TunnelWorld" instance=ExtResource("37_track")]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 3.3, 0, -32.5)
+
+[node name="Catenary1" parent="TunnelWorld" instance=ExtResource("38_cat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 22)
+
+[node name="Catenary2" parent="TunnelWorld" instance=ExtResource("38_cat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 34)
+
+[node name="Catenary3" parent="TunnelWorld" instance=ExtResource("38_cat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 46)
+
+[node name="RailSignal" parent="TunnelWorld" instance=ExtResource("39_sig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 20.5)
+
+[node name="BufferStop" parent="TunnelWorld" instance=ExtResource("40_buf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45.5)
+
+[node name="Tree1" parent="TunnelWorld" instance=ExtResource("41_tree")]
+transform = Transform3D(1.1, 0, 0, 0, 1.2, 0, 0, 0, 1.1, -9.5, 0, 24)
+
+[node name="Tree2" parent="TunnelWorld" instance=ExtResource("41_tree")]
+transform = Transform3D(1.3, 0, 0, 0, 1.4, 0, 0, 0, 1.3, -12.5, 0, 33)
+
+[node name="Tree3" parent="TunnelWorld" instance=ExtResource("41_tree")]
+transform = Transform3D(1.0, 0, 0, 0, 1.1, 0, 0, 0, 1.0, -8.5, 0, 42)
+
+[node name="Tree4" parent="TunnelWorld" instance=ExtResource("41_tree")]
+transform = Transform3D(1.2, 0, 0, 0, 1.3, 0, 0, 0, 1.2, 9.2, 0, 26)
+
+[node name="Tree5" parent="TunnelWorld" instance=ExtResource("41_tree")]
+transform = Transform3D(1.1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 11.8, 0, 37)
+
+[node name="Tree6" parent="TunnelWorld" instance=ExtResource("41_tree")]
+transform = Transform3D(1.25, 0, 0, 0, 1.35, 0, 0, 0, 1.25, 8.8, 0, 47)
+
+[node name="SkylineBackdrop" type="MeshInstance3D" parent="TunnelWorld"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 20, 62)
+mesh = SubResource("skyline_mesh")
+surface_material_override/0 = ExtResource("50_sky")
+
+[node name="SidePassage" parent="TunnelWorld" instance=ExtResource("42_sidep")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -34.5)
+
+[node name="MaintenanceShaft" parent="TunnelWorld" instance=ExtResource("43_shaft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -39.5)
+
+[node name="ShaftWallL" type="StaticBody3D" parent="TunnelWorld/MaintenanceShaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.8, -4.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceShaft/ShaftWallL"]
+shape = SubResource("shaft_wall_col")
+
+[node name="ShaftWallR" type="StaticBody3D" parent="TunnelWorld/MaintenanceShaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.8, -4.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceShaft/ShaftWallR"]
+shape = SubResource("shaft_wall_col")
+
+[node name="ShaftBackCol" type="StaticBody3D" parent="TunnelWorld/MaintenanceShaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -8.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceShaft/ShaftBackCol"]
+shape = SubResource("shaft_back_col")
+
+[node name="PHCrate1" parent="TunnelWorld" instance=ExtResource("45_ph_crate")]
+transform = Transform3D(0.9, 0, 0.2, 0, 0.9, 0, -0.2, 0, 0.9, -2.9, 0.02, -26.5)
+
+[node name="PHBarrel1" parent="TunnelWorld" instance=ExtResource("46_ph_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.02, -28.0)
+
+[node name="PHBarrel2" parent="TunnelWorld" instance=ExtResource("46_ph_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.02, -21.0)
+
+[node name="PHLantern1" parent="TunnelWorld" instance=ExtResource("47_ph_lan")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -2.9, 0.72, -26.5)
+
+[node name="SwitchLever" parent="TunnelWorld" instance=ExtResource("28_sw_m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.02, -24.5)
+
+[node name="Interactable" type="Area3D" parent="TunnelWorld/SwitchLever"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_switch"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/SwitchLever/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="RollZone" type="Node3D" parent="TunnelWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.9, -22.5)
+
+[node name="Interactable" type="Area3D" parent="TunnelWorld/RollZone"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_roll_wagon"
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/RollZone/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="ChockZone" type="Node3D" parent="TunnelWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.04, -31.8)
+
+[node name="Model" parent="TunnelWorld/ChockZone" instance=ExtResource("26_chk_m")]
+
+[node name="Interactable" type="Area3D" parent="TunnelWorld/ChockZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_chock"
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/ChockZone/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="MaintenanceGrate" type="Node3D" parent="TunnelWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.0, -39.5)
+
+[node name="Hinge" type="Node3D" parent="TunnelWorld/MaintenanceGrate"]
+
+[node name="Body" type="StaticBody3D" parent="TunnelWorld/MaintenanceGrate/Hinge"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="TunnelWorld/MaintenanceGrate/Hinge/Body" instance=ExtResource("27_gr_m")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceGrate/Hinge/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.12, 0)
+shape = SubResource("grate_col")
+
+[node name="Interactable" type="Area3D" parent="TunnelWorld/MaintenanceGrate/Hinge/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.12, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_grate"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceGrate/Hinge/Body/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="TrainRig" type="Node3D" parent="."]
+script = ExtResource("6_tr")
+rear_wagon_path = NodePath("RearWagon")
+switch_lever_path = NodePath("../TunnelWorld/SwitchLever")
+handbrake_wheel_path = NodePath("RearWagon/HandbrakeMount/Model")
+
+[node name="CockpitVisual" parent="TrainRig" instance=ExtResource("32_cab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -6.5)
+
+[node name="WagonBrightVisual" parent="TrainRig" instance=ExtResource("33_wag_h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1.0)
+
+[node name="FrontCarCollision" type="StaticBody3D" parent="TrainRig"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -2.8)
+shape = SubResource("cab_floor_col")
+
+[node name="WallRightCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.52, -2.8)
+shape = SubResource("wall_right_col")
+
+[node name="WallLeftFrontCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.52, -4.55)
+shape = SubResource("wall_left_front_col")
+
+[node name="WallLeftRearCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.52, 3.30)
+shape = SubResource("wall_left_rear_col")
+
+[node name="NoseFrontCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, -10.0)
+shape = SubResource("wall_nose_col")
+
+[node name="CabBulkL" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.52, -6.5)
+shape = SubResource("bulk_side_col")
+
+[node name="CabBulkR" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.52, -6.5)
+shape = SubResource("bulk_side_col")
+
+[node name="RearBulkL" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.52, 4.5)
+shape = SubResource("bulk_side_col")
+
+[node name="RearBulkR" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.52, 4.5)
+shape = SubResource("bulk_side_col")
+
+[node name="SideExitStepRamp" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
+transform = Transform3D(0.92, -0.39, 0, 0.39, 0.92, 0, 0, 0, 1, -1.72, 0.14, 1.50)
+shape = SubResource("step_ramp_col")
+
+[node name="DoorCab" parent="TrainRig" instance=ExtResource("9_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.35, -6.5)
+
+[node name="DoorRear" parent="TrainRig" instance=ExtResource("9_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.35, 4.5)
+
+[node name="DoorSide" parent="TrainRig" instance=ExtResource("10_dside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.42, 0.35, 2.02)
+
+[node name="RadioPanel" type="Node3D" parent="TrainRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.24, -9.15)
+
+[node name="Model" parent="TrainRig/RadioPanel" instance=ExtResource("23_rad_m")]
+
+[node name="Interactable" type="Area3D" parent="TrainRig/RadioPanel"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_radio"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/RadioPanel/Interactable"]
+shape = SubResource("int_zone_sm")
+
+[node name="ThrottleLever" type="Node3D" parent="TrainRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.24, -9.15)
+
+[node name="Interactable" type="Area3D" parent="TrainRig/ThrottleLever"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_drive_train"
+blocked_reason_key = "err_need_brake"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/ThrottleLever/Interactable"]
+shape = SubResource("int_zone_sm")
+
+[node name="PhoneDropZone" type="Node3D" parent="TrainRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.90, 3.1)
+
+[node name="PlacedPhoneModel" parent="TrainRig/PhoneDropZone" instance=ExtResource("22_ph_m")]
+visible = false
+
+[node name="AlarmLight" type="OmniLight3D" parent="TrainRig/PhoneDropZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+visible = false
+light_color = Color(0.95, 0.55, 0.22, 1)
+light_energy = 2.2
+omni_range = 6.0
+
+[node name="Interactable" type="Area3D" parent="TrainRig/PhoneDropZone"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_place_phone"
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/PhoneDropZone/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="CouplerMount" type="Node3D" parent="TrainRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.55, 4.5)
+
+[node name="Model" parent="TrainRig/CouplerMount" instance=ExtResource("30_cpl_m")]
+
+[node name="Interactable" type="Area3D" parent="TrainRig/CouplerMount"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_coupler"
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/CouplerMount/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="Pickups" type="Node3D" parent="TrainRig"]
+
+[node name="FlashlightPickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.24, -9.05)
+
+[node name="Model" parent="TrainRig/Pickups/FlashlightPickup" instance=ExtResource("19_fl_m")]
+
+[node name="SquareKeyPickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.24, -9.05)
+
+[node name="Model" parent="TrainRig/Pickups/SquareKeyPickup" instance=ExtResource("20_key_m")]
+
+[node name="WrenchPickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.96, 0.35)
+
+[node name="Model" parent="TrainRig/Pickups/WrenchPickup" instance=ExtResource("21_wr_m")]
+
+[node name="PhonePickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.94, -0.45)
+
+[node name="Model" parent="TrainRig/Pickups/PhonePickup" instance=ExtResource("22_ph_m")]
+
+[node name="EmergencyLights" type="Node3D" parent="TrainRig"]
+
+[node name="ELCab" type="OmniLight3D" parent="TrainRig/EmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, -8.2)
+light_color = Color(0.92, 0.28, 0.18, 1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="ELWagon1" type="OmniLight3D" parent="TrainRig/EmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, -1.0)
+light_color = Color(0.90, 0.32, 0.20, 1)
+light_energy = 1.85
+omni_range = 10.0
+
+[node name="ELWagon1Rear" type="OmniLight3D" parent="TrainRig/EmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, 3.2)
+light_color = Color(0.88, 0.30, 0.18, 1)
+light_energy = 1.5
+omni_range = 8.0
+
+[node name="DroppedFlashlightLight" type="SpotLight3D" parent="TrainRig"]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 0.12, 0.50, -7.4)
+visible = false
+light_color = Color(0.96, 0.88, 0.72, 1)
+light_energy = 4.6
+spot_range = 14.0
+
+[node name="BrakeSparks" type="GPUParticles3D" parent="TrainRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.35, -7.0)
+emitting = false
+one_shot = true
+amount = 64
+lifetime = 0.8
+process_material = SubResource("spark_mat")
+draw_pass_1 = SubResource("spark_mesh")
+
+[node name="RearWagon" type="Node3D" parent="TrainRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 10.0)
+
+[node name="DarkCarVisual" parent="TrainRig/RearWagon" instance=ExtResource("34_wag_d")]
+
+[node name="DarkCarCollision" type="StaticBody3D" parent="TrainRig/RearWagon"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+shape = SubResource("dark_floor_col")
+
+[node name="WallLCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.18, 0)
+shape = SubResource("wall_dark_side_col")
+
+[node name="WallRCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.18, 0)
+shape = SubResource("wall_dark_side_col")
+
+[node name="BackEndCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 5.5)
+shape = SubResource("wall_nose_col")
+
+[node name="PHSuitcaseTumbled" parent="TrainRig/RearWagon" instance=ExtResource("44_ph_bag")]
+transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, -0.25, 0.0, -1.2)
+
+[node name="PHCrateDark" parent="TrainRig/RearWagon" instance=ExtResource("45_ph_crate")]
+transform = Transform3D(0.55, 0, -0.18, 0, 0.55, 0, 0.18, 0, 0.55, 0.38, 0.0, 0.6)
+
+[node name="BrokenWindowRain" type="GPUParticles3D" parent="TrainRig/RearWagon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.65, 0.4)
+amount = 75
+lifetime = 0.7
+process_material = SubResource("win_rain_mat")
+draw_pass_1 = SubResource("rain_drop")
+
+[node name="DarkWagonAmbushTrigger" type="Area3D" parent="TrainRig/RearWagon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkWagonAmbushTrigger"]
+shape = SubResource("ambush_zone")
+
+[node name="HandbrakeMount" type="Node3D" parent="TrainRig/RearWagon"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.48, 0.85, -3.5)
+
+[node name="Model" parent="TrainRig/RearWagon/HandbrakeMount" instance=ExtResource("29_hb_m")]
+
+[node name="Interactable" type="Area3D" parent="TrainRig/RearWagon/HandbrakeMount"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_handbrake"
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/RearWagon/HandbrakeMount/Interactable"]
+shape = SubResource("int_zone")
+
+[node name="Characters" type="Node3D" parent="."]
+
+[node name="Marek" parent="Characters" instance=ExtResource("7_cbase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, -8.2)
+char_data = ExtResource("51_d_marek")
+is_player_controlled = true
+
+[node name="Model" parent="Characters/Marek" instance=ExtResource("14_marek_m")]
+
+[node name="Lena" parent="Characters" instance=ExtResource("7_cbase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.36, -1.6)
+char_data = ExtResource("52_d_lena")
+
+[node name="Model" parent="Characters/Lena" instance=ExtResource("15_lena_m")]
+
+[node name="Interactable" type="Area3D" parent="Characters/Lena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_talk_lena"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Characters/Lena/Interactable"]
+shape = SubResource("int_zone_sm")
+
+[node name="Elias" parent="Characters" instance=ExtResource("7_cbase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.02, -45.2)
+visible = false
+char_data = ExtResource("53_d_elias")
+
+[node name="Model" parent="Characters/Elias" instance=ExtResource("16_elias_m")]
+
+[node name="Interactable" type="Area3D" parent="Characters/Elias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("13_int")
+prompt_key = "prompt_talk_elias"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Characters/Elias/Interactable"]
+shape = SubResource("int_zone_sm")
+
+[node name="Zombies" type="Node3D" parent="."]
+
+[node name="ZombiePassenger" parent="Zombies" instance=ExtResource("8_zbase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.36, 12.2)
+zombie_data = ExtResource("54_d_zp")
+zombie_id = "AST-ZOM-007"
+
+[node name="Model" parent="Zombies/ZombiePassenger" instance=ExtResource("17_zp_m")]
+
+[node name="ZombieWorker1" parent="Zombies" instance=ExtResource("8_zbase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.02, -25.5)
+visible = false
+zombie_data = ExtResource("55_d_zw")
+zombie_id = "AST-ZOM-006"
+
+[node name="Model" parent="Zombies/ZombieWorker1" instance=ExtResource("18_zw_m")]
+
+[node name="ZombieWorker2" parent="Zombies" instance=ExtResource("8_zbase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.02, -20.0)
+visible = false
+zombie_data = ExtResource("55_d_zw")
+zombie_id = "AST-ZOM-006"
+
+[node name="Model" parent="Zombies/ZombieWorker2" instance=ExtResource("18_zw_m")]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="LuggageCart" parent="Props" instance=ExtResource("11_bar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.15, 0.35, 2.15)
+
+[node name="Model" parent="Props/LuggageCart" instance=ExtResource("24_cart_m")]
+
+[node name="SuitcaseA" parent="Props" instance=ExtResource("11_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.35, -4.3)
+
+[node name="Model" parent="Props/SuitcaseA" instance=ExtResource("44_ph_bag")]
+
+[node name="Stroller" parent="Props" instance=ExtResource("11_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.35, -3.2)
+
+[node name="Model" parent="Props/Stroller" instance=ExtResource("25_str_m")]
+
+[node name="TunnelLights" type="Node3D" parent="."]
+
+[node name="TunnelLampMid" type="OmniLight3D" parent="TunnelLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.2, -24.5)
+light_color = Color(0.92, 0.28, 0.16, 1)
+light_energy = 2.6
+omni_range = 12.0
+
+[node name="TunnelLampGrate" type="OmniLight3D" parent="TunnelLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.2, -37.5)
+light_color = Color(0.90, 0.32, 0.18, 1)
+light_energy = 2.4
+omni_range = 11.0
+
+[node name="ShaftCoolLight" type="OmniLight3D" parent="TunnelLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -45.5)
+light_color = Color(0.68, 0.80, 0.94, 1)
+light_energy = 3.6
+omni_range = 14.0
+
+[node name="Effects" type="Node3D" parent="."]
+
+[node name="RainParticles" type="GPUParticles3D" parent="Effects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 30)
+amount = 480
+lifetime = 1.05
+process_material = SubResource("rain_mat")
+draw_pass_1 = SubResource("rain_drop")
+
+[node name="ExplosionParticles" type="GPUParticles3D" parent="Effects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, 56)
+emitting = false
+one_shot = true
+amount = 42
+lifetime = 2.6
+process_material = SubResource("exp_mat")
+draw_pass_1 = SubResource("exp_puff")
+
+[node name="ExplosionLight" type="OmniLight3D" parent="Effects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 12, 54)
+light_color = Color(1.0, 0.45, 0.15, 1)
+light_energy = 0.0
+omni_range = 85.0
+
+[node name="CutsceneMarkers" type="Node3D" parent="."]
+
+[node name="CamTrainRear" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -5.8, 3.6, 52.0)
+
+[node name="CamTrainFront" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 5.8, 3.3, 32.0)
+
+[node name="CamTrainTop" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(1, 0, 0, 0, 0.42, 0.91, 0, -0.91, 0.42, 0.0, 11.5, 29.0)
+
+[node name="CamTrackSide" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(-0.18, 0, -0.98, 0, 1, 0, 0.98, 0, -0.18, -10.5, 2.6, 22.0)
+
+[node name="CamCockpitEgo" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.96, -8.2)
+
+[node name="CamCockpitPostDrive" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.96, -20.2)
+
+[node name="CamWorkersZoom" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.9, -20.5)
+
+[node name="CamWorkersClose" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.72, -23.5)
+
+[node name="CamShaftExit" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.96, 0, -0.28, 0, 1, 0, 0.28, 0, 0.96, -0.8, 1.9, -41.5)
+
+[node name="CamShaftExitEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.95, 0, 0.30, 0, 0.85, -0.52, -0.25, 0.52, 0.81, 0.9, 2.4, -46.2)

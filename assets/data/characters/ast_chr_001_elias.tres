@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "AST-CHR-001"
+display_name_key = "char_elias_name"
+role_key = "char_elias_role"
+model_scene_path = "res://assets/models/chr/ast_chr_001_elias.glb"
+height_m = 1.86
+max_health = 120.0
+playable_in_l1 = false
+push_strength = 1.25
+abilities = Array[String](["special_weapons", "orbital_strike", "tactics"])

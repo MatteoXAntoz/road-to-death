@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/barricade_component.gd" id="1_bc"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="2_ic"]
+
+[sub_resource type="BoxShape3D" id="box_prop"]
+size = Vector3(1.0, 1.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_int"]
+size = Vector3(1.25, 1.25, 0.9)
+
+[node name="BarricadeProp" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 23
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_prop")
+
+[node name="BarricadeComponent" type="Node" parent="."]
+script = ExtResource("1_bc")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_ic")
+prompt_key = "prompt_push_prop"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("box_int")

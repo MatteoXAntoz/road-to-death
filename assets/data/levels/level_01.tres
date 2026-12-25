@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/level_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "level_01"
+name_key = "ch_l01_name"
+desc_key = "ch_l01_desc"
+scene_path = "res://scenes/levels/level_01_zug_tunnel.tscn"
+cutscene_json_path = "res://assets/data/cutscenes/level_01_cutscenes.json"
+unlocked_by_default = true

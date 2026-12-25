@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/zombie_controller.gd" id="1_zc"]
+[ext_resource type="Script" path="res://scripts/components/animation_driver.gd" id="2_ad"]
+
+[sub_resource type="CapsuleShape3D" id="cap_zom"]
+radius = 0.29
+height = 1.72
+
+[node name="ZombieBase" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 27
+script = ExtResource("1_zc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("cap_zom")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.8
+
+[node name="AnimationDriver" type="Node" parent="."]
+script = ExtResource("2_ad")

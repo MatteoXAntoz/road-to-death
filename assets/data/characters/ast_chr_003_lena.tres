@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "AST-CHR-003"
+display_name_key = "char_lena_name"
+role_key = "char_lena_role"
+model_scene_path = "res://assets/models/chr/ast_chr_003_lena.glb"
+height_m = 1.70
+max_health = 100.0
+playable_in_l1 = false
+push_strength = 0.95
+abilities = Array[String](["heal", "assess_bite", "secure_door"])

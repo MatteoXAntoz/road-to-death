@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/env/tex_skyline_backdrop.png" id="1_sky"]
+
+[resource]
+resource_name = "mat_skyline"
+shading_mode = 0
+albedo_texture = ExtResource("1_sky")
+cull_mode = 2

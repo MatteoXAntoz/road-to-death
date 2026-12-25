@@ -1,0 +1,178 @@
+{
+	"SCN-L01-001": {
+		"id": "SCN-L01-001",
+		"level": "level_01",
+		"skippable": true,
+		"beats": [
+			{
+				"t": 0.0,
+				"dur": 3.4,
+				"shot": {"marker": "CamTrainRear", "marker_end": "CamTrainFront", "move": "pan", "fov": 50},
+				"audio": ["mus_intro", "amb_rain_heavy", "sfx_train_run"],
+				"dialog": null,
+				"actions": ["exterior_train_start"]
+			},
+			{
+				"t": 3.4,
+				"dur": 2.6,
+				"shot": {"marker": "CamTrainTop", "marker_end": "CamTrackSide", "move": "pan", "fov": 52},
+				"audio": [],
+				"dialog": null,
+				"actions": ["exterior_train_enter_tunnel"]
+			},
+			{
+				"t": 6.0,
+				"dur": 3.2,
+				"shot": {"marker": "CamTrackSide", "move": "static", "fov": 48},
+				"audio": ["sfx_explosion_far", "sfx_train_brake"],
+				"dialog": null,
+				"actions": ["trigger_city_explosion", "train_stop_tunnel"]
+			},
+			{
+				"t": 9.2,
+				"dur": 3.2,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 74},
+				"audio": ["amb_tunnel_drips", "mus_tension_train", "sfx_radio_static"],
+				"dialog": {"speaker": "marek", "key": "l01_scn01_m1"},
+				"actions": ["emergency_lights_on", "exterior_train_hide"]
+			},
+			{
+				"t": 12.4,
+				"dur": 3.6,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 74},
+				"audio": ["sfx_radio_static"],
+				"dialog": {"speaker": "marek", "key": "l01_scn01_m2"},
+				"actions": []
+			},
+			{
+				"t": 16.0,
+				"dur": 3.0,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 74},
+				"audio": ["sfx_scream_far"],
+				"dialog": {"speaker": "marek", "key": "l01_scn01_m3"},
+				"actions": ["opening_done"]
+			}
+		],
+		"on_end": {"state": "gameplay_ego", "objective": "OBJ-L01-001"}
+	},
+	"SCN-L01-005": {
+		"id": "SCN-L01-005",
+		"level": "level_01",
+		"skippable": true,
+		"beats": [
+			{
+				"t": 0.0,
+				"dur": 3.5,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": ["sfx_radio_static"],
+				"dialog": {"speaker": "marek", "key": "l01_scn05_m1"},
+				"actions": []
+			},
+			{
+				"t": 3.5,
+				"dur": 4.2,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 68},
+				"audio": ["sfx_radio_fragment"],
+				"dialog": {"speaker": "radio", "key": "l01_scn05_r1"},
+				"actions": []
+			},
+			{
+				"t": 7.7,
+				"dur": 2.8,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": [],
+				"dialog": {"speaker": "marek", "key": "l01_scn05_m2"},
+				"actions": []
+			},
+			{
+				"t": 10.5,
+				"dur": 2.8,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": [],
+				"dialog": {"speaker": "lena", "key": "l01_scn05_l1"},
+				"actions": []
+			},
+			{
+				"t": 13.3,
+				"dur": 2.8,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": [],
+				"dialog": {"speaker": "marek", "key": "l01_scn05_m3"},
+				"actions": ["radio_fragment_heard"]
+			}
+		],
+		"on_end": {"state": "gameplay_ego", "objective": "OBJ-L01-006"}
+	},
+	"SCN-L01-006": {
+		"id": "SCN-L01-006",
+		"level": "level_01",
+		"skippable": true,
+		"beats": [
+			{
+				"t": 0.0,
+				"dur": 3.6,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": ["mus_wait_time", "amb_tunnel_drips"],
+				"dialog": {"speaker": "marek", "key": "l01_scn06_m1"},
+				"actions": ["time_skip_wait"]
+			},
+			{
+				"t": 3.6,
+				"dur": 3.0,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": ["sfx_zombie_bang_door"],
+				"dialog": {"speaker": "lena", "key": "l01_scn06_l1"},
+				"actions": []
+			},
+			{
+				"t": 6.6,
+				"dur": 3.2,
+				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 72},
+				"audio": [],
+				"dialog": {"speaker": "marek", "key": "l01_scn06_m2"},
+				"actions": ["enable_throttle"]
+			}
+		],
+		"on_end": {"state": "gameplay_ego", "objective": "OBJ-L01-007"}
+	},
+	"SCN-L01-007": {
+		"id": "SCN-L01-007",
+		"level": "level_01",
+		"skippable": true,
+		"beats": [
+			{
+				"t": 0.0,
+				"dur": 3.2,
+				"shot": {"marker": "CamWorkersZoom", "marker_end": "CamWorkersClose", "move": "pan", "fov": 44},
+				"audio": ["mus_stinger_dark_car", "sfx_zombie_snarl"],
+				"dialog": {"speaker": "marek", "key": "l01_scn07_m1"},
+				"actions": ["reveal_track_workers"]
+			},
+			{
+				"t": 3.2,
+				"dur": 3.2,
+				"shot": {"marker": "CamCockpitPostDrive", "move": "static", "fov": 78},
+				"audio": ["sfx_flashlight_drop", "sfx_zombie_bang_door"],
+				"dialog": {"speaker": "marek", "key": "l01_scn07_m2"},
+				"actions": ["retreat_after_workers"]
+			}
+		],
+		"on_end": {"state": "gameplay_ego", "objective": "OBJ-L01-008"}
+	},
+	"SCN-L01-011": {
+		"id": "SCN-L01-011",
+		"level": "level_01",
+		"skippable": true,
+		"beats": [
+			{
+				"t": 0.0,
+				"dur": 4.0,
+				"shot": {"marker": "CamShaftExit", "marker_end": "CamShaftExitEnd", "move": "pan", "fov": 56},
+				"audio": ["amb_sirens_far", "amb_rain_light", "mus_victory"],
+				"dialog": {"speaker": "elias", "key": "l01_scn11_s1"},
+				"actions": []
+			}
+		],
+		"on_end": {"state": "gameplay_ego", "objective": ""}
+	}
+}

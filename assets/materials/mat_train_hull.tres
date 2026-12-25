@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/veh/tex_train_hull_albedo.png" id="1_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/veh/ast_veh_metal_rough.jpg" id="2_r"]
+
+[resource]
+resource_name = "mat_train_hull"
+albedo_texture = ExtResource("1_a")
+metallic = 0.56
+roughness = 0.42
+roughness_texture = ExtResource("2_r")

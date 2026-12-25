@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/character_controller.gd" id="1_cc"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_hc"]
+[ext_resource type="Script" path="res://scripts/components/inventory_component.gd" id="3_ic"]
+[ext_resource type="Script" path="res://scripts/components/noise_emitter.gd" id="4_ne"]
+[ext_resource type="Script" path="res://scripts/components/weapon_holder.gd" id="5_wh"]
+[ext_resource type="Script" path="res://scripts/components/animation_driver.gd" id="6_ad"]
+
+[sub_resource type="CapsuleShape3D" id="cap_char"]
+radius = 0.28
+height = 1.72
+
+[node name="CharacterBase" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 29
+script = ExtResource("1_cc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("cap_char")
+
+[node name="HeadPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_hc")
+
+[node name="InventoryComponent" type="Node" parent="."]
+script = ExtResource("3_ic")
+
+[node name="NoiseEmitter" type="Node3D" parent="."]
+script = ExtResource("4_ne")
+
+[node name="WeaponHolder" type="Node3D" parent="."]
+script = ExtResource("5_wh")
+
+[node name="AnimationDriver" type="Node" parent="."]
+script = ExtResource("6_ad")

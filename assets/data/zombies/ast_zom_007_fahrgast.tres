@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ZombieData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/zombie_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "AST-ZOM-007"
+display_name = "Fahrgast (frisch)"
+model_path = "res://assets/models/zom/ast_zom_007_fahrgast.glb"
+move_speed = 3.1
+max_health = 90.0
+attack_damage = 14.0
+barricade_damage = 9.0
+hear_radius_mult = 1.0
+sight_range = 10.0
+can_climb_cars = true
+can_crawl_under = false
+killable_in_l1 = false

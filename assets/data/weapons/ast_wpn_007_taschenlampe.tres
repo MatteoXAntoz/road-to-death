@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "AST-WPN-007"
+display_name_key = "item_flashlight"
+model_path = "res://assets/models/wpn/ast_wpn_007_taschenlampe.glb"
+damage = 0.0
+range_m = 2.2
+noise_radius = 6.0
+cooldown_sec = 0.7
+is_melee_defend = true
+non_lethal = true

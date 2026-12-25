@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BalancingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/balancing_data.gd" id="1_bal"]
+
+[resource]
+script = ExtResource("1_bal")
+walk_speed = 3.2
+sprint_speed = 5.1
+crouch_speed = 1.75
+push_speed = 1.45
+zombie_fresh_speed = 3.6
+zombie_decayed_speed = 1.25
+zombie_worker_speed = 2.4
+shove_force = 4.2
+shove_stagger_sec = 1.65
+shove_cooldown_sec = 0.75
+barricade_cart_hp = 120.0
+barricade_door_hp = 95.0
+barricade_suitcase_hp = 65.0
+zombie_attack_damage = 14.0
+zombie_barricade_damage = 10.0
+noise_walk = 3.2
+noise_crouch = 1.2
+noise_sprint = 8.5
+noise_push_light = 5.5
+noise_push_heavy = 11.0
+noise_phone_alarm = 22.0
+noise_coupler = 14.0
+noise_handbrake = 8.0
+noise_switch = 9.0
+noise_shove = 6.5
+flashlight_battery_max = 100.0
+flashlight_drain_per_sec = 0.35

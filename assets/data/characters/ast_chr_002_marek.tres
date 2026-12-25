@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "AST-CHR-002"
+display_name_key = "char_marek_name"
+role_key = "char_marek_role"
+model_scene_path = "res://assets/models/chr/ast_chr_002_marek.glb"
+height_m = 1.78
+max_health = 100.0
+playable_in_l1 = true
+push_strength = 1.15
+abilities = Array[String](["drive_train", "tunnel_routes", "calming"])

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/env/ast_env_gravel_albedo.jpg" id="1_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/env/ast_env_gravel_normal.jpg" id="2_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/env/ast_env_gravel_rough.jpg" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/env/ast_env_gravel_ao.jpg" id="4_ao"]
+
+[resource]
+resource_name = "mat_tunnel_gravel"
+albedo_color = Color(0.45, 0.46, 0.48, 1)
+albedo_texture = ExtResource("1_a")
+roughness = 0.72
+roughness_texture = ExtResource("3_r")
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("2_n")
+ao_enabled = true
+ao_texture = ExtResource("4_ao")
+uv1_scale = Vector3(6, 12, 1)
