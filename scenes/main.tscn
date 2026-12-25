@@ -1,21 +1,21 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene format=3 uid="uid://dh0h0exy8654d"]
 
-[ext_resource type="Script" path="res://scripts/ui/ui_manager.gd" id="1_uimgr"]
-[ext_resource type="Script" path="res://scripts/ui/main_menu_bg.gd" id="2_bg"]
-[ext_resource type="Script" path="res://scripts/core/debug_tools.gd" id="3_dbg"]
-[ext_resource type="Script" path="res://scripts/core/main_bootstrap.gd" id="4_boot"]
-[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="5_train"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_tunnelportal.glb" id="6_portal"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_tunnel_bogen.glb" id="7_tunnel"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_gleis.glb" id="8_track"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_oberleitung.glb" id="9_cat"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_signal.glb" id="10_sig"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_baum_dunkel.glb" id="11_tree"]
+[ext_resource type="Script" uid="uid://coghc3op15pco" path="res://scripts/ui/ui_manager.gd" id="1_uimgr"]
+[ext_resource type="Script" uid="uid://c6osmjdcu60ji" path="res://scripts/ui/main_menu_bg.gd" id="2_bg"]
+[ext_resource type="Script" uid="uid://3ow0taxe8vrv" path="res://scripts/core/debug_tools.gd" id="3_dbg"]
+[ext_resource type="Script" uid="uid://bcwp6f4drsvbd" path="res://scripts/core/main_bootstrap.gd" id="4_boot"]
+[ext_resource type="PackedScene" uid="uid://dhin5e5xwv6d0" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="5_train"]
+[ext_resource type="PackedScene" uid="uid://bbo80rrdvgk3" path="res://assets/models/env/ast_env_tunnelportal.glb" id="6_portal"]
+[ext_resource type="PackedScene" uid="uid://d1ioqjl08ajyf" path="res://assets/models/env/ast_env_005_tunnel_bogen.glb" id="7_tunnel"]
+[ext_resource type="PackedScene" uid="uid://dtsnab82xpvey" path="res://assets/models/env/ast_env_005_gleis.glb" id="8_track"]
+[ext_resource type="PackedScene" uid="uid://beb5eejoedos2" path="res://assets/models/env/ast_env_oberleitung.glb" id="9_cat"]
+[ext_resource type="PackedScene" uid="uid://bar4ksxcav8it" path="res://assets/models/env/ast_env_signal.glb" id="10_sig"]
+[ext_resource type="PackedScene" uid="uid://ludrrk2bxlgf" path="res://assets/models/env/ast_env_baum_dunkel.glb" id="11_tree"]
 [ext_resource type="Material" path="res://assets/materials/mat_wet_asphalt.tres" id="12_ground"]
 [ext_resource type="Material" path="res://assets/materials/mat_skyline.tres" id="13_sky"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
-sky_top_color = Color(0.08, 0.10, 0.13, 1)
+sky_top_color = Color(0.08, 0.1, 0.13, 1)
 sky_horizon_color = Color(0.16, 0.19, 0.23, 1)
 ground_bottom_color = Color(0.05, 0.06, 0.07, 1)
 ground_horizon_color = Color(0.14, 0.16, 0.19, 1)
@@ -45,83 +45,84 @@ size = Vector2(96, 96)
 [sub_resource type="PlaneMesh" id="sky_plane"]
 size = Vector2(88, 38)
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=171863160]
 
-[node name="LevelContainer" type="Node" parent="."]
+[node name="LevelContainer" type="Node" parent="." unique_id=322513446]
 
-[node name="MenuBackdrop" type="Node3D" parent="."]
+[node name="MenuBackdrop" type="Node3D" parent="." unique_id=1535489445]
 script = ExtResource("2_bg")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="MenuBackdrop"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MenuBackdrop" unique_id=310538097]
 environment = SubResource("env_menu")
 
-[node name="MoonLight" type="DirectionalLight3D" parent="MenuBackdrop"]
+[node name="MoonLight" type="DirectionalLight3D" parent="MenuBackdrop" unique_id=524268625]
 transform = Transform3D(0.766, -0.454, 0.454, 0, 0.707, 0.707, -0.642, -0.541, 0.541, 10, 14, 10)
-light_color = Color(0.62, 0.70, 0.82, 1)
+light_color = Color(0.62, 0.7, 0.82, 1)
 light_energy = 1.25
 shadow_enabled = true
 
-[node name="TunnelLamp" type="OmniLight3D" parent="MenuBackdrop"]
+[node name="TunnelLamp" type="OmniLight3D" parent="MenuBackdrop" unique_id=559167255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -8.5)
-light_color = Color(0.92, 0.30, 0.18, 1)
+light_color = Color(0.92, 0.3, 0.18, 1)
 light_energy = 3.4
 omni_range = 13.0
 
-[node name="MenuCam" type="Camera3D" parent="MenuBackdrop"]
+[node name="MenuCam" type="Camera3D" parent="MenuBackdrop" unique_id=712200617]
 transform = Transform3D(0.906, -0.08, 0.415, 0, 0.982, 0.189, -0.422, -0.171, 0.89, 5.8, 2.7, 13.5)
 fov = 52.0
 
-[node name="Ground" type="MeshInstance3D" parent="MenuBackdrop"]
+[node name="Ground" type="MeshInstance3D" parent="MenuBackdrop" unique_id=714179328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.335173, 0.9136524, 1.4953938)
 mesh = SubResource("ground_mesh")
 surface_material_override/0 = ExtResource("12_ground")
 
-[node name="Train" parent="MenuBackdrop" instance=ExtResource("5_train")]
+[node name="Train" parent="MenuBackdrop" unique_id=1829790930 instance=ExtResource("5_train")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
 
-[node name="TunnelPortal" parent="MenuBackdrop" instance=ExtResource("6_portal")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.0)
+[node name="TunnelPortal" parent="MenuBackdrop" unique_id=1913534670 instance=ExtResource("6_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
 
-[node name="Tunnel1" parent="MenuBackdrop" instance=ExtResource("7_tunnel")]
+[node name="Tunnel1" parent="MenuBackdrop" unique_id=963058181 instance=ExtResource("7_tunnel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
 
-[node name="Tunnel2" parent="MenuBackdrop" instance=ExtResource("7_tunnel")]
+[node name="Tunnel2" parent="MenuBackdrop" unique_id=1008516976 instance=ExtResource("7_tunnel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21)
 
-[node name="Track1" parent="MenuBackdrop" instance=ExtResource("8_track")]
+[node name="Track1" parent="MenuBackdrop" unique_id=510708483 instance=ExtResource("8_track")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
 
-[node name="Track2" parent="MenuBackdrop" instance=ExtResource("8_track")]
+[node name="Track2" parent="MenuBackdrop" unique_id=495836064 instance=ExtResource("8_track")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
-[node name="Track3" parent="MenuBackdrop" instance=ExtResource("8_track")]
+[node name="Track3" parent="MenuBackdrop" unique_id=451916801 instance=ExtResource("8_track")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 
-[node name="Track4" parent="MenuBackdrop" instance=ExtResource("8_track")]
+[node name="Track4" parent="MenuBackdrop" unique_id=1575406948 instance=ExtResource("8_track")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
 
-[node name="Catenary" parent="MenuBackdrop" instance=ExtResource("9_cat")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 6.5)
+[node name="Catenary" parent="MenuBackdrop" unique_id=1993329741 instance=ExtResource("9_cat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6.5)
 
-[node name="Signal" parent="MenuBackdrop" instance=ExtResource("10_sig")]
+[node name="Signal" parent="MenuBackdrop" unique_id=2072260874 instance=ExtResource("10_sig")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -5.5)
 
-[node name="TreeL" parent="MenuBackdrop" instance=ExtResource("11_tree")]
+[node name="TreeL" parent="MenuBackdrop" unique_id=1974547718 instance=ExtResource("11_tree")]
 transform = Transform3D(1.2, 0, 0, 0, 1.3, 0, 0, 0, 1.2, -8.5, 0, -6.5)
 
-[node name="TreeR" parent="MenuBackdrop" instance=ExtResource("11_tree")]
+[node name="TreeR" parent="MenuBackdrop" unique_id=351013054 instance=ExtResource("11_tree")]
 transform = Transform3D(1.1, 0, 0, 0, 1.2, 0, 0, 0, 1.1, 9.2, 0, -7.2)
 
-[node name="SkyBackdrop" type="MeshInstance3D" parent="MenuBackdrop"]
+[node name="SkyBackdrop" type="MeshInstance3D" parent="MenuBackdrop" unique_id=1933401346]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 16, -36)
 mesh = SubResource("sky_plane")
 surface_material_override/0 = ExtResource("13_sky")
 
-[node name="UIManager" type="CanvasLayer" parent="."]
+[node name="UIManager" type="CanvasLayer" parent="." unique_id=1435144143]
 script = ExtResource("1_uimgr")
 menu_backdrop_path = NodePath("../MenuBackdrop")
 
-[node name="DebugTools" type="CanvasLayer" parent="."]
+[node name="DebugTools" type="CanvasLayer" parent="." unique_id=203490569]
 script = ExtResource("3_dbg")
 
-[node name="MainBootstrap" type="Node" parent="."]
+[node name="MainBootstrap" type="Node" parent="." unique_id=1320932923]
 script = ExtResource("4_boot")
