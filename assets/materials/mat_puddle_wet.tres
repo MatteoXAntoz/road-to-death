@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/vfx/wet_puddle.gdshader" id="1_sh"]
+
+[resource]
+resource_name = "mat_puddle_wet"
+render_priority = 0
+shader = ExtResource("1_sh")
+shader_parameter/puddle_color = Color(0.045, 0.058, 0.072, 0.82)
+shader_parameter/roughness = 0.06
+shader_parameter/metallic = 0.14
+shader_parameter/specular_strength = 0.92
+shader_parameter/ripple_scale = 7.5
+shader_parameter/ripple_speed = 1.15
+shader_parameter/ripple_strength = 0.55
+shader_parameter/edge_softness = 0.26
+shader_parameter/edge_mask_strength = 1.0

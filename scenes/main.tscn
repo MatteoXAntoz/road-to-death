@@ -1,128 +1,151 @@
-[gd_scene format=3 uid="uid://dh0h0exy8654d"]
+[gd_scene load_steps=20 format=3]
 
-[ext_resource type="Script" uid="uid://coghc3op15pco" path="res://scripts/ui/ui_manager.gd" id="1_uimgr"]
-[ext_resource type="Script" uid="uid://c6osmjdcu60ji" path="res://scripts/ui/main_menu_bg.gd" id="2_bg"]
-[ext_resource type="Script" uid="uid://3ow0taxe8vrv" path="res://scripts/core/debug_tools.gd" id="3_dbg"]
-[ext_resource type="Script" uid="uid://bcwp6f4drsvbd" path="res://scripts/core/main_bootstrap.gd" id="4_boot"]
-[ext_resource type="PackedScene" uid="uid://dhin5e5xwv6d0" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="5_train"]
-[ext_resource type="PackedScene" uid="uid://bbo80rrdvgk3" path="res://assets/models/env/ast_env_tunnelportal.glb" id="6_portal"]
-[ext_resource type="PackedScene" uid="uid://d1ioqjl08ajyf" path="res://assets/models/env/ast_env_005_tunnel_bogen.glb" id="7_tunnel"]
-[ext_resource type="PackedScene" uid="uid://dtsnab82xpvey" path="res://assets/models/env/ast_env_005_gleis.glb" id="8_track"]
-[ext_resource type="PackedScene" uid="uid://beb5eejoedos2" path="res://assets/models/env/ast_env_oberleitung.glb" id="9_cat"]
-[ext_resource type="PackedScene" uid="uid://bar4ksxcav8it" path="res://assets/models/env/ast_env_signal.glb" id="10_sig"]
-[ext_resource type="PackedScene" uid="uid://ludrrk2bxlgf" path="res://assets/models/env/ast_env_baum_dunkel.glb" id="11_tree"]
-[ext_resource type="Material" path="res://assets/materials/mat_wet_asphalt.tres" id="12_ground"]
-[ext_resource type="Material" path="res://assets/materials/mat_skyline.tres" id="13_sky"]
+[ext_resource type="Script" path="res://scripts/ui/ui_manager.gd" id="s_uimgr"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu_bg.gd" id="s_bg"]
+[ext_resource type="Script" path="res://scripts/vfx/firewatch_art_style.gd" id="s_fwstyle"]
+[ext_resource type="Script" path="res://scripts/core/debug_tools.gd" id="s_dbg"]
+[ext_resource type="Script" path="res://scripts/core/main_bootstrap.gd" id="s_boot"]
+[ext_resource type="Material" path="res://assets/materials/mat_fw_sky.tres" id="mat_fw_sky"]
+[ext_resource type="Material" path="res://assets/materials/mat_fw_godray.tres" id="mat_fw_ray"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_steel_viaduct.glb" id="m_viaduct"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_gorge_terrain.glb" id="m_gorge"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_mountain_ring.glb" id="m_mring"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_gorge_river.glb" id="m_river"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="m_train"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_deciduous_cluster.glb" id="m_decid"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_pine_tall.glb" id="m_pine"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_birch_grove.glb" id="m_birch"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_city_explosion_zone.glb" id="m_cityx"]
 
-[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
-sky_top_color = Color(0.08, 0.1, 0.13, 1)
-sky_horizon_color = Color(0.16, 0.19, 0.23, 1)
-ground_bottom_color = Color(0.05, 0.06, 0.07, 1)
-ground_horizon_color = Color(0.14, 0.16, 0.19, 1)
-
-[sub_resource type="Sky" id="sky"]
-sky_material = SubResource("sky_mat")
+[sub_resource type="Sky" id="sky_menu"]
+sky_material = ExtResource("mat_fw_sky")
 
 [sub_resource type="Environment" id="env_menu"]
 background_mode = 2
-sky = SubResource("sky")
+sky = SubResource("sky_menu")
 ambient_light_source = 2
-ambient_light_color = Color(0.24, 0.28, 0.34, 1)
-ambient_light_energy = 0.85
+ambient_light_color = Color(0.18, 0.36, 0.46, 1)
+ambient_light_energy = 0.70
 tonemap_mode = 3
+tonemap_exposure = 1.08
 glow_enabled = true
-glow_intensity = 0.35
-glow_bloom = 0.15
+glow_intensity = 0.48
+glow_bloom = 0.28
 fog_enabled = true
-fog_light_color = Color(0.18, 0.21, 0.26, 1)
-fog_density = 0.026
+fog_mode = 1
+fog_light_color = Color(0.92, 0.56, 0.32, 1)
+fog_sun_scatter = 0.85
+fog_density = 0.0044
+fog_aerial_perspective = 0.82
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0082
+volumetric_fog_albedo = Color(1.0, 0.76, 0.46, 1)
+volumetric_fog_anisotropy = 0.72
+volumetric_fog_length = 240.0
 adjustment_enabled = true
-adjustment_saturation = 0.72
+adjustment_contrast = 1.12
+adjustment_saturation = 1.18
 
-[sub_resource type="PlaneMesh" id="ground_mesh"]
-size = Vector2(96, 96)
+[sub_resource type="CylinderMesh" id="godray_menu"]
+top_radius = 1.2
+bottom_radius = 4.6
+height = 32.0
+radial_segments = 12
+cap_top = false
+cap_bottom = false
 
-[sub_resource type="PlaneMesh" id="sky_plane"]
-size = Vector2(88, 38)
+[node name="Main" type="Node"]
 
-[node name="Main" type="Node" unique_id=171863160]
+[node name="LevelContainer" type="Node" parent="."]
 
-[node name="LevelContainer" type="Node" parent="." unique_id=322513446]
+[node name="MenuBackdrop" type="Node3D" parent="."]
+script = ExtResource("s_bg")
 
-[node name="MenuBackdrop" type="Node3D" parent="." unique_id=1535489445]
-script = ExtResource("2_bg")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="MenuBackdrop" unique_id=310538097]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MenuBackdrop"]
 environment = SubResource("env_menu")
 
-[node name="MoonLight" type="DirectionalLight3D" parent="MenuBackdrop" unique_id=524268625]
-transform = Transform3D(0.766, -0.454, 0.454, 0, 0.707, 0.707, -0.642, -0.541, 0.541, 10, 14, 10)
-light_color = Color(0.62, 0.7, 0.82, 1)
-light_energy = 1.25
+[node name="SunsetLight" type="DirectionalLight3D" parent="MenuBackdrop"]
+transform = Transform3D(0.7593, 0.1597, -0.6309, 0.0000, 0.9694, 0.2453, 0.6508, -0.1863, 0.7360, -90.0000, 35.0000, 95.0000)
+light_color = Color(1.0, 0.76, 0.40, 1)
+light_energy = 2.35
+light_volumetric_fog_energy = 2.8
 shadow_enabled = true
 
-[node name="TunnelLamp" type="OmniLight3D" parent="MenuBackdrop" unique_id=559167255]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -8.5)
-light_color = Color(0.92, 0.3, 0.18, 1)
-light_energy = 3.4
-omni_range = 13.0
+[node name="MenuCam" type="Camera3D" parent="MenuBackdrop"]
+transform = Transform3D(0.7744, -0.1132, 0.6224, 0.0000, 0.9839, 0.1789, -0.6326, -0.1385, 0.7620, 14.2000, 4.6000, 17.5000)
+fov = 48.0
+far = 1400.0
+current = true
 
-[node name="MenuCam" type="Camera3D" parent="MenuBackdrop" unique_id=712200617]
-transform = Transform3D(0.906, -0.08, 0.415, 0, 0.982, 0.189, -0.422, -0.171, 0.89, 5.8, 2.7, 13.5)
-fov = 52.0
+[node name="MenuWorldStyled" type="Node3D" parent="MenuBackdrop"]
+script = ExtResource("s_fwstyle")
 
-[node name="Ground" type="MeshInstance3D" parent="MenuBackdrop" unique_id=714179328]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.335173, 0.9136524, 1.4953938)
-mesh = SubResource("ground_mesh")
-surface_material_override/0 = ExtResource("12_ground")
+[node name="SteelViaduct" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_viaduct")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -4.0000)
 
-[node name="Train" parent="MenuBackdrop" unique_id=1829790930 instance=ExtResource("5_train")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+[node name="GorgeTerrain" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_gorge")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -4.0000)
 
-[node name="TunnelPortal" parent="MenuBackdrop" unique_id=1913534670 instance=ExtResource("6_portal")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+[node name="GorgeRiver" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_river")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, -33.5000, -4.0000)
 
-[node name="Tunnel1" parent="MenuBackdrop" unique_id=963058181 instance=ExtResource("7_tunnel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
+[node name="MountainRing" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_mring")]
+transform = Transform3D(1.2000, 0.0000, 0.0000, 0.0000, 1.2000, 0.0000, -0.0000, 0.0000, 1.2000, 0.0000, -8.0000, -40.0000)
 
-[node name="Tunnel2" parent="MenuBackdrop" unique_id=1008516976 instance=ExtResource("7_tunnel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21)
+[node name="TrainHero" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_train")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -4.0000)
 
-[node name="Track1" parent="MenuBackdrop" unique_id=510708483 instance=ExtResource("8_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+[node name="MenuForest1" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_decid")]
+transform = Transform3D(1.5505, 0.0000, 0.5643, 0.0000, 1.6500, 0.0000, -0.5643, 0.0000, 1.5505, -22.0000, -26.0000, -12.0000)
 
-[node name="Track2" parent="MenuBackdrop" unique_id=495836064 instance=ExtResource("8_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+[node name="MenuForest2" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_decid")]
+transform = Transform3D(1.2640, 0.0000, -1.0606, 0.0000, 1.6500, 0.0000, 1.0606, 0.0000, 1.2640, 22.0000, -26.0000, -10.0000)
 
-[node name="Track3" parent="MenuBackdrop" unique_id=451916801 instance=ExtResource("8_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+[node name="MenuForest3" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_decid")]
+transform = Transform3D(0.5814, 0.0000, 1.5975, 0.0000, 1.7000, 0.0000, -1.5975, 0.0000, 0.5814, -20.0000, -31.0000, 14.0000)
 
-[node name="Track4" parent="MenuBackdrop" unique_id=1575406948 instance=ExtResource("8_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+[node name="MenuForest4" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_decid")]
+transform = Transform3D(-0.5814, 0.0000, 1.5975, 0.0000, 1.7000, 0.0000, -1.5975, 0.0000, -0.5814, -26.0000, -24.0000, -44.0000)
 
-[node name="Catenary" parent="MenuBackdrop" unique_id=1993329741 instance=ExtResource("9_cat")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6.5)
+[node name="MenuForest5" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_decid")]
+transform = Transform3D(0.2952, 0.0000, -1.6742, 0.0000, 1.7000, 0.0000, 1.6742, 0.0000, 0.2952, 26.0000, -24.0000, -40.0000)
 
-[node name="Signal" parent="MenuBackdrop" unique_id=2072260874 instance=ExtResource("10_sig")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -5.5)
+[node name="MenuForest6" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_pine")]
+transform = Transform3D(1.4972, 0.0000, 0.4012, 0.0000, 1.5500, 0.0000, -0.4012, 0.0000, 1.4972, -36.0000, -16.0000, -24.0000)
 
-[node name="TreeL" parent="MenuBackdrop" unique_id=1974547718 instance=ExtResource("11_tree")]
-transform = Transform3D(1.2, 0, 0, 0, 1.3, 0, 0, 0, 1.2, -8.5, 0, -6.5)
+[node name="MenuForest7" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_pine")]
+transform = Transform3D(1.2697, 0.0000, -0.8890, 0.0000, 1.5500, 0.0000, 0.8890, 0.0000, 1.2697, -42.0000, -10.0000, -56.0000)
 
-[node name="TreeR" parent="MenuBackdrop" unique_id=351013054 instance=ExtResource("11_tree")]
-transform = Transform3D(1.1, 0, 0, 0, 1.2, 0, 0, 0, 1.1, 9.2, 0, -7.2)
+[node name="MenuForest8" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_pine")]
+transform = Transform3D(1.0253, 0.0000, 1.0253, 0.0000, 1.4500, 0.0000, -1.0253, 0.0000, 1.0253, -18.0000, -14.0000, -74.0000)
 
-[node name="SkyBackdrop" type="MeshInstance3D" parent="MenuBackdrop" unique_id=1933401346]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 16, -36)
-mesh = SubResource("sky_plane")
-surface_material_override/0 = ExtResource("13_sky")
+[node name="MenuForest9" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_birch")]
+transform = Transform3D(1.2235, 0.0000, 0.5705, 0.0000, 1.3500, 0.0000, -0.5705, 0.0000, 1.2235, -28.0000, -12.0000, -32.0000)
 
-[node name="UIManager" type="CanvasLayer" parent="." unique_id=1435144143]
-script = ExtResource("1_uimgr")
+[node name="MenuForest10" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_birch")]
+transform = Transform3D(1.1691, 0.0000, -0.6750, 0.0000, 1.3500, 0.0000, 0.6750, 0.0000, 1.1691, -18.0000, -4.0000, -80.0000)
+
+[node name="MenuForest11" parent="MenuBackdrop/MenuWorldStyled" instance=ExtResource("m_cityx")]
+transform = Transform3D(1.3595, 0.0000, 0.6339, 0.0000, 1.5000, 0.0000, -0.6339, 0.0000, 1.3595, -135.0000, 14.0000, -185.0000)
+
+[node name="MenuGodRay1" type="MeshInstance3D" parent="MenuBackdrop/MenuWorldStyled"]
+transform = Transform3D(1.1885, -0.1146, -0.7310, 0.5574, 1.0483, 0.7419, 0.4866, -0.9208, 0.9356, -6.0000, 12.0000, -24.0000)
+mesh = SubResource("godray_menu")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="MenuGodRay2" type="MeshInstance3D" parent="MenuBackdrop/MenuWorldStyled"]
+transform = Transform3D(1.1885, -0.1146, -0.7310, 0.5574, 1.0483, 0.7419, 0.4866, -0.9208, 0.9356, 8.0000, 12.0000, -48.0000)
+mesh = SubResource("godray_menu")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="UIManager" type="CanvasLayer" parent="."]
+script = ExtResource("s_uimgr")
 menu_backdrop_path = NodePath("../MenuBackdrop")
 
-[node name="DebugTools" type="CanvasLayer" parent="." unique_id=203490569]
-script = ExtResource("3_dbg")
+[node name="DebugTools" type="CanvasLayer" parent="."]
+script = ExtResource("s_dbg")
 
-[node name="MainBootstrap" type="Node" parent="." unique_id=1320932923]
-script = ExtResource("4_boot")
+[node name="MainBootstrap" type="Node" parent="."]
+script = ExtResource("s_boot")

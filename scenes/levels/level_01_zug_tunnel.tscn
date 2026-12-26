@@ -1,125 +1,200 @@
-[gd_scene load_steps=85 format=3]
+[gd_scene load_steps=135 format=3]
 
-[ext_resource type="Script" path="res://scripts/levels/level_01_controller.gd" id="1_lvl"]
-[ext_resource type="Script" path="res://scripts/core/perspective_rig.gd" id="2_rig"]
-[ext_resource type="Script" path="res://scripts/core/character_switch_manager.gd" id="3_sw"]
-[ext_resource type="Script" path="res://scripts/core/cutscene_player.gd" id="4_cp"]
-[ext_resource type="Script" path="res://scripts/core/objective_manager.gd" id="5_om"]
-[ext_resource type="Script" path="res://scripts/core/vehicle_train_controller.gd" id="6_tr"]
-[ext_resource type="PackedScene" path="res://scenes/characters/character_base.tscn" id="7_cbase"]
-[ext_resource type="PackedScene" path="res://scenes/zombies/zombie_base.tscn" id="8_zbase"]
-[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="9_door"]
-[ext_resource type="PackedScene" path="res://scenes/props/door_side.tscn" id="10_dside"]
-[ext_resource type="PackedScene" path="res://scenes/props/barricade_prop.tscn" id="11_bar"]
-[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="12_pick"]
-[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="13_int"]
-[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_002_marek.glb" id="14_marek_m"]
-[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_003_lena.glb" id="15_lena_m"]
-[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_001_elias.glb" id="16_elias_m"]
-[ext_resource type="PackedScene" path="res://assets/models/zom/ast_zom_007_fahrgast.glb" id="17_zp_m"]
-[ext_resource type="PackedScene" path="res://assets/models/zom/ast_zom_006_gleisarbeiter.glb" id="18_zw_m"]
-[ext_resource type="PackedScene" path="res://assets/models/wpn/ast_wpn_007_taschenlampe.glb" id="19_fl_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_010_vierkant.glb" id="20_key_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_010_schraubenschluessel.glb" id="21_wr_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_011_handy.glb" id="22_ph_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_011_funkgeraet.glb" id="23_rad_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_002_gepaeckwagen.glb" id="24_cart_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_kinderwagen.glb" id="25_str_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_bremsklotz.glb" id="26_chk_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_gitter.glb" id="27_gr_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_weiche.glb" id="28_sw_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_handbremse.glb" id="29_hb_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_kupplung.glb" id="30_cpl_m"]
-[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="31_trn_ext"]
-[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_cockpit.glb" id="32_cab"]
-[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_hell.glb" id="33_wag_h"]
-[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_dunkel.glb" id="34_wag_d"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_tunnelportal.glb" id="35_portal"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_tunnel_bogen.glb" id="36_arch"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_gleis.glb" id="37_track"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_oberleitung.glb" id="38_cat"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_signal.glb" id="39_sig"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_prellbock.glb" id="40_buf"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_baum_dunkel.glb" id="41_tree"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_seitengang.glb" id="42_sidep"]
-[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_wartungsschacht.glb" id="43_shaft"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_bag/vintage_suitcase_1k.gltf" id="44_ph_bag"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_crate/wooden_crate_01_1k.gltf" id="45_ph_crate"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_barrel/Barrel_01_1k.gltf" id="46_ph_bar"]
-[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_lantern/Lantern_01_1k.gltf" id="47_ph_lan"]
-[ext_resource type="Material" path="res://assets/materials/mat_tunnel_gravel.tres" id="48_grav"]
-[ext_resource type="Material" path="res://assets/materials/mat_wet_asphalt.tres" id="49_asph"]
-[ext_resource type="Material" path="res://assets/materials/mat_skyline.tres" id="50_sky"]
-[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_002_marek.tres" id="51_d_marek"]
-[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_003_lena.tres" id="52_d_lena"]
-[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_001_elias.tres" id="53_d_elias"]
-[ext_resource type="Resource" path="res://assets/data/zombies/ast_zom_007_fahrgast.tres" id="54_d_zp"]
-[ext_resource type="Resource" path="res://assets/data/zombies/ast_zom_006_gleisarbeiter.tres" id="55_d_zw"]
+[ext_resource type="Script" path="res://scripts/levels/level_01_controller.gd" id="s_lvl"]
+[ext_resource type="Script" path="res://scripts/levels/level_standalone_guard.gd" id="s_guard"]
+[ext_resource type="Script" path="res://scripts/vfx/noise_ripple.gd" id="s_ripple"]
+[ext_resource type="Script" path="res://scripts/vfx/firewatch_art_style.gd" id="s_fwstyle"]
+[ext_resource type="Script" path="res://scripts/core/perspective_rig.gd" id="s_rig"]
+[ext_resource type="Script" path="res://scripts/core/character_switch_manager.gd" id="s_sw"]
+[ext_resource type="Script" path="res://scripts/core/cutscene_player.gd" id="s_cp"]
+[ext_resource type="Script" path="res://scripts/core/objective_manager.gd" id="s_om"]
+[ext_resource type="Script" path="res://scripts/core/vehicle_train_controller.gd" id="s_tr"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="s_int"]
+[ext_resource type="PackedScene" path="res://scenes/characters/character_base.tscn" id="p_cbase"]
+[ext_resource type="PackedScene" path="res://scenes/zombies/zombie_base.tscn" id="p_zbase"]
+[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="p_door"]
+[ext_resource type="PackedScene" path="res://scenes/props/door_side.tscn" id="p_dside"]
+[ext_resource type="PackedScene" path="res://scenes/props/barricade_prop.tscn" id="p_bar"]
+[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="p_pick"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/city_explosion_vfx.tscn" id="p_expvfx"]
+[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_002_marek.glb" id="m_marek"]
+[ext_resource type="PackedScene" path="res://assets/models/chr/Mégane_Blender/Mégane_Blender.Fbx" id="m_lena_fbx"]
+[ext_resource type="PackedScene" path="res://assets/models/chr/ast_chr_001_elias.glb" id="m_elias"]
+[ext_resource type="PackedScene" path="res://assets/models/zom/ast_zom_007_fahrgast.glb" id="m_zp"]
+[ext_resource type="PackedScene" path="res://assets/models/zom/ast_zom_006_gleisarbeiter.glb" id="m_zw"]
+[ext_resource type="PackedScene" path="res://assets/models/wpn/ast_wpn_007_taschenlampe.glb" id="m_fl"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_010_vierkant.glb" id="m_key"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_010_schraubenschluessel.glb" id="m_wr"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_011_handy.glb" id="m_ph"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_011_funkgeraet.glb" id="m_rad"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_002_gepaeckwagen.glb" id="m_cart"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_kinderwagen.glb" id="m_str"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_bremsklotz.glb" id="m_chk"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_gitter.glb" id="m_gr"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_weiche.glb" id="m_sw"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_handbremse.glb" id="m_hb"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_kupplung.glb" id="m_cpl"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_bellows.glb" id="m_bellows"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_suitcase_stack.glb" id="m_sstack"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_emergency_lamp.glb" id="m_elamp"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_workbench.glb" id="m_wbench"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_001_zug_aussen.glb" id="m_trn_ext"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_cockpit.glb" id="m_cab"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_cockpit_roof.glb" id="m_cab_r"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_hell.glb" id="m_wagh"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_hell_roof.glb" id="m_wagh_r"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_dunkel.glb" id="m_wagd"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_002_waggon_dunkel_roof.glb" id="m_wagd_r"]
+[ext_resource type="PackedScene" path="res://assets/models/veh/ast_veh_006_abandoned_car.glb" id="m_car"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_steel_viaduct.glb" id="m_viaduct"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_gorge_terrain.glb" id="m_gorge_t"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_approach_terrain.glb" id="m_appr_t"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_city_terrain.glb" id="m_city_t"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_mountain_ring.glb" id="m_mring"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_gorge_river.glb" id="m_river"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_birch_grove.glb" id="m_birch"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_pine_tall.glb" id="m_pine"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_deciduous_cluster.glb" id="m_decid"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_meadow_grass.glb" id="m_grass"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_fw_cliff_wall.glb" id="m_cliff"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_bush_rock.glb" id="m_bush"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_tunnelportal.glb" id="m_portal"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_tunnel_lower.glb" id="m_tlow"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_tunnel_roof_cut.glb" id="m_troof"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_005_gleis.glb" id="m_track"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_track_junction.glb" id="m_junc"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_oberleitung.glb" id="m_cat"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_catenary_wire.glb" id="m_cwire"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_signal.glb" id="m_sig"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_prellbock.glb" id="m_buf"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_seitengang.glb" id="m_sidep"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_wartungsschacht.glb" id="m_shaft"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_service_road.glb" id="m_road"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_substation.glb" id="m_subst"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_city_block_a.glb" id="m_citya"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_city_block_b.glb" id="m_cityb"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ast_env_city_explosion_zone.glb" id="m_cityx"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_station.glb" id="b_stat"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_stellwerk.glb" id="b_stw"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_house_gabled.glb" id="b_hgab"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_house_timber.glb" id="b_htim"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_apartment_eu.glb" id="b_apt"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_shop_corner.glb" id="b_shop"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_warehouse.glb" id="b_wh"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_water_tower.glb" id="b_wt"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_church.glb" id="b_ch"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_barn_farm.glb" id="b_barn"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_village_cluster_a.glb" id="b_cla"]
+[ext_resource type="PackedScene" path="res://assets/models/bld/ast_bld_village_cluster_b.glb" id="b_clb"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_bag/vintage_suitcase_1k.gltf" id="ph_bag"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_crate/wooden_crate_01_1k.gltf" id="ph_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_barrel/Barrel_01_1k.gltf" id="ph_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_ph_lantern/Lantern_01_1k.gltf" id="ph_lan"]
+[ext_resource type="Material" path="res://assets/materials/mat_fw_sky.tres" id="mat_fw_sky"]
+[ext_resource type="Material" path="res://assets/materials/mat_fw_godray.tres" id="mat_fw_ray"]
+[ext_resource type="Material" path="res://assets/materials/mat_tunnel_gravel.tres" id="mat_grav"]
+[ext_resource type="Material" path="res://assets/materials/mat_wet_asphalt.tres" id="mat_asph"]
+[ext_resource type="Material" path="res://assets/materials/mat_puddle_wet.tres" id="mat_pud"]
+[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_002_marek.tres" id="d_marek"]
+[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_003_lena.tres" id="d_lena"]
+[ext_resource type="Resource" path="res://assets/data/characters/ast_chr_001_elias.tres" id="d_elias"]
+[ext_resource type="Resource" path="res://assets/data/zombies/ast_zom_007_fahrgast.tres" id="d_zp"]
+[ext_resource type="Resource" path="res://assets/data/zombies/ast_zom_006_gleisarbeiter.tres" id="d_zw"]
+
+[sub_resource type="Sky" id="sky_fw"]
+sky_material = ExtResource("mat_fw_sky")
 
 [sub_resource type="Environment" id="env_l01"]
-background_mode = 1
-background_color = Color(0.055, 0.068, 0.088, 1)
+background_mode = 2
+sky = SubResource("sky_fw")
 ambient_light_source = 2
-ambient_light_color = Color(0.20, 0.24, 0.30, 1)
-ambient_light_energy = 0.78
+ambient_light_color = Color(0.18, 0.36, 0.46, 1)
+ambient_light_energy = 0.68
 tonemap_mode = 3
+tonemap_exposure = 1.08
 glow_enabled = true
-glow_intensity = 0.35
-glow_bloom = 0.14
+glow_intensity = 0.48
+glow_bloom = 0.28
+glow_hdr_threshold = 0.92
 fog_enabled = true
-fog_light_color = Color(0.13, 0.16, 0.21, 1)
-fog_density = 0.022
+fog_mode = 1
+fog_light_color = Color(0.92, 0.56, 0.32, 1)
+fog_sun_scatter = 0.85
+fog_density = 0.0044
+fog_aerial_perspective = 0.82
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0085
+volumetric_fog_albedo = Color(1.0, 0.76, 0.46, 1)
+volumetric_fog_emission = Color(0.22, 0.13, 0.07, 1)
+volumetric_fog_emission_energy = 0.35
+volumetric_fog_anisotropy = 0.72
+volumetric_fog_length = 260.0
 adjustment_enabled = true
-adjustment_saturation = 0.72
+adjustment_contrast = 1.12
+adjustment_saturation = 1.18
 
 [sub_resource type="NavigationMesh" id="navmesh_l01"]
 agent_radius = 0.34
 agent_height = 1.75
 
 [sub_resource type="BoxShape3D" id="floor_col"]
-size = Vector3(60, 0.4, 150)
+size = Vector3(12, 0.4, 74)
 
 [sub_resource type="PlaneMesh" id="floor_mesh"]
-size = Vector2(60, 150)
+size = Vector2(9.2, 68)
 
 [sub_resource type="PlaneMesh" id="walkway_mesh"]
-size = Vector2(1.4, 62)
+size = Vector2(1.5, 66)
 
-[sub_resource type="PlaneMesh" id="skyline_mesh"]
-size = Vector2(96, 44)
+[sub_resource type="PlaneMesh" id="puddle_mesh"]
+size = Vector2(1.8, 3.2)
+
+[sub_resource type="CylinderMesh" id="godray_mesh"]
+top_radius = 1.2
+bottom_radius = 4.6
+height = 32.0
+radial_segments = 12
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="BoxShape3D" id="cab_floor_col"]
-size = Vector3(2.84, 0.16, 14.6)
+size = Vector3(3.44, 0.16, 12.6)
 
 [sub_resource type="BoxShape3D" id="dark_floor_col"]
-size = Vector3(2.84, 0.16, 11.0)
+size = Vector3(3.44, 0.16, 8.4)
 
 [sub_resource type="BoxShape3D" id="wall_right_col"]
-size = Vector3(0.14, 2.35, 14.6)
+size = Vector3(0.14, 2.48, 12.6)
 
 [sub_resource type="BoxShape3D" id="wall_left_front_col"]
-size = Vector3(0.14, 2.35, 11.0)
+size = Vector3(0.14, 2.48, 9.75)
 
 [sub_resource type="BoxShape3D" id="wall_left_rear_col"]
-size = Vector3(0.14, 2.35, 2.4)
+size = Vector3(0.14, 2.48, 1.55)
 
 [sub_resource type="BoxShape3D" id="wall_dark_side_col"]
-size = Vector3(0.14, 2.35, 11.0)
+size = Vector3(0.14, 2.48, 8.4)
 
 [sub_resource type="BoxShape3D" id="wall_nose_col"]
-size = Vector3(2.90, 2.35, 0.35)
+size = Vector3(3.56, 2.48, 0.35)
 
 [sub_resource type="BoxShape3D" id="bulk_side_col"]
-size = Vector3(0.96, 2.35, 0.14)
+size = Vector3(1.22, 2.48, 0.14)
 
 [sub_resource type="BoxShape3D" id="step_ramp_col"]
-size = Vector3(0.65, 0.14, 1.15)
+size = Vector3(0.75, 0.14, 1.25)
 
-[sub_resource type="BoxShape3D" id="tun_wall_col"]
-size = Vector3(0.45, 5.0, 62.0)
+[sub_resource type="BoxShape3D" id="tun_wall_l_col"]
+size = Vector3(0.45, 5.2, 66.0)
+
+[sub_resource type="BoxShape3D" id="tun_wall_r_south_col"]
+size = Vector3(0.45, 5.2, 11.4)
+
+[sub_resource type="BoxShape3D" id="tun_wall_r_north_col"]
+size = Vector3(0.45, 5.2, 48.0)
 
 [sub_resource type="BoxShape3D" id="shaft_wall_col"]
-size = Vector3(0.35, 3.6, 8.2)
+size = Vector3(0.35, 3.6, 8.6)
 
 [sub_resource type="BoxShape3D" id="shaft_back_col"]
 size = Vector3(4.2, 4.0, 0.4)
@@ -131,21 +206,37 @@ size = Vector3(1.65, 2.25, 0.14)
 size = Vector3(1.8, 1.8, 1.8)
 
 [sub_resource type="BoxShape3D" id="int_zone_sm"]
-size = Vector3(1.3, 1.8, 1.3)
+size = Vector3(1.25, 1.8, 1.25)
+
+[sub_resource type="BoxShape3D" id="int_zone_cab"]
+size = Vector3(0.46, 0.54, 0.46)
 
 [sub_resource type="BoxShape3D" id="ambush_zone"]
-size = Vector3(2.4, 2.2, 4.2)
+size = Vector3(2.9, 2.2, 3.6)
+
+[sub_resource type="StandardMaterial3D" id="rain_vis_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.95, 0.84, 0.72, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="spark_vis_mat"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.74, 0.26, 1)
+emission_enabled = true
+emission = Color(1.0, 0.60, 0.18, 1)
+emission_energy_multiplier = 4.8
 
 [sub_resource type="ParticleProcessMaterial" id="rain_mat"]
 emission_shape = 3
-emission_box_extents = Vector3(16, 1, 28)
-direction = Vector3(0, -1, 0)
-spread = 4.0
+emission_box_extents = Vector3(42, 1, 120)
+direction = Vector3(0.06, -1, 0)
+spread = 3.5
 initial_velocity_min = 13.0
 initial_velocity_max = 17.0
 
 [sub_resource type="BoxMesh" id="rain_drop"]
-size = Vector3(0.016, 0.46, 0.016)
+material = SubResource("rain_vis_mat")
+size = Vector3(0.016, 0.48, 0.016)
 
 [sub_resource type="ParticleProcessMaterial" id="win_rain_mat"]
 emission_shape = 3
@@ -155,16 +246,6 @@ spread = 8.0
 initial_velocity_min = 6.0
 initial_velocity_max = 9.0
 
-[sub_resource type="ParticleProcessMaterial" id="exp_mat"]
-direction = Vector3(0, 1, 0)
-spread = 65.0
-initial_velocity_min = 7.0
-initial_velocity_max = 20.0
-
-[sub_resource type="SphereMesh" id="exp_puff"]
-radius = 1.6
-height = 3.2
-
 [sub_resource type="ParticleProcessMaterial" id="spark_mat"]
 direction = Vector3(0, 0.4, 1)
 spread = 35.0
@@ -172,39 +253,48 @@ initial_velocity_min = 4.0
 initial_velocity_max = 9.0
 
 [sub_resource type="BoxMesh" id="spark_mesh"]
-size = Vector3(0.04, 0.04, 0.12)
+material = SubResource("spark_vis_mat")
+size = Vector3(0.04, 0.04, 0.14)
 
 [node name="Level01ZugTunnel" type="Node3D"]
-script = ExtResource("1_lvl")
+script = ExtResource("s_lvl")
+
+[node name="LevelStandaloneGuard" type="Node" parent="."]
+script = ExtResource("s_guard")
+
+[node name="NoiseRippleManager" type="Node3D" parent="."]
+script = ExtResource("s_ripple")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env_l01")
 
-[node name="MoonLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.766, -0.454, 0.454, 0, 0.707, 0.707, -0.642, -0.541, 0.541, 14, 24, 38)
-light_color = Color(0.56, 0.66, 0.80, 1)
-light_energy = 1.15
+[node name="SunsetSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7665, 0.1549, -0.6232, 0.0000, 0.9705, 0.2413, 0.6422, -0.1849, 0.7439, -124.0000, 48.0000, 268.0000)
+light_color = Color(1.0, 0.76, 0.40, 1)
+light_energy = 2.35
+light_volumetric_fog_energy = 2.8
 shadow_enabled = true
+directional_shadow_max_distance = 360.0
 
 [node name="PerspectiveRig" type="Node3D" parent="."]
-script = ExtResource("2_rig")
+script = ExtResource("s_rig")
 
 [node name="CharacterSwitchManager" type="Node" parent="."]
-script = ExtResource("3_sw")
+script = ExtResource("s_sw")
 
 [node name="CutscenePlayer" type="Node" parent="."]
-script = ExtResource("4_cp")
+script = ExtResource("s_cp")
 perspective_rig_path = NodePath("../PerspectiveRig")
 markers_root_path = NodePath("../CutsceneMarkers")
 
 [node name="ObjectiveManager" type="Node" parent="."]
-script = ExtResource("5_om")
+script = ExtResource("s_om")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("navmesh_l01")
 
 [node name="TunnelFloor" type="StaticBody3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 6)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, -0.2000, -14.0000)
 collision_layer = 1
 collision_mask = 0
 
@@ -212,153 +302,780 @@ collision_mask = 0
 shape = SubResource("floor_col")
 
 [node name="BallastVisual" type="MeshInstance3D" parent="NavigationRegion3D/TunnelFloor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.2000, 0.0000)
 mesh = SubResource("floor_mesh")
-surface_material_override/0 = ExtResource("48_grav")
+surface_material_override/0 = ExtResource("mat_grav")
 
 [node name="WalkwayLeft" type="MeshInstance3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.02, -13)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -2.7500, 0.0200, -14.0000)
 mesh = SubResource("walkway_mesh")
-surface_material_override/0 = ExtResource("49_asph")
+surface_material_override/0 = ExtResource("mat_asph")
 
 [node name="WalkwayRight" type="MeshInstance3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.02, -13)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.7500, 0.0200, -14.0000)
 mesh = SubResource("walkway_mesh")
-surface_material_override/0 = ExtResource("49_asph")
+surface_material_override/0 = ExtResource("mat_asph")
+
+[node name="ExteriorWorld" type="Node3D" parent="."]
+script = ExtResource("s_fwstyle")
+
+[node name="GorgeTerrain" parent="ExteriorWorld" instance=ExtResource("m_gorge_t")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 245.0000)
+
+[node name="ApproachTerrain" parent="ExteriorWorld" instance=ExtResource("m_appr_t")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 90.0000)
+
+[node name="MountainRing" parent="ExteriorWorld" instance=ExtResource("m_mring")]
+transform = Transform3D(1.2500, 0.0000, 0.0000, 0.0000, 1.2500, 0.0000, -0.0000, 0.0000, 1.2500, 50.0000, -8.0000, 185.0000)
+
+[node name="GorgeRiver" parent="ExteriorWorld" instance=ExtResource("m_river")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, -33.5000, 240.0000)
+
+[node name="SteelViaductBridge" parent="ExteriorWorld" instance=ExtResource("m_viaduct")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 240.0000)
+
+[node name="CityDistrict" type="Node3D" parent="ExteriorWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 185.0000, 8.0000, 225.0000)
+
+[node name="CityTerrain" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_city_t")]
+
+[node name="CityAvenueMain1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_road")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0400, -22.0000)
+
+[node name="CityAvenueMain2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_road")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0400, 24.0000)
+
+[node name="CityCrossStreet" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_road")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -4.0000, 0.0500, 2.0000)
+
+[node name="CityCar1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_car")]
+transform = Transform3D(0.9613, 0.0000, 0.2756, 0.0000, 1.0000, 0.0000, -0.2756, 0.0000, 0.9613, -1.8000, 0.0600, -12.0000)
+
+[node name="CityCar2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_car")]
+transform = Transform3D(-0.9781, 0.0000, -0.2079, 0.0000, 1.0000, 0.0000, 0.2079, 0.0000, -0.9781, 2.1000, 0.0600, 14.0000)
+
+[node name="CityCar3" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_car")]
+transform = Transform3D(0.1392, 0.0000, 0.9903, 0.0000, 1.0000, 0.0000, -0.9903, 0.0000, 0.1392, -16.0000, 0.0600, 0.8000)
+
+[node name="CitySubstation" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_subst")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, 38.0000, 0.0000, -48.0000)
+
+[node name="CityExplosionZone" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_cityx")]
+transform = Transform3D(1.2839, 0.0000, -0.4172, 0.0000, 1.3500, 0.0000, 0.4172, 0.0000, 1.2839, 4.0000, 0.0000, -8.0000)
+
+[node name="CitySkylineA1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_citya")]
+transform = Transform3D(1.2310, 0.0000, 0.2171, 0.0000, 1.2500, 0.0000, -0.2171, 0.0000, 1.2310, -26.0000, 0.0000, -44.0000)
+
+[node name="CitySkylineB1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_cityb")]
+transform = Transform3D(1.1329, 0.0000, -0.5283, 0.0000, 1.2500, 0.0000, 0.5283, 0.0000, 1.1329, 32.0000, 0.0000, -34.0000)
+
+[node name="CitySkylineA2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_citya")]
+transform = Transform3D(-1.1591, 0.0000, -0.3106, 0.0000, 1.2000, 0.0000, 0.3106, 0.0000, -1.1591, 28.0000, 0.0000, 42.0000)
+
+[node name="CitySkylineB2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_cityb")]
+transform = Transform3D(-1.1818, 0.0000, 0.2084, 0.0000, 1.2000, 0.0000, -0.2084, 0.0000, -1.1818, -32.0000, 0.0000, 38.0000)
+
+[node name="CityChurch" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_ch")]
+transform = Transform3D(1.0663, 0.0000, 0.4308, 0.0000, 1.1500, 0.0000, -0.4308, 0.0000, 1.0663, -18.0000, 0.0000, -14.0000)
+
+[node name="CityStation" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_stat")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -36.0000, 0.0000, -4.0000)
+
+[node name="CityStellwerk" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_stw")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -46.0000, 0.0000, -18.0000)
+
+[node name="CityWarehouse" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_wh")]
+transform = Transform3D(0.0000, 0.0000, -1.0500, 0.0000, 1.0500, 0.0000, 1.0500, 0.0000, 0.0000, 34.0000, 0.0000, -8.0000)
+
+[node name="CityWaterTower" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_wt")]
+transform = Transform3D(1.0500, 0.0000, 0.0000, 0.0000, 1.0500, 0.0000, -0.0000, 0.0000, 1.0500, 44.0000, 0.0000, 14.0000)
+
+[node name="CityApt1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_apt")]
+transform = Transform3D(0.0000, 0.0000, 1.1000, 0.0000, 1.1000, 0.0000, -1.1000, 0.0000, 0.0000, -14.0000, 0.0000, 16.0000)
+
+[node name="CityApt2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_apt")]
+transform = Transform3D(0.0000, 0.0000, -1.1000, 0.0000, 1.1000, 0.0000, 1.1000, 0.0000, 0.0000, 14.0000, 0.0000, 18.0000)
+
+[node name="CityApt3" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_apt")]
+transform = Transform3D(0.0959, 0.0000, -1.0958, 0.0000, 1.1000, 0.0000, 1.0958, 0.0000, 0.0959, 16.0000, 0.0000, -28.0000)
+
+[node name="CityShop1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_shop")]
+transform = Transform3D(0.0000, 0.0000, 1.0500, 0.0000, 1.0500, 0.0000, -1.0500, 0.0000, 0.0000, -13.0000, 0.0000, -32.0000)
+
+[node name="CityShop2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_shop")]
+transform = Transform3D(0.0915, 0.0000, 1.0460, 0.0000, 1.0500, 0.0000, -1.0460, 0.0000, 0.0915, -13.0000, 0.0000, 34.0000)
+
+[node name="CityShop3" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_shop")]
+transform = Transform3D(0.0000, 0.0000, -1.0500, 0.0000, 1.0500, 0.0000, 1.0500, 0.0000, 0.0000, 13.0000, 0.0000, 36.0000)
+
+[node name="CityHouseG1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_hgab")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -28.0000, 0.0000, 16.0000)
+
+[node name="CityHouseG2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_hgab")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 26.0000, 0.0000, 16.0000)
+
+[node name="CityHouseT1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_htim")]
+transform = Transform3D(0.9781, 0.0000, 0.2079, 0.0000, 1.0000, 0.0000, -0.2079, 0.0000, 0.9781, -28.0000, 0.0000, -28.0000)
+
+[node name="CityHouseT2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_htim")]
+transform = Transform3D(0.9511, 0.0000, -0.3090, 0.0000, 1.0000, 0.0000, 0.3090, 0.0000, 0.9511, 28.0000, 0.0000, -20.0000)
+
+[node name="CityBarnOutskirt" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_barn")]
+transform = Transform3D(0.8192, 0.0000, 0.5736, 0.0000, 1.0000, 0.0000, -0.5736, 0.0000, 0.8192, -48.0000, 0.0000, 48.0000)
+
+[node name="CityQuarterW1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_cla")]
+transform = Transform3D(0.9659, 0.0000, 0.2588, 0.0000, 1.0000, 0.0000, -0.2588, 0.0000, 0.9659, -46.0000, 0.0000, 18.0000)
+
+[node name="CityQuarterW2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_clb")]
+transform = Transform3D(0.9781, 0.0000, -0.2079, 0.0000, 1.0000, 0.0000, 0.2079, 0.0000, 0.9781, -44.0000, 0.0000, -48.0000)
+
+[node name="CityQuarterE1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_clb")]
+transform = Transform3D(0.9397, 0.0000, -0.3420, 0.0000, 1.0000, 0.0000, 0.3420, 0.0000, 0.9397, 48.0000, 0.0000, 32.0000)
+
+[node name="CityQuarterE2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_cla")]
+transform = Transform3D(-0.9659, 0.0000, 0.2588, 0.0000, 1.0000, 0.0000, -0.2588, 0.0000, -0.9659, 46.0000, 0.0000, -44.0000)
+
+[node name="CityQuarterN1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_cla")]
+transform = Transform3D(1.0398, 0.0000, 0.1461, 0.0000, 1.0500, 0.0000, -0.1461, 0.0000, 1.0398, 0.0000, 0.0000, 62.0000)
+
+[node name="CityQuarterS1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("b_clb")]
+transform = Transform3D(-1.0398, 0.0000, -0.1461, 0.0000, 1.0500, 0.0000, 0.1461, 0.0000, -1.0398, 0.0000, 0.0000, -64.0000)
+
+[node name="CityParkTree1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_decid")]
+transform = Transform3D(0.8157, 0.0000, 0.3804, 0.0000, 0.9000, 0.0000, -0.3804, 0.0000, 0.8157, -22.0000, 0.0000, 4.0000)
+
+[node name="CityParkTree2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_decid")]
+transform = Transform3D(0.6894, 0.0000, -0.5785, 0.0000, 0.9000, 0.0000, 0.5785, 0.0000, 0.6894, 22.0000, 0.0000, 4.0000)
+
+[node name="CityEdgePine1" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_pine")]
+transform = Transform3D(1.2074, 0.0000, 0.3235, 0.0000, 1.2500, 0.0000, -0.3235, 0.0000, 1.2074, -56.0000, -2.0000, -10.0000)
+
+[node name="CityEdgePine2" parent="ExteriorWorld/CityDistrict" instance=ExtResource("m_pine")]
+transform = Transform3D(0.6250, 0.0000, -1.0825, 0.0000, 1.2500, 0.0000, 1.0825, 0.0000, 0.6250, -54.0000, -2.0000, 32.0000)
+
+[node name="ForestWilderness" type="Node3D" parent="ExteriorWorld"]
+
+[node name="CliffL1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(1.1055, 0.0000, 0.3170, 0.0000, 1.1500, 0.0000, -0.3170, 0.0000, 1.1055, -14.5000, 0.0000, 24.0000)
+
+[node name="CliffL2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(1.1644, 0.0000, -0.2903, 0.0000, 1.2000, 0.0000, 0.2903, 0.0000, 1.1644, -17.5000, 0.0000, 44.0000)
+
+[node name="CliffL3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(1.0663, 0.0000, 0.4308, 0.0000, 1.1500, 0.0000, -0.4308, 0.0000, 1.0663, -22.0000, 0.0000, 68.0000)
+
+[node name="CliffL4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(1.2839, 0.0000, -0.4172, 0.0000, 1.3500, 0.0000, 0.4172, 0.0000, 1.2839, -32.0000, 0.0000, 108.0000)
+
+[node name="CliffR1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(-1.1158, 0.0000, 0.2782, 0.0000, 1.1500, 0.0000, -0.2782, 0.0000, -1.1158, 14.5000, 0.0000, 24.0000)
+
+[node name="CliffR2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(-1.1738, 0.0000, -0.2495, 0.0000, 1.2000, 0.0000, 0.2495, 0.0000, -1.1738, 17.5000, 0.0000, 44.0000)
+
+[node name="CliffR3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(-1.0154, 0.0000, 0.5399, 0.0000, 1.1500, 0.0000, -0.5399, 0.0000, -1.0154, 22.0000, 0.0000, 68.0000)
+
+[node name="CliffR4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(-1.3426, 0.0000, 0.1411, 0.0000, 1.3500, 0.0000, -0.1411, 0.0000, -1.3426, 32.0000, 0.0000, 108.0000)
+
+[node name="CliffOutcropL" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(0.5674, 0.0000, 0.4433, 0.0000, 0.7200, 0.0000, -0.4433, 0.0000, 0.5674, -13.5000, 0.0000, 32.0000)
+
+[node name="CliffOutcropR" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_cliff")]
+transform = Transform3D(-0.5351, 0.0000, -0.4818, 0.0000, 0.7200, 0.0000, 0.4818, 0.0000, -0.5351, 13.8000, 0.0000, 34.0000)
+
+[node name="BirchGrove1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(1.1108, 0.0000, 0.2976, 0.0000, 1.1500, 0.0000, -0.2976, 0.0000, 1.1108, -11.0000, 0.4000, 28.0000)
+
+[node name="BirchGrove2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(0.8546, 0.0000, -0.7695, 0.0000, 1.1500, 0.0000, 0.7695, 0.0000, 0.8546, 11.0000, 0.4000, 30.0000)
+
+[node name="BirchGrove3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(0.3106, 0.0000, 1.1591, 0.0000, 1.2000, 0.0000, -1.1591, 0.0000, 0.3106, -12.5000, 0.2000, 48.0000)
+
+[node name="BirchGrove4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(-0.4036, 0.0000, -1.1088, 0.0000, 1.1800, 0.0000, 1.1088, 0.0000, -0.4036, 12.0000, 0.2000, 50.0000)
+
+[node name="BirchGrove5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(1.0772, 0.0000, 0.5728, 0.0000, 1.2200, 0.0000, -0.5728, 0.0000, 1.0772, -13.0000, 0.0000, 72.0000)
+
+[node name="BirchGrove6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(0.5071, 0.0000, -1.0876, 0.0000, 1.2000, 0.0000, 1.0876, 0.0000, 0.5071, 13.0000, 0.0000, 76.0000)
+
+[node name="BirchGrove7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(-0.9576, 0.0000, 0.8035, 0.0000, 1.2500, 0.0000, -0.8035, 0.0000, -0.9576, -14.0000, 0.0000, 98.0000)
+
+[node name="BirchGrove8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(1.0566, 0.0000, -0.6100, 0.0000, 1.2200, 0.0000, 0.6100, 0.0000, 1.0566, 14.0000, 0.0000, 102.0000)
+
+[node name="BirchGrove9" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(0.6998, 0.0000, 0.9994, 0.0000, 1.2200, 0.0000, -0.9994, 0.0000, 0.6998, -13.5000, 0.0000, 126.0000)
+
+[node name="BirchGrove10" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(0.1046, 0.0000, -1.1954, 0.0000, 1.2000, 0.0000, 1.1954, 0.0000, 0.1046, 13.5000, 0.0000, 130.0000)
+
+[node name="BirchGrove11" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(1.1222, 0.0000, 0.3646, 0.0000, 1.1800, 0.0000, -0.3646, 0.0000, 1.1222, -14.5000, 0.0000, 152.0000)
+
+[node name="BirchGrove12" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_birch")]
+transform = Transform3D(0.7265, 0.0000, -0.9299, 0.0000, 1.1800, 0.0000, 0.9299, 0.0000, 0.7265, 14.5000, 0.0000, 154.0000)
+
+[node name="Pine1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.1276, 0.0000, 0.4104, 0.0000, 1.2000, 0.0000, -0.4104, 0.0000, 1.1276, -13.5000, 4.8000, 20.0000)
+
+[node name="Pine2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.9830, 0.0000, -0.6883, 0.0000, 1.2000, 0.0000, 0.6883, 0.0000, 0.9830, 13.5000, 4.8000, 20.0000)
+
+[node name="Pine3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.6596, 0.0000, 0.9420, 0.0000, 1.1500, 0.0000, -0.9420, 0.0000, 0.6596, -6.2000, 8.8000, 17.5000)
+
+[node name="Pine4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.1997, 0.0000, -1.1325, 0.0000, 1.1500, 0.0000, 1.1325, 0.0000, 0.1997, 6.2000, 8.8000, 17.5000)
+
+[node name="Pine5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-0.4446, 0.0000, 1.2216, 0.0000, 1.3000, 0.0000, -1.2216, 0.0000, -0.4446, -22.0000, 4.5000, 32.0000)
+
+[node name="Pine6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-1.0649, 0.0000, -0.7456, 0.0000, 1.3000, 0.0000, 0.7456, 0.0000, -1.0649, 22.0000, 4.5000, 32.0000)
+
+[node name="Pine7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.2912, 0.0000, 0.2744, 0.0000, 1.3200, 0.0000, -0.2744, 0.0000, 1.2912, -24.0000, 1.5000, 58.0000)
+
+[node name="Pine8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-0.1150, 0.0000, 1.3150, 0.0000, 1.3200, 0.0000, -1.3150, 0.0000, -0.1150, 24.0000, 1.5000, 58.0000)
+
+[node name="Pine9" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.9033, 0.0000, -1.0032, 0.0000, 1.3500, 0.0000, 1.0032, 0.0000, 0.9033, -24.0000, 0.0000, 84.0000)
+
+[node name="Pine10" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.4617, 0.0000, 1.2686, 0.0000, 1.3500, 0.0000, -1.2686, 0.0000, 0.4617, 24.0000, 0.0000, 84.0000)
+
+[node name="Pine11" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.1703, 0.0000, 0.7313, 0.0000, 1.3800, 0.0000, -0.7313, 0.0000, 1.1703, -26.0000, 0.0000, 114.0000)
+
+[node name="Pine12" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.4264, 0.0000, -1.3125, 0.0000, 1.3800, 0.0000, 1.3125, 0.0000, 0.4264, 26.0000, 0.0000, 114.0000)
+
+[node name="Pine13" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-0.6900, 0.0000, 1.1951, 0.0000, 1.3800, 0.0000, -1.1951, 0.0000, -0.6900, -26.0000, 0.0000, 144.0000)
+
+[node name="Pine14" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-0.4720, 0.0000, -1.2968, 0.0000, 1.3800, 0.0000, 1.2968, 0.0000, -0.4720, 26.0000, 0.0000, 144.0000)
+
+[node name="Pine15" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.4266, 0.0000, 0.4635, 0.0000, 1.5000, 0.0000, -0.4635, 0.0000, 1.4266, -48.0000, 0.5000, 92.0000)
+
+[node name="Pine16" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.3244, 0.0000, -0.7042, 0.0000, 1.5000, 0.0000, 0.7042, 0.0000, 1.3244, 48.0000, 0.5000, 92.0000)
+
+[node name="Pine17" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.2157, 0.0000, 1.5349, 0.0000, 1.5500, 0.0000, -1.5349, 0.0000, 0.2157, -52.0000, 0.5000, 132.0000)
+
+[node name="Pine18" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.6795, 0.0000, -1.3931, 0.0000, 1.5500, 0.0000, 1.3931, 0.0000, 0.6795, 52.0000, 0.5000, 132.0000)
+
+[node name="Pine19" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.1509, 0.0000, 1.1115, 0.0000, 1.6000, 0.0000, -1.1115, 0.0000, 1.1509, -68.0000, 4.0000, 70.0000)
+
+[node name="Pine20" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.0558, 0.0000, -1.5990, 0.0000, 1.6000, 0.0000, 1.5990, 0.0000, 0.0558, 68.0000, 4.0000, 70.0000)
+
+[node name="Pine21" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.5938, 0.0000, 0.4271, 0.0000, 1.6500, 0.0000, -0.4271, 0.0000, 1.5938, -74.0000, 7.0000, 118.0000)
+
+[node name="Pine22" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.4954, 0.0000, -0.6973, 0.0000, 1.6500, 0.0000, 0.6973, 0.0000, 1.4954, 74.0000, 7.0000, 118.0000)
+
+[node name="Pine23" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.0000, 0.0000, 1.6500, 0.0000, 1.6500, 0.0000, -1.6500, 0.0000, 0.0000, -76.0000, 8.0000, 156.0000)
+
+[node name="Pine24" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.5643, 0.0000, -1.5505, 0.0000, 1.6500, 0.0000, 1.5505, 0.0000, 0.5643, 76.0000, 8.0000, 156.0000)
+
+[node name="WoodDecid1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.4006, 0.0000, 0.3753, 0.0000, 1.4500, 0.0000, -0.3753, 0.0000, 1.4006, -36.0000, 0.0000, 76.0000)
+
+[node name="WoodDecid2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.0253, 0.0000, -1.0253, 0.0000, 1.4500, 0.0000, 1.0253, 0.0000, 1.0253, 36.0000, 0.0000, 76.0000)
+
+[node name="WoodDecid3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.1307, 0.0000, 1.4943, 0.0000, 1.5000, 0.0000, -1.4943, 0.0000, 0.1307, -38.0000, 0.0000, 108.0000)
+
+[node name="WoodDecid4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-0.1307, 0.0000, -1.4943, 0.0000, 1.5000, 0.0000, 1.4943, 0.0000, -0.1307, 38.0000, 0.0000, 108.0000)
+
+[node name="WoodDecid5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-1.0607, 0.0000, 1.0607, 0.0000, 1.5000, 0.0000, -1.0607, 0.0000, -1.0607, -38.0000, 0.0000, 142.0000)
+
+[node name="WoodDecid6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-1.0607, 0.0000, -1.0607, 0.0000, 1.5000, 0.0000, 1.0607, 0.0000, -1.0607, 38.0000, 0.0000, 142.0000)
+
+[node name="WoodDecid7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.2257, 0.0000, 1.0285, 0.0000, 1.6000, 0.0000, -1.0285, 0.0000, 1.2257, -60.0000, 2.0000, 104.0000)
+
+[node name="WoodDecid8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.9177, 0.0000, -1.3106, 0.0000, 1.6000, 0.0000, 1.3106, 0.0000, 0.9177, 60.0000, 2.0000, 104.0000)
+
+[node name="GorgeCanopy1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.5455, 0.0000, 0.4141, 0.0000, 1.6000, 0.0000, -0.4141, 0.0000, 1.5455, -18.0000, -24.0000, 184.0000)
+
+[node name="GorgeCanopy2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.2257, 0.0000, -1.0285, 0.0000, 1.6000, 0.0000, 1.0285, 0.0000, 1.2257, 18.0000, -24.0000, 186.0000)
+
+[node name="GorgeCanopy3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.7185, 0.0000, 1.5407, 0.0000, 1.7000, 0.0000, -1.5407, 0.0000, 0.7185, -22.0000, -32.0000, 210.0000)
+
+[node name="GorgeCanopy4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-0.1482, 0.0000, -1.6935, 0.0000, 1.7000, 0.0000, 1.6935, 0.0000, -0.1482, 22.0000, -32.0000, 212.0000)
+
+[node name="GorgeCanopy5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-0.8750, 0.0000, 1.5155, 0.0000, 1.7500, 0.0000, -1.5155, 0.0000, -0.8750, -16.0000, -33.0000, 238.0000)
+
+[node name="GorgeCanopy6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-1.1249, 0.0000, -1.3406, 0.0000, 1.7500, 0.0000, 1.3406, 0.0000, -1.1249, 16.0000, -33.0000, 240.0000)
+
+[node name="GorgeCanopy7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.4417, 0.0000, 0.9009, 0.0000, 1.7000, 0.0000, -0.9009, 0.0000, 1.4417, -22.0000, -31.0000, 266.0000)
+
+[node name="GorgeCanopy8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.9009, 0.0000, -1.4417, 0.0000, 1.7000, 0.0000, 1.4417, 0.0000, 0.9009, 22.0000, -31.0000, 268.0000)
+
+[node name="GorgeCanopy9" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.1394, 0.0000, 1.5939, 0.0000, 1.6000, 0.0000, -1.5939, 0.0000, 0.1394, -18.0000, -20.0000, 294.0000)
+
+[node name="GorgeCanopy10" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.4835, 0.0000, -0.5994, 0.0000, 1.6000, 0.0000, 0.5994, 0.0000, 1.4835, 18.0000, -20.0000, 296.0000)
+
+[node name="GorgeCanopy11" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.7727, 0.0000, 0.3126, 0.0000, 1.8000, 0.0000, -0.3126, 0.0000, 1.7727, -44.0000, -14.0000, 200.0000)
+
+[node name="GorgeCanopy12" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.4659, 0.0000, -1.7387, 0.0000, 1.8000, 0.0000, 1.7387, 0.0000, 0.4659, 44.0000, -14.0000, 204.0000)
+
+[node name="GorgeCanopy13" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.1570, 0.0000, 1.3789, 0.0000, 1.8000, 0.0000, -1.3789, 0.0000, 1.1570, -48.0000, -24.0000, 238.0000)
+
+[node name="GorgeCanopy14" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(0.8450, 0.0000, -1.5893, 0.0000, 1.8000, 0.0000, 1.5893, 0.0000, 0.8450, 48.0000, -24.0000, 238.0000)
+
+[node name="GorgeCanopy15" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-1.5154, 0.0000, 1.0611, 0.0000, 1.8500, 0.0000, -1.0611, 0.0000, -1.5154, -54.0000, -12.0000, 268.0000)
+
+[node name="GorgeCanopy16" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(-0.7818, 0.0000, -1.6767, 0.0000, 1.8500, 0.0000, 1.6767, 0.0000, -0.7818, 54.0000, -12.0000, 268.0000)
+
+[node name="GorgeCanopy17" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.1519, 0.0000, 1.0372, 0.0000, 1.5500, 0.0000, -1.0372, 0.0000, 1.1519, -24.0000, -4.0000, 318.0000)
+
+[node name="GorgeCanopy18" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_decid")]
+transform = Transform3D(1.0372, 0.0000, -1.1519, 0.0000, 1.5500, 0.0000, 1.1519, 0.0000, 1.0372, 24.0000, -4.0000, 320.0000)
+
+[node name="GorgePine1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.4095, 0.0000, 0.5130, 0.0000, 1.5000, 0.0000, -0.5130, 0.0000, 1.4095, -32.0000, -22.0000, 224.0000)
+
+[node name="GorgePine2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.7500, 0.0000, -1.2990, 0.0000, 1.5000, 0.0000, 1.2990, 0.0000, 0.7500, 32.0000, -22.0000, 226.0000)
+
+[node name="GorgePine3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.0000, 0.0000, 1.5500, 0.0000, 1.5500, 0.0000, -1.5500, 0.0000, 0.0000, -36.0000, -18.0000, 280.0000)
+
+[node name="GorgePine4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-0.7750, 0.0000, -1.3423, 0.0000, 1.5500, 0.0000, 1.3423, 0.0000, -0.7750, 36.0000, -18.0000, 282.0000)
+
+[node name="GorgePine5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.2716, 0.0000, 0.2703, 0.0000, 1.3000, 0.0000, -0.2703, 0.0000, 1.2716, -14.0000, -2.0000, 166.0000)
+
+[node name="GorgePine6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.0777, 0.0000, -0.7270, 0.0000, 1.3000, 0.0000, 0.7270, 0.0000, 1.0777, 14.0000, -2.0000, 166.0000)
+
+[node name="GorgePine7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.5705, 0.0000, 1.2235, 0.0000, 1.3500, 0.0000, -1.2235, 0.0000, 0.5705, -12.0000, 0.0000, 324.0000)
+
+[node name="GorgePine8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(1.0032, 0.0000, -0.9033, 0.0000, 1.3500, 0.0000, 0.9033, 0.0000, 1.0032, 12.0000, 0.0000, 324.0000)
+
+[node name="Meadow1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(1.3295, 0.0000, 0.2344, 0.0000, 1.3500, 0.0000, -0.2344, 0.0000, 1.3295, -7.2000, 0.0000, 26.0000)
+
+[node name="Meadow2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(0.1177, 0.0000, 1.3449, 0.0000, 1.3500, 0.0000, -1.3449, 0.0000, 0.1177, 7.2000, 0.0000, 28.0000)
+
+[node name="Meadow3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(0.9899, 0.0000, -0.9899, 0.0000, 1.4000, 0.0000, 0.9899, 0.0000, 0.9899, -7.6000, 0.0000, 44.0000)
+
+[node name="Meadow4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(-0.7000, 0.0000, 1.2124, 0.0000, 1.4000, 0.0000, -1.2124, 0.0000, -0.7000, 7.6000, 0.0000, 46.0000)
+
+[node name="Meadow5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(1.2557, 0.0000, 0.7250, 0.0000, 1.4500, 0.0000, -0.7250, 0.0000, 1.2557, -8.0000, 0.0000, 66.0000)
+
+[node name="Meadow6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(0.2518, 0.0000, -1.4280, 0.0000, 1.4500, 0.0000, 1.4280, 0.0000, 0.2518, 8.0000, 0.0000, 68.0000)
+
+[node name="Meadow7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(0.6807, 0.0000, 1.2803, 0.0000, 1.4500, 0.0000, -1.2803, 0.0000, 0.6807, -8.2000, 0.0000, 92.0000)
+
+[node name="Meadow8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(-0.7250, 0.0000, -1.2557, 0.0000, 1.4500, 0.0000, 1.2557, 0.0000, -0.7250, 8.2000, 0.0000, 94.0000)
+
+[node name="Meadow9" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(1.3790, 0.0000, 0.4481, 0.0000, 1.4500, 0.0000, -0.4481, 0.0000, 1.3790, -8.2000, 0.0000, 122.0000)
+
+[node name="Meadow10" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(1.1878, 0.0000, -0.8317, 0.0000, 1.4500, 0.0000, 0.8317, 0.0000, 1.1878, 8.2000, 0.0000, 124.0000)
+
+[node name="Meadow11" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(-0.1264, 0.0000, 1.4445, 0.0000, 1.4500, 0.0000, -1.4445, 0.0000, -0.1264, -8.2000, 0.0000, 150.0000)
+
+[node name="Meadow12" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(-1.2557, 0.0000, -0.7250, 0.0000, 1.4500, 0.0000, 0.7250, 0.0000, -1.2557, 8.2000, 0.0000, 152.0000)
+
+[node name="BushRock1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(1.2074, 0.0000, 0.3235, 0.0000, 1.2500, 0.0000, -0.3235, 0.0000, 1.2074, -6.8000, 0.0000, 22.0000)
+
+[node name="BushRock2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(0.5283, 0.0000, -1.1329, 0.0000, 1.2500, 0.0000, 1.1329, 0.0000, 0.5283, 6.8000, 0.0000, 23.0000)
+
+[node name="BushRock3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(-0.3494, 0.0000, 1.3040, 0.0000, 1.3500, 0.0000, -1.3040, 0.0000, -0.3494, -8.0000, 0.0000, 56.0000)
+
+[node name="BushRock4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(-1.0342, 0.0000, -0.8678, 0.0000, 1.3500, 0.0000, 0.8678, 0.0000, -1.0342, 8.0000, 0.0000, 58.0000)
+
+[node name="BushRock5" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(1.1449, 0.0000, 0.7154, 0.0000, 1.3500, 0.0000, -0.7154, 0.0000, 1.1449, -9.0000, 0.0000, 108.0000)
+
+[node name="BushRock6" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(0.4172, 0.0000, -1.2839, 0.0000, 1.3500, 0.0000, 1.2839, 0.0000, 0.4172, 9.0000, 0.0000, 112.0000)
+
+[node name="ForestPineEdge1" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.8808, 0.0000, 0.3559, 0.0000, 0.9500, 0.0000, -0.3559, 0.0000, 0.8808, -9.5000, 0.0000, 36.0000)
+
+[node name="ForestPineEdge2" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.3249, 0.0000, -0.8927, 0.0000, 0.9500, 0.0000, 0.8927, 0.0000, 0.3249, 9.8000, 0.0000, 38.0000)
+
+[node name="ForestPineEdge3" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(-0.3933, 0.0000, 0.9735, 0.0000, 1.0500, 0.0000, -0.9735, 0.0000, -0.3933, -10.0000, 0.0000, 82.0000)
+
+[node name="ForestPineEdge4" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_pine")]
+transform = Transform3D(0.8601, 0.0000, -0.6023, 0.0000, 1.0500, 0.0000, 0.6023, 0.0000, 0.8601, 10.0000, 0.0000, 86.0000)
+
+[node name="BushRock7" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(0.8810, 0.0000, 0.7392, 0.0000, 1.1500, 0.0000, -0.7392, 0.0000, 0.8810, -6.2000, 0.0000, 30.0000)
+
+[node name="BushRock8" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(0.1910, 0.0000, -1.0833, 0.0000, 1.1000, 0.0000, 1.0833, 0.0000, 0.1910, 6.4000, 0.0000, 35.0000)
+
+[node name="BushRock9" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(1.2074, 0.0000, 0.3235, 0.0000, 1.2500, 0.0000, -0.3235, 0.0000, 1.2074, -7.0000, 0.0000, 138.0000)
+
+[node name="MeadowPortalL" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(1.0833, 0.0000, 0.1910, 0.0000, 1.1000, 0.0000, -0.1910, 0.0000, 1.0833, -5.8000, 0.0000, 21.5000)
+
+[node name="MeadowPortalR" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_grass")]
+transform = Transform3D(-0.8426, 0.0000, 0.7071, 0.0000, 1.1000, 0.0000, -0.7071, 0.0000, -0.8426, 5.8000, 0.0000, 21.5000)
+
+[node name="BushRock10" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(0.9011, 0.0000, 0.6309, 0.0000, 1.1000, 0.0000, -0.6309, 0.0000, 0.9011, -7.8000, 0.0000, 40.0000)
+
+[node name="BushRock11" parent="ExteriorWorld/ForestWilderness" instance=ExtResource("m_bush")]
+transform = Transform3D(0.8546, 0.0000, -0.7695, 0.0000, 1.1500, 0.0000, 0.7695, 0.0000, 0.8546, 8.2000, 0.0000, 118.0000)
+
+[node name="FirewatchGodRays" type="Node3D" parent="ExteriorWorld"]
+
+[node name="GodRay1" type="MeshInstance3D" parent="ExteriorWorld/FirewatchGodRays"]
+transform = Transform3D(0.8489, -0.0819, -0.5221, 0.3981, 0.7488, 0.5299, 0.3476, -0.6577, 0.6683, -4.0000, 12.0000, 36.0000)
+mesh = SubResource("godray_mesh")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="GodRay2" type="MeshInstance3D" parent="ExteriorWorld/FirewatchGodRays"]
+transform = Transform3D(0.9763, -0.0942, -0.6004, 0.4579, 0.8611, 0.6094, 0.3997, -0.7564, 0.7685, 5.0000, 13.0000, 62.0000)
+mesh = SubResource("godray_mesh")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="GodRay3" type="MeshInstance3D" parent="ExteriorWorld/FirewatchGodRays"]
+transform = Transform3D(1.0612, -0.1024, -0.6526, 0.4977, 0.9360, 0.6624, 0.4344, -0.8222, 0.8353, -6.0000, 13.0000, 96.0000)
+mesh = SubResource("godray_mesh")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="GodRay4" type="MeshInstance3D" parent="ExteriorWorld/FirewatchGodRays"]
+transform = Transform3D(1.0612, -0.1024, -0.6526, 0.4977, 0.9360, 0.6624, 0.4344, -0.8222, 0.8353, 4.0000, 13.5000, 134.0000)
+mesh = SubResource("godray_mesh")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="GodRay5" type="MeshInstance3D" parent="ExteriorWorld/FirewatchGodRays"]
+transform = Transform3D(1.2310, -0.1187, -0.7571, 0.5773, 1.0857, 0.7684, 0.5040, -0.9537, 0.9690, -8.0000, 11.0000, 196.0000)
+mesh = SubResource("godray_mesh")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
+
+[node name="GodRay6" type="MeshInstance3D" parent="ExteriorWorld/FirewatchGodRays"]
+transform = Transform3D(1.2734, -0.1228, -0.7832, 0.5972, 1.1232, 0.7949, 0.5213, -0.9866, 1.0024, 6.0000, 11.0000, 256.0000)
+mesh = SubResource("godray_mesh")
+surface_material_override/0 = ExtResource("mat_fw_ray")
+cast_shadow = 0
 
 [node name="TunnelWorld" type="Node3D" parent="."]
 
-[node name="IntroExteriorTrain" parent="TunnelWorld" instance=ExtResource("31_trn_ext")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 44)
+[node name="IntroExteriorTrain" parent="TunnelWorld" instance=ExtResource("m_trn_ext")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 298.0000)
 
-[node name="TunnelPortal" parent="TunnelWorld" instance=ExtResource("35_portal")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
+[node name="TunnelPortal" parent="TunnelWorld" instance=ExtResource("m_portal")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 18.0000)
 
-[node name="Arch1" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+[node name="TunnelLower1" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 14.0000)
 
-[node name="Arch2" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+[node name="TunnelRoof1" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 14.0000)
 
-[node name="Arch3" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+[node name="TunnelLower2" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 6.0000)
 
-[node name="Arch4" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+[node name="TunnelRoof2" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 6.0000)
 
-[node name="Arch5" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+[node name="TunnelLower3" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -2.0000)
 
-[node name="Arch6" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+[node name="TunnelRoof3" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -2.0000)
 
-[node name="Arch7" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -34)
+[node name="TunnelLower4" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -10.0000)
 
-[node name="Arch8" parent="TunnelWorld" instance=ExtResource("36_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+[node name="TunnelRoof4" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -10.0000)
+
+[node name="TunnelLower5" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -18.0000)
+
+[node name="TunnelRoof5" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -18.0000)
+
+[node name="TunnelLower6" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -26.0000)
+
+[node name="TunnelRoof6" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -26.0000)
+
+[node name="TunnelLower7" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -34.0000)
+
+[node name="TunnelRoof7" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -34.0000)
+
+[node name="TunnelLower8" parent="TunnelWorld" instance=ExtResource("m_tlow")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -42.0000)
+
+[node name="TunnelRoof8" parent="TunnelWorld" instance=ExtResource("m_troof") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -42.0000)
 
 [node name="TunnelWallLeftCol" type="StaticBody3D" parent="TunnelWorld"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 2.5, -13)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -4.0500, 2.5000, -14.0000)
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/TunnelWallLeftCol"]
-shape = SubResource("tun_wall_col")
+shape = SubResource("tun_wall_l_col")
 
-[node name="TunnelWallRightCol" type="StaticBody3D" parent="TunnelWorld"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 2.5, -4)
+[node name="TunnelWallRightSouthCol" type="StaticBody3D" parent="TunnelWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 4.0500, 2.5000, 12.3000)
 collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/TunnelWallRightCol"]
-shape = SubResource("tun_wall_col")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/TunnelWallRightSouthCol"]
+shape = SubResource("tun_wall_r_south_col")
 
-[node name="TrackExt1" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 46)
+[node name="TunnelWallRightNorthCol" type="StaticBody3D" parent="TunnelWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 4.0500, 2.5000, -22.2000)
+collision_layer = 1
+collision_mask = 0
 
-[node name="TrackExt2" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/TunnelWallRightNorthCol"]
+shape = SubResource("tun_wall_r_north_col")
 
-[node name="TrackExt3" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+[node name="Track1" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 162.0000)
 
-[node name="TrackExt4" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)
+[node name="Track2" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 154.0000)
 
-[node name="Track1" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+[node name="Track3" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 146.0000)
 
-[node name="Track2" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+[node name="Track4" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 138.0000)
 
-[node name="Track3" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+[node name="Track5" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 130.0000)
 
-[node name="Track4" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+[node name="Track6" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 122.0000)
 
-[node name="Track5" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+[node name="Track7" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 114.0000)
 
-[node name="Track6" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+[node name="Track8" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 106.0000)
 
-[node name="Track7" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -34)
+[node name="Track9" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 98.0000)
 
-[node name="Track8" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+[node name="Track10" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 90.0000)
 
-[node name="SidingTrack" parent="TunnelWorld" instance=ExtResource("37_track")]
-transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 3.3, 0, -32.5)
+[node name="Track11" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 82.0000)
 
-[node name="Catenary1" parent="TunnelWorld" instance=ExtResource("38_cat")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 22)
+[node name="Track12" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 74.0000)
 
-[node name="Catenary2" parent="TunnelWorld" instance=ExtResource("38_cat")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 34)
+[node name="Track13" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 66.0000)
 
-[node name="Catenary3" parent="TunnelWorld" instance=ExtResource("38_cat")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 46)
+[node name="Track14" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 58.0000)
 
-[node name="RailSignal" parent="TunnelWorld" instance=ExtResource("39_sig")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 20.5)
+[node name="Track15" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 50.0000)
 
-[node name="BufferStop" parent="TunnelWorld" instance=ExtResource("40_buf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45.5)
+[node name="Track16" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 42.0000)
 
-[node name="Tree1" parent="TunnelWorld" instance=ExtResource("41_tree")]
-transform = Transform3D(1.1, 0, 0, 0, 1.2, 0, 0, 0, 1.1, -9.5, 0, 24)
+[node name="Track17" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 34.0000)
 
-[node name="Tree2" parent="TunnelWorld" instance=ExtResource("41_tree")]
-transform = Transform3D(1.3, 0, 0, 0, 1.4, 0, 0, 0, 1.3, -12.5, 0, 33)
+[node name="Track18" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 26.0000)
 
-[node name="Tree3" parent="TunnelWorld" instance=ExtResource("41_tree")]
-transform = Transform3D(1.0, 0, 0, 0, 1.1, 0, 0, 0, 1.0, -8.5, 0, 42)
+[node name="Track19" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 18.0000)
 
-[node name="Tree4" parent="TunnelWorld" instance=ExtResource("41_tree")]
-transform = Transform3D(1.2, 0, 0, 0, 1.3, 0, 0, 0, 1.2, 9.2, 0, 26)
+[node name="Track20" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 10.0000)
 
-[node name="Tree5" parent="TunnelWorld" instance=ExtResource("41_tree")]
-transform = Transform3D(1.1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 11.8, 0, 37)
+[node name="Track21" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 2.0000)
 
-[node name="Tree6" parent="TunnelWorld" instance=ExtResource("41_tree")]
-transform = Transform3D(1.25, 0, 0, 0, 1.35, 0, 0, 0, 1.25, 8.8, 0, 47)
+[node name="Track22" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -6.0000)
 
-[node name="SkylineBackdrop" type="MeshInstance3D" parent="TunnelWorld"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 20, 62)
-mesh = SubResource("skyline_mesh")
-surface_material_override/0 = ExtResource("50_sky")
+[node name="Track23" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -14.0000)
 
-[node name="SidePassage" parent="TunnelWorld" instance=ExtResource("42_sidep")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -34.5)
+[node name="Track24" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -22.0000)
 
-[node name="MaintenanceShaft" parent="TunnelWorld" instance=ExtResource("43_shaft")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -39.5)
+[node name="Track25" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -30.0000)
+
+[node name="Track26" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -38.0000)
+
+[node name="TrackJunction" parent="TunnelWorld" instance=ExtResource("m_junc")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 0.0000, 0.0100, -0.5000)
+
+[node name="SidingTrack" parent="TunnelWorld" instance=ExtResource("m_track")]
+transform = Transform3D(0.9272, 0.0000, 0.3746, 0.0000, 1.0000, 0.0000, -0.3746, 0.0000, 0.9272, 2.6000, 0.0000, 2.6000)
+
+[node name="CatenaryMast1" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 22.0000)
+
+[node name="CatenaryWire1" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 28.0000)
+
+[node name="CatenaryMast2" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 34.0000)
+
+[node name="CatenaryWire2" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 40.0000)
+
+[node name="CatenaryMast3" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 46.0000)
+
+[node name="CatenaryWire3" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 52.0000)
+
+[node name="CatenaryMast4" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 58.0000)
+
+[node name="CatenaryWire4" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 64.0000)
+
+[node name="CatenaryMast5" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 70.0000)
+
+[node name="CatenaryWire5" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 76.0000)
+
+[node name="CatenaryMast6" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 82.0000)
+
+[node name="CatenaryWire6" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 88.0000)
+
+[node name="CatenaryMast7" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 94.0000)
+
+[node name="CatenaryWire7" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 100.0000)
+
+[node name="CatenaryMast8" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 106.0000)
+
+[node name="CatenaryWire8" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 112.0000)
+
+[node name="CatenaryMast9" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 118.0000)
+
+[node name="CatenaryWire9" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 124.0000)
+
+[node name="CatenaryMast10" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 130.0000)
+
+[node name="CatenaryWire10" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 136.0000)
+
+[node name="CatenaryMast11" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 142.0000)
+
+[node name="CatenaryWire11" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 148.0000)
+
+[node name="CatenaryMast12" parent="TunnelWorld" instance=ExtResource("m_cat")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1500, 0.0000, 154.0000)
+
+[node name="CatenaryWire12" parent="TunnelWorld" instance=ExtResource("m_cwire")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 160.0000)
+
+[node name="RailSignalPortal" parent="TunnelWorld" instance=ExtResource("m_sig")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.5000, 0.0000, 20.5000)
+
+[node name="RailSignalForest" parent="TunnelWorld" instance=ExtResource("m_sig")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.5000, 0.0000, 114.0000)
+
+[node name="RailSignalBridge" parent="TunnelWorld" instance=ExtResource("m_sig")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.5000, 0.0000, 162.0000)
+
+[node name="BufferStop" parent="TunnelWorld" instance=ExtResource("m_buf")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -45.5000)
+
+[node name="SidePassage" parent="TunnelWorld" instance=ExtResource("m_sidep")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.9500, 0.0000, 4.2000)
+
+[node name="MaintenanceShaft" parent="TunnelWorld" instance=ExtResource("m_shaft")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -39.5000)
 
 [node name="ShaftWallL" type="StaticBody3D" parent="TunnelWorld/MaintenanceShaft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.8, -4.0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.8500, 1.8000, -4.1000)
 collision_layer = 1
 collision_mask = 0
 
@@ -366,7 +1083,7 @@ collision_mask = 0
 shape = SubResource("shaft_wall_col")
 
 [node name="ShaftWallR" type="StaticBody3D" parent="TunnelWorld/MaintenanceShaft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.8, -4.0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.8500, 1.8000, -4.1000)
 collision_layer = 1
 collision_mask = 0
 
@@ -374,69 +1091,105 @@ collision_mask = 0
 shape = SubResource("shaft_wall_col")
 
 [node name="ShaftBackCol" type="StaticBody3D" parent="TunnelWorld/MaintenanceShaft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -8.2)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 2.0000, -8.3000)
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceShaft/ShaftBackCol"]
 shape = SubResource("shaft_back_col")
 
-[node name="PHCrate1" parent="TunnelWorld" instance=ExtResource("45_ph_crate")]
-transform = Transform3D(0.9, 0, 0.2, 0, 0.9, 0, -0.2, 0, 0.9, -2.9, 0.02, -26.5)
+[node name="WetPuddle1" type="MeshInstance3D" parent="TunnelWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -2.6000, 0.0300, 10.0000)
+mesh = SubResource("puddle_mesh")
+surface_material_override/0 = ExtResource("mat_pud")
 
-[node name="PHBarrel1" parent="TunnelWorld" instance=ExtResource("46_ph_bar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.02, -28.0)
+[node name="WetPuddle2" type="MeshInstance3D" parent="TunnelWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.6000, 0.0300, -4.0000)
+mesh = SubResource("puddle_mesh")
+surface_material_override/0 = ExtResource("mat_pud")
 
-[node name="PHBarrel2" parent="TunnelWorld" instance=ExtResource("46_ph_bar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.02, -21.0)
+[node name="WetPuddle3" type="MeshInstance3D" parent="TunnelWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -2.6000, 0.0300, -22.0000)
+mesh = SubResource("puddle_mesh")
+surface_material_override/0 = ExtResource("mat_pud")
 
-[node name="PHLantern1" parent="TunnelWorld" instance=ExtResource("47_ph_lan")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -2.9, 0.72, -26.5)
+[node name="WetPuddle4" type="MeshInstance3D" parent="TunnelWorld"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.5000, 0.0300, -34.0000)
+mesh = SubResource("puddle_mesh")
+surface_material_override/0 = ExtResource("mat_pud")
 
-[node name="SwitchLever" parent="TunnelWorld" instance=ExtResource("28_sw_m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.02, -24.5)
+[node name="EmergencyBulkLamp1" parent="TunnelWorld" instance=ExtResource("m_elamp")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -3.5500, 2.3500, 8.0000)
+
+[node name="EmergencyBulkLamp2" parent="TunnelWorld" instance=ExtResource("m_elamp")]
+transform = Transform3D(0.0000, 0.0000, -1.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, 0.0000, 3.5500, 2.3500, -8.0000)
+
+[node name="EmergencyBulkLamp3" parent="TunnelWorld" instance=ExtResource("m_elamp")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -3.5500, 2.3500, -24.0000)
+
+[node name="EmergencyBulkLamp4" parent="TunnelWorld" instance=ExtResource("m_elamp")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -3.5500, 2.3500, -37.0000)
+
+[node name="TunnelWorkbench" parent="TunnelWorld" instance=ExtResource("m_wbench")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -2.9500, 0.0200, -35.0000)
+
+[node name="PHCrate1" parent="TunnelWorld" instance=ExtResource("ph_crate")]
+transform = Transform3D(0.8733, 0.0000, 0.2177, 0.0000, 0.9000, 0.0000, -0.2177, 0.0000, 0.8733, -2.9500, 0.0200, -26.5000)
+
+[node name="PHBarrel1" parent="TunnelWorld" instance=ExtResource("ph_bar")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -3.1000, 0.0200, -28.0000)
+
+[node name="PHBarrel2" parent="TunnelWorld" instance=ExtResource("ph_bar")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.9500, 0.0200, -21.0000)
+
+[node name="PHLantern1" parent="TunnelWorld" instance=ExtResource("ph_lan")]
+transform = Transform3D(1.3000, 0.0000, 0.0000, 0.0000, 1.3000, 0.0000, -0.0000, 0.0000, 1.3000, -2.9500, 0.7200, -26.5000)
+
+[node name="ShaftBulkLamp" parent="TunnelWorld" instance=ExtResource("m_elamp")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -1.7500, 2.6000, -42.5000)
+
+[node name="SwitchLever" parent="TunnelWorld" instance=ExtResource("m_sw")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.5500, 0.0200, -0.8000)
 
 [node name="Interactable" type="Area3D" parent="TunnelWorld/SwitchLever"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.8000, 0.0000)
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_switch"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/SwitchLever/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="RollZone" type="Node3D" parent="TunnelWorld"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.9, -22.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -2.3500, 0.9000, -6.2000)
 
 [node name="Interactable" type="Area3D" parent="TunnelWorld/RollZone"]
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_roll_wagon"
-one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/RollZone/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="ChockZone" type="Node3D" parent="TunnelWorld"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.04, -31.8)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.8500, 0.0400, 2.0000)
 
-[node name="Model" parent="TunnelWorld/ChockZone" instance=ExtResource("26_chk_m")]
+[node name="Model" parent="TunnelWorld/ChockZone" instance=ExtResource("m_chk")]
 
 [node name="Interactable" type="Area3D" parent="TunnelWorld/ChockZone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.6000, 0.0000)
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_chock"
-one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/ChockZone/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="MaintenanceGrate" type="Node3D" parent="TunnelWorld"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.0, -39.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.8200, 0.0000, -39.5000)
 
 [node name="Hinge" type="Node3D" parent="TunnelWorld/MaintenanceGrate"]
 
@@ -444,203 +1197,214 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.0, -39.5)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Model" parent="TunnelWorld/MaintenanceGrate/Hinge/Body" instance=ExtResource("27_gr_m")]
+[node name="Model" parent="TunnelWorld/MaintenanceGrate/Hinge/Body" instance=ExtResource("m_gr")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceGrate/Hinge/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.12, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.8200, 1.1200, 0.0000)
 shape = SubResource("grate_col")
 
 [node name="Interactable" type="Area3D" parent="TunnelWorld/MaintenanceGrate/Hinge/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.12, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.8200, 1.1200, 0.0000)
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_grate"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelWorld/MaintenanceGrate/Hinge/Body/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="TrainRig" type="Node3D" parent="."]
-script = ExtResource("6_tr")
+script = ExtResource("s_tr")
 rear_wagon_path = NodePath("RearWagon")
 switch_lever_path = NodePath("../TunnelWorld/SwitchLever")
 handbrake_wheel_path = NodePath("RearWagon/HandbrakeMount/Model")
 
-[node name="CockpitVisual" parent="TrainRig" instance=ExtResource("32_cab")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -6.5)
+[node name="CockpitVisual" parent="TrainRig" instance=ExtResource("m_cab")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3500, -3.8000)
 
-[node name="WagonBrightVisual" parent="TrainRig" instance=ExtResource("33_wag_h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1.0)
+[node name="CockpitRoof" parent="TrainRig" instance=ExtResource("m_cab_r") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3500, -3.8000)
+
+[node name="WagonBrightVisual" parent="TrainRig" instance=ExtResource("m_wagh")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3500, 0.4000)
+
+[node name="WagonBrightRoof" parent="TrainRig" instance=ExtResource("m_wagh_r") groups=["bird_cutaway"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3500, 0.4000)
+
+[node name="GangwayBellows" parent="TrainRig" instance=ExtResource("m_bellows")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3500, 4.6000)
+
+[node name="LenaSuitcaseStack" parent="TrainRig" instance=ExtResource("m_sstack")]
+transform = Transform3D(0.9511, 0.0000, -0.3090, 0.0000, 1.0000, 0.0000, 0.3090, 0.0000, 0.9511, 0.5500, 0.3500, 3.6500)
+visible = false
 
 [node name="FrontCarCollision" type="StaticBody3D" parent="TrainRig"]
 collision_layer = 1
 collision_mask = 0
 
 [node name="FloorCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -2.8)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.2700, -1.7000)
 shape = SubResource("cab_floor_col")
 
 [node name="WallRightCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.52, -2.8)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.7600, 1.5600, -1.7000)
 shape = SubResource("wall_right_col")
 
 [node name="WallLeftFrontCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.52, -4.55)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.7600, 1.5600, -3.1250)
 shape = SubResource("wall_left_front_col")
 
 [node name="WallLeftRearCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.52, 3.30)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.7600, 1.5600, 3.8250)
 shape = SubResource("wall_left_rear_col")
 
 [node name="NoseFrontCol" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, -10.0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 1.5600, -8.0000)
 shape = SubResource("wall_nose_col")
 
 [node name="CabBulkL" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.52, -6.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.1500, 1.5600, -3.8000)
 shape = SubResource("bulk_side_col")
 
 [node name="CabBulkR" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.52, -6.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.1500, 1.5600, -3.8000)
 shape = SubResource("bulk_side_col")
 
 [node name="RearBulkL" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.52, 4.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.1500, 1.5600, 4.6000)
 shape = SubResource("bulk_side_col")
 
 [node name="RearBulkR" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.52, 4.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.1500, 1.5600, 4.6000)
 shape = SubResource("bulk_side_col")
 
 [node name="SideExitStepRamp" type="CollisionShape3D" parent="TrainRig/FrontCarCollision"]
-transform = Transform3D(0.92, -0.39, 0, 0.39, 0.92, 0, 0, 0, 1, -1.72, 0.14, 1.50)
+transform = Transform3D(0.92, -0.39, 0, 0.39, 0.92, 0, 0, 0, 1, -2.08, 0.14, 2.38)
 shape = SubResource("step_ramp_col")
 
-[node name="DoorCab" parent="TrainRig" instance=ExtResource("9_door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.35, -6.5)
+[node name="DoorCab" parent="TrainRig" instance=ExtResource("p_door")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.4800, 0.3500, -3.8000)
 
-[node name="DoorRear" parent="TrainRig" instance=ExtResource("9_door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.35, 4.5)
+[node name="DoorRear" parent="TrainRig" instance=ExtResource("p_door")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.4800, 0.3500, 4.6000)
 
-[node name="DoorSide" parent="TrainRig" instance=ExtResource("10_dside")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.42, 0.35, 2.02)
+[node name="DoorSide" parent="TrainRig" instance=ExtResource("p_dside")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, -1.7600, 0.3500, 2.9500)
 
 [node name="RadioPanel" type="Node3D" parent="TrainRig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.24, -9.15)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.0200, 1.2200, -6.7800)
 
-[node name="Model" parent="TrainRig/RadioPanel" instance=ExtResource("23_rad_m")]
+[node name="Model" parent="TrainRig/RadioPanel" instance=ExtResource("m_rad")]
 
 [node name="Interactable" type="Area3D" parent="TrainRig/RadioPanel"]
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_radio"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/RadioPanel/Interactable"]
-shape = SubResource("int_zone_sm")
+shape = SubResource("int_zone_cab")
 
 [node name="ThrottleLever" type="Node3D" parent="TrainRig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.24, -9.15)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.0200, 1.2200, -6.7800)
 
 [node name="Interactable" type="Area3D" parent="TrainRig/ThrottleLever"]
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_drive_train"
-blocked_reason_key = "err_need_brake"
+blocked_reason_key = "err_wait_radio"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/ThrottleLever/Interactable"]
-shape = SubResource("int_zone_sm")
+shape = SubResource("int_zone_cab")
 
 [node name="PhoneDropZone" type="Node3D" parent="TrainRig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.90, 3.1)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.9200, 0.9000, 3.2000)
 
-[node name="PlacedPhoneModel" parent="TrainRig/PhoneDropZone" instance=ExtResource("22_ph_m")]
+[node name="PlacedPhoneModel" parent="TrainRig/PhoneDropZone" instance=ExtResource("m_ph")]
 visible = false
 
 [node name="AlarmLight" type="OmniLight3D" parent="TrainRig/PhoneDropZone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.2500, 0.0000)
 visible = false
-light_color = Color(0.95, 0.55, 0.22, 1)
+light_color = Color(0.98, 0.56, 0.20, 1)
 light_energy = 2.2
-omni_range = 6.0
+omni_range = 6.5
 
 [node name="Interactable" type="Area3D" parent="TrainRig/PhoneDropZone"]
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_place_phone"
-one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/PhoneDropZone/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="CouplerMount" type="Node3D" parent="TrainRig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.55, 4.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.5800, 0.5500, 4.6000)
 
-[node name="Model" parent="TrainRig/CouplerMount" instance=ExtResource("30_cpl_m")]
+[node name="Model" parent="TrainRig/CouplerMount" instance=ExtResource("m_cpl")]
 
 [node name="Interactable" type="Area3D" parent="TrainRig/CouplerMount"]
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_coupler"
-one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/CouplerMount/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="Pickups" type="Node3D" parent="TrainRig"]
 
-[node name="FlashlightPickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.24, -9.05)
+[node name="FlashlightPickup" parent="TrainRig/Pickups" instance=ExtResource("p_pick")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.3400, 1.2200, -6.4800)
 
-[node name="Model" parent="TrainRig/Pickups/FlashlightPickup" instance=ExtResource("19_fl_m")]
+[node name="Model" parent="TrainRig/Pickups/FlashlightPickup" instance=ExtResource("m_fl")]
 
-[node name="SquareKeyPickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.24, -9.05)
+[node name="SquareKeyPickup" parent="TrainRig/Pickups" instance=ExtResource("p_pick")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.3400, 1.2200, -6.4800)
 
-[node name="Model" parent="TrainRig/Pickups/SquareKeyPickup" instance=ExtResource("20_key_m")]
+[node name="Model" parent="TrainRig/Pickups/SquareKeyPickup" instance=ExtResource("m_key")]
 
-[node name="WrenchPickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.96, 0.35)
+[node name="WrenchPickup" parent="TrainRig/Pickups" instance=ExtResource("p_pick")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.1800, 0.9400, 0.3500)
 
-[node name="Model" parent="TrainRig/Pickups/WrenchPickup" instance=ExtResource("21_wr_m")]
+[node name="Model" parent="TrainRig/Pickups/WrenchPickup" instance=ExtResource("m_wr")]
 
-[node name="PhonePickup" parent="TrainRig/Pickups" instance=ExtResource("12_pick")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.94, -0.45)
+[node name="PhonePickup" parent="TrainRig/Pickups" instance=ExtResource("p_pick")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.1200, 0.9400, -0.3500)
 
-[node name="Model" parent="TrainRig/Pickups/PhonePickup" instance=ExtResource("22_ph_m")]
+[node name="Model" parent="TrainRig/Pickups/PhonePickup" instance=ExtResource("m_ph")]
 
 [node name="EmergencyLights" type="Node3D" parent="TrainRig"]
 
 [node name="ELCab" type="OmniLight3D" parent="TrainRig/EmergencyLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, -8.2)
-light_color = Color(0.92, 0.28, 0.18, 1)
-light_energy = 1.8
-omni_range = 8.0
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 2.5500, -5.8000)
+light_color = Color(0.95, 0.34, 0.18, 1)
+light_energy = 1.9
+omni_range = 8.5
 
 [node name="ELWagon1" type="OmniLight3D" parent="TrainRig/EmergencyLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, -1.0)
-light_color = Color(0.90, 0.32, 0.20, 1)
-light_energy = 1.85
-omni_range = 10.0
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 2.5500, 0.4000)
+light_color = Color(0.94, 0.36, 0.20, 1)
+light_energy = 2.0
+omni_range = 10.5
 
 [node name="ELWagon1Rear" type="OmniLight3D" parent="TrainRig/EmergencyLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, 3.2)
-light_color = Color(0.88, 0.30, 0.18, 1)
-light_energy = 1.5
-omni_range = 8.0
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 2.5500, 3.6000)
+light_color = Color(0.92, 0.32, 0.18, 1)
+light_energy = 1.65
+omni_range = 8.5
 
 [node name="DroppedFlashlightLight" type="SpotLight3D" parent="TrainRig"]
-transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 0.12, 0.50, -7.4)
+transform = Transform3D(0.9397, 0.0000, 0.3420, 0.0000, 1.0000, 0.0000, -0.3420, 0.0000, 0.9397, 0.1400, 0.5000, -5.2000)
 visible = false
-light_color = Color(0.96, 0.88, 0.72, 1)
+light_color = Color(0.98, 0.88, 0.70, 1)
 light_energy = 4.6
 spot_range = 14.0
 
 [node name="BrakeSparks" type="GPUParticles3D" parent="TrainRig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.35, -7.0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.9000, 0.3500, -5.2000)
 emitting = false
 one_shot = true
 amount = 64
@@ -649,45 +1413,47 @@ process_material = SubResource("spark_mat")
 draw_pass_1 = SubResource("spark_mesh")
 
 [node name="RearWagon" type="Node3D" parent="TrainRig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 10.0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3500, 8.8000)
 
-[node name="DarkCarVisual" parent="TrainRig/RearWagon" instance=ExtResource("34_wag_d")]
+[node name="DarkCarVisual" parent="TrainRig/RearWagon" instance=ExtResource("m_wagd")]
+
+[node name="DarkCarRoof" parent="TrainRig/RearWagon" instance=ExtResource("m_wagd_r") groups=["bird_cutaway"]]
 
 [node name="DarkCarCollision" type="StaticBody3D" parent="TrainRig/RearWagon"]
 collision_layer = 1
 collision_mask = 0
 
 [node name="FloorCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, -0.0800, 0.0000)
 shape = SubResource("dark_floor_col")
 
 [node name="WallLCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.18, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.7600, 1.2400, 0.0000)
 shape = SubResource("wall_dark_side_col")
 
 [node name="WallRCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.18, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.7600, 1.2400, 0.0000)
 shape = SubResource("wall_dark_side_col")
 
 [node name="BackEndCol" type="CollisionShape3D" parent="TrainRig/RearWagon/DarkCarCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 5.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 1.2400, 4.2000)
 shape = SubResource("wall_nose_col")
 
-[node name="PHSuitcaseTumbled" parent="TrainRig/RearWagon" instance=ExtResource("44_ph_bag")]
-transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, -0.25, 0.0, -1.2)
+[node name="PHSuitcaseTumbled" parent="TrainRig/RearWagon" instance=ExtResource("ph_bag")]
+transform = Transform3D(0.9511, 0.0000, 0.3090, 0.0000, 1.0000, 0.0000, -0.3090, 0.0000, 0.9511, -0.3000, 0.0000, -1.0000)
 
-[node name="PHCrateDark" parent="TrainRig/RearWagon" instance=ExtResource("45_ph_crate")]
-transform = Transform3D(0.55, 0, -0.18, 0, 0.55, 0, 0.18, 0, 0.55, 0.38, 0.0, 0.6)
+[node name="PHCrateDark" parent="TrainRig/RearWagon" instance=ExtResource("ph_crate")]
+transform = Transform3D(0.5416, 0.0000, -0.0955, 0.0000, 0.5500, 0.0000, 0.0955, 0.0000, 0.5416, 0.4500, 0.0000, 0.5000)
 
 [node name="BrokenWindowRain" type="GPUParticles3D" parent="TrainRig/RearWagon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.65, 0.4)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -1.6800, 1.6500, 0.2000)
 amount = 75
 lifetime = 0.7
 process_material = SubResource("win_rain_mat")
 draw_pass_1 = SubResource("rain_drop")
 
 [node name="DarkWagonAmbushTrigger" type="Area3D" parent="TrainRig/RearWagon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.5)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 1.1000, -1.2000)
 collision_layer = 0
 collision_mask = 2
 
@@ -695,57 +1461,57 @@ collision_mask = 2
 shape = SubResource("ambush_zone")
 
 [node name="HandbrakeMount" type="Node3D" parent="TrainRig/RearWagon"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.48, 0.85, -3.5)
+transform = Transform3D(0.0000, 0.0000, -1.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, 0.0000, -1.7800, 0.8500, -2.6000)
 
-[node name="Model" parent="TrainRig/RearWagon/HandbrakeMount" instance=ExtResource("29_hb_m")]
+[node name="Model" parent="TrainRig/RearWagon/HandbrakeMount" instance=ExtResource("m_hb")]
 
 [node name="Interactable" type="Area3D" parent="TrainRig/RearWagon/HandbrakeMount"]
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_handbrake"
-one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrainRig/RearWagon/HandbrakeMount/Interactable"]
 shape = SubResource("int_zone")
 
 [node name="Characters" type="Node3D" parent="."]
 
-[node name="Marek" parent="Characters" instance=ExtResource("7_cbase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, -8.2)
-char_data = ExtResource("51_d_marek")
+[node name="Marek" parent="Characters" instance=ExtResource("p_cbase")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3600, -5.8000)
+char_data = ExtResource("d_marek")
 is_player_controlled = true
 
-[node name="Model" parent="Characters/Marek" instance=ExtResource("14_marek_m")]
+[node name="Model" parent="Characters/Marek" instance=ExtResource("m_marek")]
 
-[node name="Lena" parent="Characters" instance=ExtResource("7_cbase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.36, -1.6)
-char_data = ExtResource("52_d_lena")
+[node name="Lena" parent="Characters" instance=ExtResource("p_cbase")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.5500, 0.3600, -0.6000)
+char_data = ExtResource("d_lena")
 
-[node name="Model" parent="Characters/Lena" instance=ExtResource("15_lena_m")]
+[node name="Model" parent="Characters/Lena" instance=ExtResource("m_lena_fbx")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 0.0000, 0.0000, 0.0000)
 
 [node name="Interactable" type="Area3D" parent="Characters/Lena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000)
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_talk_lena"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Characters/Lena/Interactable"]
 shape = SubResource("int_zone_sm")
 
-[node name="Elias" parent="Characters" instance=ExtResource("7_cbase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.02, -45.2)
+[node name="Elias" parent="Characters" instance=ExtResource("p_cbase")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0200, -45.2000)
 visible = false
-char_data = ExtResource("53_d_elias")
+char_data = ExtResource("d_elias")
 
-[node name="Model" parent="Characters/Elias" instance=ExtResource("16_elias_m")]
+[node name="Model" parent="Characters/Elias" instance=ExtResource("m_elias")]
 
 [node name="Interactable" type="Area3D" parent="Characters/Elias"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000)
 collision_layer = 32
 collision_mask = 0
-script = ExtResource("13_int")
+script = ExtResource("s_int")
 prompt_key = "prompt_talk_elias"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Characters/Elias/Interactable"]
@@ -753,118 +1519,142 @@ shape = SubResource("int_zone_sm")
 
 [node name="Zombies" type="Node3D" parent="."]
 
-[node name="ZombiePassenger" parent="Zombies" instance=ExtResource("8_zbase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.36, 12.2)
-zombie_data = ExtResource("54_d_zp")
+[node name="ZombiePassenger" parent="Zombies" instance=ExtResource("p_zbase")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.3600, 10.6000)
+zombie_data = ExtResource("d_zp")
 zombie_id = "AST-ZOM-007"
 
-[node name="Model" parent="Zombies/ZombiePassenger" instance=ExtResource("17_zp_m")]
+[node name="Model" parent="Zombies/ZombiePassenger" instance=ExtResource("m_zp")]
 
-[node name="ZombieWorker1" parent="Zombies" instance=ExtResource("8_zbase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.02, -25.5)
+[node name="ZombieWorker1" parent="Zombies" instance=ExtResource("p_zbase")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.5000, 0.0200, -25.5000)
 visible = false
-zombie_data = ExtResource("55_d_zw")
+zombie_data = ExtResource("d_zw")
 zombie_id = "AST-ZOM-006"
 
-[node name="Model" parent="Zombies/ZombieWorker1" instance=ExtResource("18_zw_m")]
+[node name="Model" parent="Zombies/ZombieWorker1" instance=ExtResource("m_zw")]
 
-[node name="ZombieWorker2" parent="Zombies" instance=ExtResource("8_zbase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.02, -20.0)
+[node name="ZombieWorker2" parent="Zombies" instance=ExtResource("p_zbase")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 2.5500, 0.0200, -20.0000)
 visible = false
-zombie_data = ExtResource("55_d_zw")
+zombie_data = ExtResource("d_zw")
 zombie_id = "AST-ZOM-006"
 
-[node name="Model" parent="Zombies/ZombieWorker2" instance=ExtResource("18_zw_m")]
+[node name="Model" parent="Zombies/ZombieWorker2" instance=ExtResource("m_zw")]
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="LuggageCart" parent="Props" instance=ExtResource("11_bar")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.15, 0.35, 2.15)
+[node name="LuggageCart" parent="Props" instance=ExtResource("p_bar")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, 0.2000, 0.3500, 2.2000)
 
-[node name="Model" parent="Props/LuggageCart" instance=ExtResource("24_cart_m")]
+[node name="Model" parent="Props/LuggageCart" instance=ExtResource("m_cart")]
 
-[node name="SuitcaseA" parent="Props" instance=ExtResource("11_bar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.35, -4.3)
+[node name="SuitcaseA" parent="Props" instance=ExtResource("p_bar")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -0.2500, 0.3500, -2.5000)
 
-[node name="Model" parent="Props/SuitcaseA" instance=ExtResource("44_ph_bag")]
+[node name="Model" parent="Props/SuitcaseA" instance=ExtResource("ph_bag")]
 
-[node name="Stroller" parent="Props" instance=ExtResource("11_bar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.35, -3.2)
+[node name="Stroller" parent="Props" instance=ExtResource("p_bar")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.2500, 0.3500, -1.6000)
 
-[node name="Model" parent="Props/Stroller" instance=ExtResource("25_str_m")]
+[node name="Model" parent="Props/Stroller" instance=ExtResource("m_str")]
 
 [node name="TunnelLights" type="Node3D" parent="."]
 
-[node name="TunnelLampMid" type="OmniLight3D" parent="TunnelLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.2, -24.5)
-light_color = Color(0.92, 0.28, 0.16, 1)
+[node name="TunnelLampPortal" type="OmniLight3D" parent="TunnelLights"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -3.1000, 2.3000, 8.0000)
+light_color = Color(0.95, 0.42, 0.18, 1)
 light_energy = 2.6
-omni_range = 12.0
+omni_range = 14.0
+
+[node name="TunnelLampSidePass" type="OmniLight3D" parent="TunnelLights"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 3.1000, 2.3000, 3.8000)
+light_color = Color(0.94, 0.30, 0.16, 1)
+light_energy = 2.5
+omni_range = 13.0
+
+[node name="TunnelLampMid" type="OmniLight3D" parent="TunnelLights"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -3.1000, 2.3000, -24.0000)
+light_color = Color(0.92, 0.30, 0.16, 1)
+light_energy = 2.6
+omni_range = 13.0
 
 [node name="TunnelLampGrate" type="OmniLight3D" parent="TunnelLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.2, -37.5)
-light_color = Color(0.90, 0.32, 0.18, 1)
-light_energy = 2.4
-omni_range = 11.0
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -2.5000, 2.3000, -37.5000)
+light_color = Color(0.92, 0.36, 0.18, 1)
+light_energy = 2.5
+omni_range = 12.0
 
 [node name="ShaftCoolLight" type="OmniLight3D" parent="TunnelLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -45.5)
-light_color = Color(0.68, 0.80, 0.94, 1)
-light_energy = 3.6
-omni_range = 14.0
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 4.4000, -45.5000)
+light_color = Color(0.70, 0.84, 0.98, 1)
+light_energy = 4.0
+omni_range = 16.0
 
 [node name="Effects" type="Node3D" parent="."]
 
 [node name="RainParticles" type="GPUParticles3D" parent="Effects"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 30)
-amount = 480
-lifetime = 1.05
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 26.0000, 145.0000)
+amount = 420
+lifetime = 1.6
 process_material = SubResource("rain_mat")
 draw_pass_1 = SubResource("rain_drop")
 
-[node name="ExplosionParticles" type="GPUParticles3D" parent="Effects"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, 56)
-emitting = false
-one_shot = true
-amount = 42
-lifetime = 2.6
-process_material = SubResource("exp_mat")
-draw_pass_1 = SubResource("exp_puff")
-
-[node name="ExplosionLight" type="OmniLight3D" parent="Effects"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 12, 54)
-light_color = Color(1.0, 0.45, 0.15, 1)
-light_energy = 0.0
-omni_range = 85.0
+[node name="CityExplosionVFX" parent="Effects" instance=ExtResource("p_expvfx")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 189.0000, 20.0000, 217.0000)
 
 [node name="CutsceneMarkers" type="Node3D" parent="."]
 
-[node name="CamTrainRear" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -5.8, 3.6, 52.0)
+[node name="CamCityIntroStart" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.8587, 0.1240, -0.4972, 0.0000, 0.9703, 0.2419, 0.5125, -0.2077, 0.8332, 148.0000, 34.0000, 282.0000)
 
-[node name="CamTrainFront" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 5.8, 3.3, 32.0)
+[node name="CamCityIntroEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.9562, 0.0451, -0.2892, 0.0000, 0.9880, 0.1542, 0.2927, -0.1475, 0.9448, 174.0000, 24.0000, 264.0000)
 
-[node name="CamTrainTop" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(1, 0, 0, 0, 0.42, 0.91, 0, -0.91, 0.42, 0.0, 11.5, 29.0)
+[node name="CamCityOutbreakStart" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.9487, -0.0192, -0.3156, 0.0000, 0.9982, -0.0607, 0.3162, 0.0576, 0.9469, 176.0000, 17.5000, 256.0000)
 
-[node name="CamTrackSide" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(-0.18, 0, -0.98, 0, 1, 0, 0.98, 0, -0.18, -10.5, 2.6, 22.0)
+[node name="CamCityOutbreakEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.8977, 0.0429, -0.4386, 0.0000, 0.9952, 0.0975, 0.4407, -0.0875, 0.8934, 162.0000, 30.0000, 272.0000)
+
+[node name="CamBridgeWideStart" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(-0.3032, 0.3377, -0.8911, 0.0000, 0.9351, 0.3544, 0.9529, 0.1075, -0.2835, -44.0000, 18.0000, 272.0000)
+
+[node name="CamBridgeWideEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(-0.4191, 0.3256, -0.8476, 0.0000, 0.9335, 0.3586, 0.9080, 0.1503, -0.3912, -26.0000, 11.5000, 212.0000)
+
+[node name="CamBridgeHeroStart" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(-0.2425, -0.1959, 0.9502, 0.0000, 0.9794, 0.2019, -0.9701, 0.0490, -0.2375, 16.0000, 5.2000, 216.0000)
+
+[node name="CamBridgeHeroEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(-0.6644, -0.1065, 0.7398, 0.0000, 0.9898, 0.1425, -0.7474, 0.0947, -0.6576, 13.5000, 4.4000, 146.0000)
+
+[node name="CamForestRideStart" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.3162, 0.2641, -0.9112, 0.0000, 0.9605, 0.2784, 0.9487, -0.0880, 0.3037, -18.0000, 7.5000, 134.0000)
+
+[node name="CamForestRideEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.3939, 0.1890, -0.8995, 0.0000, 0.9786, 0.2056, 0.9191, -0.0810, 0.3855, -14.0000, 5.2000, 68.0000)
+
+[node name="CamForestApproachStart" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.6897, -0.1278, 0.7128, 0.0000, 0.9843, 0.1765, -0.7241, -0.1217, 0.6788, 10.5000, 4.8000, 56.0000)
+
+[node name="CamForestApproachEnd" type="Marker3D" parent="CutsceneMarkers"]
+transform = Transform3D(0.7619, 0.0784, -0.6429, 0.0000, 0.9927, 0.1210, 0.6476, -0.0922, 0.7563, -8.5000, 3.6000, 26.0000)
 
 [node name="CamCockpitEgo" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.96, -8.2)
+transform = Transform3D(1.0000, 0.0000, -0.0000, 0.0000, 0.9996, 0.0280, 0.0000, -0.0280, 0.9996, 0.0000, 1.9800, -5.8000)
 
 [node name="CamCockpitPostDrive" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.96, -20.2)
+transform = Transform3D(1.0000, 0.0000, -0.0000, 0.0000, 0.9996, 0.0280, 0.0000, -0.0280, 0.9996, 0.0000, 1.9800, -19.8000)
 
 [node name="CamWorkersZoom" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.9, -20.5)
+transform = Transform3D(1.0000, 0.0000, -0.0000, 0.0000, 0.9955, 0.0944, 0.0000, -0.0944, 0.9955, 0.0000, 1.9000, -20.2000)
 
 [node name="CamWorkersClose" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.72, -23.5)
+transform = Transform3D(0.9943, -0.0139, 0.1056, 0.0000, 0.9915, 0.1303, -0.1065, -0.1295, 0.9858, 0.0000, 1.7200, -23.2000)
 
 [node name="CamShaftExit" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(0.96, 0, -0.28, 0, 1, 0, 0.28, 0, 0.96, -0.8, 1.9, -41.5)
+transform = Transform3D(0.9846, 0.0115, -0.1747, 0.0000, 0.9979, 0.0655, 0.1750, -0.0645, 0.9824, -0.8000, 1.9000, -41.5000)
 
 [node name="CamShaftExitEnd" type="Marker3D" parent="CutsceneMarkers"]
-transform = Transform3D(0.95, 0, 0.30, 0, 0.85, -0.52, -0.25, 0.52, 0.81, 0.9, 2.4, -46.2)
+transform = Transform3D(-0.8000, -0.3087, 0.5145, 0.0000, 0.8575, 0.5145, -0.6000, 0.4116, -0.6860, 0.9000, 2.4000, -46.2000)

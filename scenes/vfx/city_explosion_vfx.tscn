@@ -1,0 +1,128 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/city_explosion_vfx.gd" id="1_exp_vfx"]
+
+[sub_resource type="SphereMesh" id="fireball_sphere"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="fireball_mat"]
+transparency = 1
+albedo_color = Color(1, 0.62, 0.18, 0.96)
+emission_enabled = true
+emission = Color(1, 0.38, 0.06, 1)
+emission_energy_multiplier = 7.5
+disable_fog = true
+
+[sub_resource type="SphereMesh" id="shockwave_sphere"]
+radius = 1.0
+height = 2.0
+radial_segments = 28
+rings = 14
+
+[sub_resource type="StandardMaterial3D" id="shockwave_mat"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0.56, 0.26, 0.62)
+emission_enabled = true
+emission = Color(1, 0.45, 0.14, 1)
+emission_energy_multiplier = 3.8
+disable_fog = true
+
+[sub_resource type="SphereMesh" id="glow_sphere"]
+radius = 10.0
+height = 20.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="glow_mat"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0.35, 0.08, 0.38)
+emission_enabled = true
+emission = Color(1, 0.28, 0.05, 1)
+emission_energy_multiplier = 2.8
+disable_fog = true
+
+[sub_resource type="Gradient" id="smoke_grad"]
+offsets = PackedFloat32Array(0, 0.14, 0.72, 1)
+colors = PackedColorArray(0.32, 0.14, 0.06, 0, 0.09, 0.08, 0.08, 0.9, 0.06, 0.06, 0.065, 0.78, 0.05, 0.05, 0.055, 0)
+
+[sub_resource type="GradientTexture1D" id="smoke_grad_tex"]
+gradient = SubResource("smoke_grad")
+
+[sub_resource type="ParticleProcessMaterial" id="smoke_plume_mat"]
+emission_shape = 1
+emission_sphere_radius = 6.5
+direction = Vector3(0, 1, 0)
+spread = 22.0
+initial_velocity_min = 6.0
+initial_velocity_max = 13.0
+gravity = Vector3(0.4, 1.6, 0)
+damping_min = 0.35
+damping_max = 0.7
+scale_min = 3.5
+scale_max = 9.5
+color_ramp = SubResource("smoke_grad_tex")
+
+[sub_resource type="StandardMaterial3D" id="smoke_mat"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.14, 0.12, 0.12, 0.88)
+roughness = 0.96
+
+[sub_resource type="SphereMesh" id="smoke_puff_mesh"]
+material = SubResource("smoke_mat")
+radius = 1.8
+height = 3.6
+radial_segments = 12
+rings = 6
+
+[node name="CityExplosionVFX" type="Node3D"]
+script = ExtResource("1_exp_vfx")
+
+[node name="ExplosionLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+light_color = Color(1, 0.36, 0.1, 1)
+light_energy = 0.0
+omni_range = 320.0
+omni_attenuation = 1.15
+
+[node name="FireGlowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+light_color = Color(1, 0.28, 0.06, 1)
+light_energy = 0.0
+omni_range = 320.0
+omni_attenuation = 1.3
+
+[node name="FireballMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("fireball_sphere")
+surface_material_override/0 = SubResource("fireball_mat")
+
+[node name="ShockwaveMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("shockwave_sphere")
+surface_material_override/0 = SubResource("shockwave_mat")
+
+[node name="LingeringGlowMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 0.85, 0, 0, 0, 1.8, 0, 2, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("glow_sphere")
+surface_material_override/0 = SubResource("glow_mat")
+
+[node name="SmokePlumeParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+emitting = false
+amount = 72
+lifetime = 9.0
+visibility_aabb = AABB(-80, -10, -80, 160, 180, 160)
+process_material = SubResource("smoke_plume_mat")
+draw_pass_1 = SubResource("smoke_puff_mesh")

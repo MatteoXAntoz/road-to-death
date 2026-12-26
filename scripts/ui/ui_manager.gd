@@ -63,86 +63,142 @@ func _connect_bus() -> void:
 	EventBus.loading_progress.connect(_on_loading_progress)
 	EventBus.level_loaded.connect(_on_level_loaded)
 	EventBus.perspective_changed.connect(_on_perspective_changed)
-	EventBus.character_roster_changed.connect(func(r):
-		_roster_cache = r
-		_builder.refresh_roster(r)
-	)
-	EventBus.inventory_changed.connect(func(items):
-		_inventory_cache = items
-		_builder.refresh_inventory(items)
-	)
-	EventBus.flashlight_changed.connect(func(on, bat):
-		_flashlight_on = on
-		_battery = bat
-		_builder.refresh_hud_battery(on, bat)
-	)
-	EventBus.player_damaged.connect(func(_dmg, _pos, hp, max_hp):
-		_active_char_hp = hp
-		_active_char_max_hp = max_hp
-		_vignette_intensity = clampf(0.55 + (1.0 - hp / maxf(max_hp, 1.0)) * 0.45, 0.0, 1.0)
-		_builder.refresh_hud_health(hp, max_hp)
-	)
-	EventBus.player_healed.connect(func(hp, max_hp):
-		_active_char_hp = hp
-		_active_char_max_hp = max_hp
-		_builder.refresh_hud_health(hp, max_hp)
-	)
-	EventBus.interact_prompt_changed.connect(func(pk, bk, vis):
-		_builder.set_interact_prompt(pk, bk, vis)
-	)
+	EventBus.character_roster_changed.connect(_on_character_roster_changed)
+	EventBus.inventory_changed.connect(_on_inventory_changed)
+	EventBus.flashlight_changed.connect(_on_flashlight_changed)
+	EventBus.player_damaged.connect(_on_player_damaged)
+	EventBus.player_healed.connect(_on_player_healed)
+	EventBus.interact_prompt_changed.connect(_on_interact_prompt_changed)
 	EventBus.objective_updated.connect(_on_objective_updated)
-	EventBus.objectives_cleared.connect(func():
-		_active_objectives.clear()
-		_builder.refresh_objectives(_active_objectives)
-	)
-	EventBus.cutscene_started.connect(func(_id, skippable):
-		_builder.set_cutscene_skippable(skippable)
-		show_overlay("UI-WIN-014")
-	)
-	EventBus.cutscene_subtitle.connect(func(sp, tk):
-		_builder.set_cutscene_subtitle(sp, tk)
-		if not tk.is_empty():
-			_dialogue_history.append("%s: %s" % [tr("speaker_" + sp) if not sp.is_empty() else "", tr(tk)])
-	)
-	EventBus.cutscene_skip_progress.connect(func(r): _builder.set_skip_progress(r))
-	EventBus.cutscene_ended.connect(func(_id, _sk): hide_window("UI-WIN-014"))
-	EventBus.dialogue_requested.connect(func(sp, tk, opts):
-		_builder.show_dialogue(sp, tk, opts, _dialogue_history)
-		if not tk.is_empty():
-			_dialogue_history.append("%s: %s" % [tr("speaker_" + sp) if not sp.is_empty() else "", tr(tk)])
-		show_overlay("UI-WIN-013")
-	)
-	EventBus.dialogue_closed.connect(func(): hide_window("UI-WIN-013"))
-	EventBus.tutorial_triggered.connect(func(_id, tk):
-		if bool(Settings.get_value("show_tutorials", true)):
-			_builder.show_tutorial(tk)
-			show_overlay("UI-WIN-021")
-			_tut_hide_timer = 10.0
-			AudioManager.play_ui("ui_tutorial")
-	)
-	EventBus.tutorial_completed.connect(func(_id):
-		hide_window("UI-WIN-021")
-	)
-	EventBus.bird_selection_changed.connect(func(nm, det): _builder.set_bird_selection(nm, det))
-	EventBus.bird_command_error.connect(func(rk): _builder.show_bird_error(rk))
-	EventBus.barricade_changed.connect(func(bid, hp, max_hp, locked): _builder.set_barricade_status(bid, hp, max_hp, locked))
+	EventBus.objectives_cleared.connect(_on_objectives_cleared)
+	EventBus.cutscene_started.connect(_on_cutscene_started)
+	EventBus.cutscene_subtitle.connect(_on_cutscene_subtitle)
+	EventBus.cutscene_skip_progress.connect(_on_cutscene_skip_progress)
+	EventBus.cutscene_ended.connect(_on_cutscene_ended)
+	EventBus.dialogue_requested.connect(_on_dialogue_requested)
+	EventBus.dialogue_closed.connect(_on_dialogue_closed)
+	EventBus.tutorial_triggered.connect(_on_tutorial_triggered)
+	EventBus.tutorial_completed.connect(_on_tutorial_completed)
+	EventBus.bird_selection_changed.connect(_on_bird_selection_changed)
+	EventBus.bird_command_error.connect(_on_bird_command_error)
+	EventBus.barricade_changed.connect(_on_barricade_changed)
 	EventBus.game_over_requested.connect(_on_game_over)
 	EventBus.level_complete_requested.connect(_on_level_complete)
-	EventBus.error_popup_requested.connect(func(mk, det):
-		_builder.set_error_text(mk, det)
-		push_window("UI-WIN-022")
-	)
-	EventBus.confirm_requested.connect(func(mk, ok_cb, cancel_cb):
-		request_confirm(mk, ok_cb, cancel_cb)
-	)
-	EventBus.language_changed.connect(func(_loc):
-		_builder.refresh_all_texts()
-	)
-	EventBus.world_action_hint.connect(func(msg):
-		_builder.show_tutorial_raw(msg)
+	EventBus.error_popup_requested.connect(_on_error_popup_requested)
+	EventBus.confirm_requested.connect(_on_confirm_requested)
+	EventBus.language_changed.connect(_on_language_changed)
+	EventBus.world_action_hint.connect(_on_world_action_hint)
+
+
+func _on_character_roster_changed(roster: Array) -> void:
+	_roster_cache = roster
+	_builder.refresh_roster(roster)
+
+
+func _on_inventory_changed(items: Dictionary) -> void:
+	_inventory_cache = items
+	_builder.refresh_inventory(items)
+
+
+func _on_flashlight_changed(on: bool, battery: float) -> void:
+	_flashlight_on = on
+	_battery = battery
+	_builder.refresh_hud_battery(on, battery)
+
+
+func _on_player_damaged(_dmg: float, _pos: Vector3, hp: float, max_hp: float) -> void:
+	_active_char_hp = hp
+	_active_char_max_hp = max_hp
+	_vignette_intensity = clampf(0.55 + (1.0 - hp / maxf(max_hp, 1.0)) * 0.45, 0.0, 1.0)
+	_builder.refresh_hud_health(hp, max_hp)
+
+
+func _on_player_healed(hp: float, max_hp: float) -> void:
+	_active_char_hp = hp
+	_active_char_max_hp = max_hp
+	_builder.refresh_hud_health(hp, max_hp)
+
+
+func _on_interact_prompt_changed(prompt_key: String, blocked_key: String, vis: bool) -> void:
+	_builder.set_interact_prompt(prompt_key, blocked_key, vis)
+
+
+func _on_objectives_cleared() -> void:
+	_active_objectives.clear()
+	_builder.refresh_objectives(_active_objectives)
+
+
+func _on_cutscene_started(_id: String, skippable: bool) -> void:
+	_builder.set_cutscene_skippable(skippable)
+	show_overlay("UI-WIN-014")
+
+
+func _on_cutscene_subtitle(speaker: String, text_key: String) -> void:
+	_builder.set_cutscene_subtitle(speaker, text_key)
+	if not text_key.is_empty():
+		_dialogue_history.append("%s: %s" % [tr("speaker_" + speaker) if not speaker.is_empty() else "", tr(text_key)])
+
+
+func _on_cutscene_skip_progress(ratio: float) -> void:
+	_builder.set_skip_progress(ratio)
+
+
+func _on_cutscene_ended(_id: String, _skipped: bool) -> void:
+	hide_window("UI-WIN-014")
+
+
+func _on_dialogue_requested(speaker: String, text_key: String, options: Array) -> void:
+	_builder.show_dialogue(speaker, text_key, options, _dialogue_history)
+	if not text_key.is_empty():
+		_dialogue_history.append("%s: %s" % [tr("speaker_" + speaker) if not speaker.is_empty() else "", tr(text_key)])
+	show_overlay("UI-WIN-013")
+
+
+func _on_dialogue_closed() -> void:
+	hide_window("UI-WIN-013")
+
+
+func _on_tutorial_triggered(_id: String, text_key: String) -> void:
+	if bool(Settings.get_value("show_tutorials", true)):
+		_builder.show_tutorial(text_key)
 		show_overlay("UI-WIN-021")
-		_tut_hide_timer = 4.0
-	)
+		_tut_hide_timer = 10.0
+		AudioManager.play_ui("ui_tutorial")
+
+
+func _on_tutorial_completed(_id: String) -> void:
+	hide_window("UI-WIN-021")
+
+
+func _on_bird_selection_changed(selected_name: String, detail_text: String) -> void:
+	_builder.set_bird_selection(selected_name, detail_text)
+
+
+func _on_bird_command_error(reason_key: String) -> void:
+	_builder.show_bird_error(reason_key)
+
+
+func _on_barricade_changed(bid: String, hp: float, max_hp: float, locked: bool) -> void:
+	_builder.set_barricade_status(bid, hp, max_hp, locked)
+
+
+func _on_error_popup_requested(msg_key: String, detail: String) -> void:
+	_builder.set_error_text(msg_key, detail)
+	push_window("UI-WIN-022")
+
+
+func _on_confirm_requested(msg_key: String, ok_cb: Callable, cancel_cb: Callable) -> void:
+	request_confirm(msg_key, ok_cb, cancel_cb)
+
+
+func _on_language_changed(_locale: String) -> void:
+	_builder.refresh_all_texts()
+
+
+func _on_world_action_hint(msg: String) -> void:
+	_builder.show_tutorial_raw(msg)
+	show_overlay("UI-WIN-021")
+	_tut_hide_timer = 4.0
 
 
 func _process(delta: float) -> void:
@@ -195,10 +251,7 @@ func _handle_back_or_pause() -> void:
 	if _stack.size() > 0:
 		var top := _stack[_stack.size() - 1]
 		if top == "UI-WIN-008" and _settings_dirty:
-			request_confirm("unsaved_settings_confirm", func():
-				_settings_dirty = false
-				pop_window()
-			)
+			request_confirm("unsaved_settings_confirm", _on_discard_unsaved_settings)
 			return
 		if top == "UI-WIN-007":
 			resume_from_pause()
@@ -227,6 +280,11 @@ func _handle_back_or_pause() -> void:
 		push_window("UI-WIN-007")
 
 
+func _on_discard_unsaved_settings() -> void:
+	_settings_dirty = false
+	pop_window()
+
+
 func resume_from_pause() -> void:
 	pop_window()
 	AudioManager.set_ducking(false)
@@ -238,7 +296,12 @@ func resume_from_pause() -> void:
 
 func _on_state_changed(_old_s: int, new_s: int) -> void:
 	if _menu_backdrop:
-		_menu_backdrop.visible = new_s in [GameState.State.BOOT, GameState.State.MAIN_MENU, GameState.State.LOADING]
+		var show_bg: bool = new_s in [GameState.State.BOOT, GameState.State.MAIN_MENU, GameState.State.LOADING]
+		_menu_backdrop.visible = show_bg
+		if not show_bg:
+			var menu_cam: Camera3D = _menu_backdrop.get_node_or_null("MenuCam") as Camera3D
+			if menu_cam:
+				menu_cam.current = false
 	match new_s:
 		GameState.State.MAIN_MENU:
 			_stack.clear()
@@ -250,12 +313,15 @@ func _on_state_changed(_old_s: int, new_s: int) -> void:
 			_stack.clear()
 			show_only("UI-WIN-006")
 		GameState.State.GAMEPLAY_EGO:
+			hide_window("UI-WIN-006")
 			hide_window("UI-WIN-010")
 			show_overlay("UI-WIN-009")
 		GameState.State.GAMEPLAY_BIRD:
+			hide_window("UI-WIN-006")
 			hide_window("UI-WIN-009")
 			show_overlay("UI-WIN-010")
 		GameState.State.CUTSCENE:
+			hide_window("UI-WIN-006")
 			hide_window("UI-WIN-009")
 			hide_window("UI-WIN-010")
 
@@ -308,6 +374,10 @@ func _on_level_complete(summary: Dictionary) -> void:
 	AudioManager.play_music("mus_victory", 0.8, true)
 	_builder.set_level_complete_info(summary)
 	show_only("UI-WIN-018")
+
+
+func get_windows_builder() -> UIWindows:
+	return _builder
 
 
 func show_only(win_id: String) -> void:

@@ -6,47 +6,111 @@
 		"beats": [
 			{
 				"t": 0.0,
-				"dur": 3.4,
-				"shot": {"marker": "CamTrainRear", "marker_end": "CamTrainFront", "move": "pan", "fov": 50},
-				"audio": ["mus_intro", "amb_rain_heavy", "sfx_train_run"],
+				"dur": 6.0,
+				"shot": {
+					"marker": "CamCityIntroStart",
+					"marker_end": "CamCityIntroEnd",
+					"move": "pan",
+					"fov": 50,
+					"fov_end": 44
+				},
+				"audio": ["mus_intro", "amb_rain_light"],
 				"dialog": null,
-				"actions": ["exterior_train_start"]
-			},
-			{
-				"t": 3.4,
-				"dur": 2.6,
-				"shot": {"marker": "CamTrainTop", "marker_end": "CamTrackSide", "move": "pan", "fov": 52},
-				"audio": [],
-				"dialog": null,
-				"actions": ["exterior_train_enter_tunnel"]
+				"actions": ["exterior_train_ready_bridge"]
 			},
 			{
 				"t": 6.0,
-				"dur": 3.2,
-				"shot": {"marker": "CamTrackSide", "move": "static", "fov": 48},
-				"audio": ["sfx_explosion_far", "sfx_train_brake"],
-				"dialog": null,
-				"actions": ["trigger_city_explosion", "train_stop_tunnel"]
+				"dur": 6.5,
+				"shot": {
+					"marker": "CamCityOutbreakStart",
+					"marker_end": "CamCityOutbreakEnd",
+					"move": "pan",
+					"fov": 44,
+					"fov_end": 52
+				},
+				"audio": ["sfx_explosion_far", "amb_sirens_far"],
+				"dialog": {"speaker": "marek", "key": "l01_scn01_m0b"},
+				"actions": ["trigger_city_explosion"]
 			},
 			{
-				"t": 9.2,
-				"dur": 3.2,
+				"t": 12.5,
+				"dur": 6.5,
+				"shot": {
+					"marker": "CamBridgeWideStart",
+					"marker_end": "CamBridgeWideEnd",
+					"move": "pan",
+					"fov": 46,
+					"fov_end": 50,
+					"look_at_target": "IntroExteriorTrain"
+				},
+				"audio": ["sfx_train_run"],
+				"dialog": {"speaker": "marek", "key": "l01_scn01_m0"},
+				"actions": ["exterior_train_bridge"]
+			},
+			{
+				"t": 19.0,
+				"dur": 5.5,
+				"shot": {
+					"marker": "CamBridgeHeroStart",
+					"marker_end": "CamBridgeHeroEnd",
+					"move": "pan",
+					"fov": 50,
+					"fov_end": 54,
+					"look_at_target": "IntroExteriorTrain"
+				},
+				"audio": ["sfx_train_run"],
+				"dialog": null,
+				"actions": ["exterior_train_leave_bridge"]
+			},
+			{
+				"t": 24.5,
+				"dur": 5.5,
+				"shot": {
+					"marker": "CamForestRideStart",
+					"marker_end": "CamForestRideEnd",
+					"move": "pan",
+					"fov": 52,
+					"fov_end": 48,
+					"look_at_target": "IntroExteriorTrain"
+				},
+				"audio": ["amb_rain_heavy"],
+				"dialog": null,
+				"actions": ["exterior_train_approach_forest"]
+			},
+			{
+				"t": 30.0,
+				"dur": 4.5,
+				"shot": {
+					"marker": "CamForestApproachStart",
+					"marker_end": "CamForestApproachEnd",
+					"move": "pan",
+					"fov": 52,
+					"fov_end": 46,
+					"look_at_target": "IntroExteriorTrain"
+				},
+				"audio": ["sfx_train_brake"],
+				"dialog": null,
+				"actions": ["exterior_train_enter_tunnel", "train_stop_tunnel"]
+			},
+			{
+				"t": 34.5,
+				"dur": 3.0,
 				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 74},
 				"audio": ["amb_tunnel_drips", "mus_tension_train", "sfx_radio_static"],
 				"dialog": {"speaker": "marek", "key": "l01_scn01_m1"},
 				"actions": ["emergency_lights_on", "exterior_train_hide"]
 			},
 			{
-				"t": 12.4,
-				"dur": 3.6,
+				"t": 37.5,
+				"dur": 3.2,
 				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 74},
 				"audio": ["sfx_radio_static"],
 				"dialog": {"speaker": "marek", "key": "l01_scn01_m2"},
 				"actions": []
 			},
 			{
-				"t": 16.0,
-				"dur": 3.0,
+				"t": 40.7,
+				"dur": 2.8,
 				"shot": {"marker": "CamCockpitEgo", "move": "static", "fov": 74},
 				"audio": ["sfx_scream_far"],
 				"dialog": {"speaker": "marek", "key": "l01_scn01_m3"},
@@ -143,7 +207,7 @@
 			{
 				"t": 0.0,
 				"dur": 3.2,
-				"shot": {"marker": "CamWorkersZoom", "marker_end": "CamWorkersClose", "move": "pan", "fov": 44},
+				"shot": {"marker": "CamWorkersZoom", "marker_end": "CamWorkersClose", "move": "pan", "fov": 46, "fov_end": 38},
 				"audio": ["mus_stinger_dark_car", "sfx_zombie_snarl"],
 				"dialog": {"speaker": "marek", "key": "l01_scn07_m1"},
 				"actions": ["reveal_track_workers"]
@@ -151,7 +215,7 @@
 			{
 				"t": 3.2,
 				"dur": 3.2,
-				"shot": {"marker": "CamCockpitPostDrive", "move": "static", "fov": 78},
+				"shot": {"marker": "CamCockpitPostDrive", "move": "static", "fov": 76},
 				"audio": ["sfx_flashlight_drop", "sfx_zombie_bang_door"],
 				"dialog": {"speaker": "marek", "key": "l01_scn07_m2"},
 				"actions": ["retreat_after_workers"]
@@ -166,8 +230,8 @@
 		"beats": [
 			{
 				"t": 0.0,
-				"dur": 4.0,
-				"shot": {"marker": "CamShaftExit", "marker_end": "CamShaftExitEnd", "move": "pan", "fov": 56},
+				"dur": 4.2,
+				"shot": {"marker": "CamShaftExit", "marker_end": "CamShaftExitEnd", "move": "pan", "fov": 56, "fov_end": 50},
 				"audio": ["amb_sirens_far", "amb_rain_light", "mus_victory"],
 				"dialog": {"speaker": "elias", "key": "l01_scn11_s1"},
 				"actions": []

@@ -16,7 +16,7 @@ enum State {
 }
 
 const ALLOWED_TRANSITIONS: Dictionary = {
-	State.BOOT: [State.MAIN_MENU, State.LOADING],
+	State.BOOT: [State.MAIN_MENU, State.LOADING, State.CUTSCENE, State.GAMEPLAY_EGO],
 	State.MAIN_MENU: [State.LOADING, State.MAIN_MENU],
 	State.LOADING: [State.CUTSCENE, State.GAMEPLAY_EGO, State.GAMEPLAY_BIRD, State.MAIN_MENU],
 	State.CUTSCENE: [State.GAMEPLAY_EGO, State.GAMEPLAY_BIRD, State.PAUSE, State.DIALOGUE, State.LEVEL_COMPLETE, State.MAIN_MENU, State.GAME_OVER],

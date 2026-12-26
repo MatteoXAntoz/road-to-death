@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/vfx/firewatch_godray.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/ray_color = Color(1.0, 0.80, 0.40, 1)
+shader_parameter/intensity = 0.16

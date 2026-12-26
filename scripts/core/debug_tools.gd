@@ -23,20 +23,26 @@ func _ready() -> void:
 	vb.add_child(_lbl)
 	var b_god := Button.new()
 	b_god.text = "Toggle Godmode"
-	b_god.pressed.connect(func():
-		_god = not _god
-		for p in get_tree().get_nodes_in_group("player"):
-			var hc := p.get_node_or_null("HealthComponent") as HealthComponent
-			if hc:
-				hc.godmode = _god
-	)
+	b_god.pressed.connect(_on_toggle_godmode_pressed)
 	vb.add_child(b_god)
 	var b_save := Button.new()
 	b_save.text = "Delete Autosave"
-	b_save.pressed.connect(func(): SaveSystem.delete_slot("autosave"))
+	b_save.pressed.connect(_on_delete_autosave_pressed)
 	vb.add_child(b_save)
 	_panel.add_child(vb)
 	add_child(_panel)
+
+
+func _on_toggle_godmode_pressed() -> void:
+	_god = not _god
+	for p: Node in get_tree().get_nodes_in_group("player"):
+		var hc: HealthComponent = p.get_node_or_null("HealthComponent") as HealthComponent
+		if hc != null:
+			hc.godmode = _god
+
+
+func _on_delete_autosave_pressed() -> void:
+	SaveSystem.delete_slot("autosave")
 
 
 func _unhandled_input(event: InputEvent) -> void:

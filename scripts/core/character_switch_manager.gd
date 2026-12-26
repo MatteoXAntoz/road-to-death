@@ -14,6 +14,10 @@ func register_character(ch: CharacterController) -> void:
 	_emit_roster()
 
 
+func refresh_roster() -> void:
+	_emit_roster()
+
+
 func get_active() -> CharacterController:
 	if roster.is_empty():
 		return null

@@ -43,3 +43,10 @@ func get_active_objective() -> Dictionary:
 		if o["status"] == "active":
 			return o
 	return {}
+
+
+func refresh_all_objectives() -> void:
+	for o in objectives:
+		var st: String = String(o.get("status", "pending"))
+		if st == "active" or st == "done":
+			EventBus.objective_updated.emit(String(o.get("id", "")), String(o.get("text_key", "")), st)

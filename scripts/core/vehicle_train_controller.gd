@@ -20,17 +20,19 @@ var handbrake_released: bool = false
 var coupler_opened: bool = false
 var switch_set_to_siding: bool = false
 var wagon_rolling: bool = false
+var wagon_rolled: bool = false
 var chocks_placed: bool = false
 var train_driving: bool = false
 
 var _train_drive_progress: float = 0.0
 var _wagon_progress: float = 0.0
 var _train_start_z: float = 0.0
-var _train_drive_distance: float = 12.0
+var _train_drive_distance: float = 14.0
 var _wagon_start_pos: Vector3 = Vector3.ZERO
-var _wagon_target_pos: Vector3 = Vector3(4.1, 0.35, -34.2)
+var _wagon_target_pos: Vector3 = Vector3(3.4, 0.35, 3.8)
 var _wagon_start_rot_y: float = 0.0
-var _wagon_target_rot_y: float = -0.32
+var _wagon_target_rot_y: float = 0.38
+var _reached_block_zone_emitted: bool = false
 
 
 func _ready() -> void:
@@ -45,6 +47,23 @@ func _ready() -> void:
 
 func set_riders(nodes: Array[Node3D]) -> void:
 	riders = nodes
+
+
+func mark_already_driven() -> void:
+	train_driving = false
+	_train_drive_progress = 1.0
+
+
+func snap_rear_wagon_sealed() -> void:
+	handbrake_released = true
+	coupler_opened = true
+	switch_set_to_siding = true
+	wagon_rolled = true
+	wagon_rolling = false
+	chocks_placed = true
+	if rear_wagon != null:
+		rear_wagon.global_position = _wagon_target_pos
+		rear_wagon.global_rotation.y = _wagon_target_rot_y
 
 
 func start_slow_drive() -> void:
@@ -69,26 +88,36 @@ func open_coupler() -> void:
 	EventBus.noise_made.emit(rear_wagon.global_position if rear_wagon else global_position, 14.0, "coupler")
 
 
-func flip_switch() -> void:
-	switch_set_to_siding = not switch_set_to_siding
+func flip_switch() -> bool:
+	if switch_set_to_siding:
+		return false
+	switch_set_to_siding = true
 	if switch_lever_mesh:
-		var tw := create_tween()
-		tw.tween_property(switch_lever_mesh, "rotation:z", 0.35 if switch_set_to_siding else -0.35, 0.35)
+		var tw: Tween = create_tween()
+		tw.tween_property(switch_lever_mesh, "rotation:z", 0.35, 0.35)
 	AudioManager.play_sfx_3d("sfx_switch_lever", switch_lever_mesh.global_position if switch_lever_mesh else global_position, 0.0)
 	EventBus.noise_made.emit(switch_lever_mesh.global_position if switch_lever_mesh else global_position, 9.0, "switch")
+	return true
 
 
 func start_wagon_roll() -> void:
-	if rear_wagon == null or not (handbrake_released and coupler_opened and switch_set_to_siding):
+	if rear_wagon == null or wagon_rolling or wagon_rolled or not (handbrake_released and coupler_opened and switch_set_to_siding):
 		return
+	wagon_rolled = true
 	wagon_rolling = true
 	_wagon_progress = 0.0
+	_reached_block_zone_emitted = false
 	_wagon_start_pos = rear_wagon.global_position
 	_wagon_start_rot_y = rear_wagon.global_rotation.y
 	AudioManager.play_sfx_3d("sfx_wagon_roll", rear_wagon.global_position, 0.0)
 
 
 func place_chocks() -> void:
+	if chocks_placed:
+		return
+	if not (handbrake_released and coupler_opened and switch_set_to_siding and wagon_rolled):
+		EventBus.world_action_hint.emit(tr("err_need_wagon"))
+		return
 	chocks_placed = true
 	wagon_rolling = false
 	if rear_wagon:
@@ -98,14 +127,14 @@ func place_chocks() -> void:
 	wagon_sealed_side_passage.emit()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if train_driving:
-		var prev_z := position.z
+		var prev_z: float = position.z
 		_train_drive_progress = minf(1.0, _train_drive_progress + delta * 0.20)
-		var eased := _train_drive_progress * _train_drive_progress * (3.0 - 2.0 * _train_drive_progress)
+		var eased: float = _train_drive_progress * _train_drive_progress * (3.0 - 2.0 * _train_drive_progress)
 		position.z = lerpf(_train_start_z, _train_start_z - _train_drive_distance, eased)
-		var dz := position.z - prev_z
-		for r in riders:
+		var dz: float = position.z - prev_z
+		for r: Node3D in riders:
 			if is_instance_valid(r):
 				r.global_position.z += dz
 		if _train_drive_progress >= 1.0:
@@ -115,12 +144,13 @@ func _process(delta: float) -> void:
 
 	if wagon_rolling and rear_wagon and not chocks_placed:
 		_wagon_progress = minf(1.0, _wagon_progress + delta * 0.26)
-		var e := _wagon_progress * _wagon_progress * (3.0 - 2.0 * _wagon_progress)
-		var p := _wagon_start_pos.lerp(_wagon_target_pos, e)
+		var e: float = _wagon_progress * _wagon_progress * (3.0 - 2.0 * _wagon_progress)
+		var p: Vector3 = _wagon_start_pos.lerp(_wagon_target_pos, e)
 		p.y = _wagon_start_pos.y
 		rear_wagon.global_position = p
 		rear_wagon.global_rotation.y = lerpf(_wagon_start_rot_y, _wagon_target_rot_y, e)
-		if _wagon_progress >= 0.85:
+		if _wagon_progress >= 0.85 and not _reached_block_zone_emitted:
+			_reached_block_zone_emitted = true
 			wagon_reached_block_zone.emit()
 		if _wagon_progress >= 1.0:
 			wagon_rolling = false

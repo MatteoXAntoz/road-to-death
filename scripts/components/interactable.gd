@@ -53,6 +53,10 @@ func trigger(actor: Node) -> bool:
 		return false
 	if one_shot:
 		_used = true
+		is_enabled = false
+		monitorable = false
+		monitoring = false
+		set_highlighted(false)
 	interacted.emit(actor)
 	return true
 

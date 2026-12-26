@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/vfx/firewatch_mountain.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/base_cool = Color(0.14, 0.27, 0.36, 1)
+shader_parameter/ridge_warm = Color(0.76, 0.44, 0.30, 1)
+shader_parameter/sun_glow = Color(1.0, 0.70, 0.36, 1)
+shader_parameter/sun_dir = Vector3(-0.62, 0.24, 0.74)

@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local high-res character archive / raw CC4 FBX & 4K textures (>100MB GitHub limit; kept locally)
+assets/models/chr/Mégane_Blender/
+*.rar
+*.zip

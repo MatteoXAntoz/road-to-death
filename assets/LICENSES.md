@@ -16,8 +16,9 @@ Eigene prozedural generierte Level-1-Platzhalter/3D-Cartoon-Modelle und Audio-Lo
 | Poly Haven 3D Model: Lantern_01 | 3D Models | CC0 1.0 | https://polyhaven.com/a/Lantern_01 | `assets/models/prp/ast_prp_ph_lantern` |
 | Poly Haven 3D Model: vintage_suitcase | 3D Models | CC0 1.0 | https://polyhaven.com/a/vintage_suitcase | `assets/models/prp/ast_prp_ph_bag` |
 | Poly Haven 3D Model: Barrel_01 | 3D Models | CC0 1.0 | https://polyhaven.com/a/Barrel_01 | `assets/models/prp/ast_prp_ph_barrel` |
+| Mégane_Blender (Lena Character Model, lokal / .gitignore) | 3D Character (FBX) | User-supplied | Local user archive `Mégane_Blender.rar` | `assets/models/chr/Mégane_Blender/` |
 
 ## Projekt-eigene generierte Assets (CC0 / Antos Studios)
-- Glatte 3D-Cartoon-Modelle (`assets/models/{chr,zom,wpn,veh,prp,env}/*.glb`)
+- Glatte Firewatch-inspirierte 3D-Cartoon-Modelle: Stahlbogenbrücke, 300 m+ Gelände, 14 europäische Gebäude & Landmarks, proportionierter Regionalzug, Wälder, Klippen & Props (`assets/models/{bld,chr,zom,wpn,veh,prp,env}/*.glb`)
 - Level-1-Musik, Ambience-Loops & fehlende 3D-SFX (`assets/audio/{music,ambience,sfx,ui}/*.wav`)
 - UI-SVG-Icons (`assets/ui/icons/*.svg`)

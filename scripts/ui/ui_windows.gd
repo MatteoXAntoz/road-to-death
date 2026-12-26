@@ -39,10 +39,25 @@ var _lc_info: Label
 var _conf_lbl: Label
 var _err_lbl: Label
 var _pause_cut_lbl: Label
+var _pause_skip_cut_btn: Button
+var _hud_compass_lbl: Label
+var _hud_beacon: ObjectiveBeacon
+var _map_canvas: Control
+var _map_legend_lbl: Label
+var _map_area_lbl: Label
+var _settings_tabs: TabContainer
 var _save_slots_box: VBoxContainer
 var _chapters_box: VBoxContainer
 var _save_mode_is_save: bool = false
 var _translatable_controls: Array[Dictionary] = []
+var _map_player_pos: Vector3 = Vector3(0.0, 0.36, -8.2)
+var _map_player_yaw: float = 0.0
+var _map_lena_pos: Vector3 = Vector3(-0.35, 0.36, -1.6)
+var _map_train_z: float = 0.0
+var _map_zombies: Array = []
+var _map_goal_pos: Vector3 = Vector3(0.0, 0.36, -39.5)
+var _map_has_goal: bool = false
+var _map_area_key: String = "area_cab"
 
 
 func _reg_txt(ctrl: Control, key: String) -> void:
@@ -66,6 +81,12 @@ func refresh_all_texts() -> void:
 				(c as Button).text = tr(k)
 			elif c is CheckButton:
 				(c as CheckButton).text = tr(k)
+	if _settings_tabs:
+		var tab_keys: Array[String] = ["tab_graphics", "tab_audio", "tab_controls", "tab_game", "tab_accessibility"]
+		for i: int in range(mini(tab_keys.size(), _settings_tabs.get_tab_count())):
+			_settings_tabs.set_tab_title(i, tr(tab_keys[i]))
+	_refresh_compass_label()
+	_refresh_map_texts()
 	_rebuild_chapters()
 	_rebuild_save_slots()
 
@@ -102,11 +123,14 @@ func _centered_panel(parent: Control, min_sz: Vector2) -> VBoxContainer:
 func _mk_btn(key: String, cb: Callable) -> Button:
 	var b := Button.new()
 	_reg_txt(b, key)
-	b.pressed.connect(func():
-		AudioManager.play_ui("ui_click")
-		cb.call()
-	)
+	b.pressed.connect(_on_mk_btn_pressed.bind(cb))
 	return b
+
+
+func _on_mk_btn_pressed(cb: Callable) -> void:
+	AudioManager.play_ui("ui_click")
+	if cb.is_valid():
+		cb.call()
 
 
 func _mk_title(key: String) -> Label:
@@ -202,30 +226,54 @@ func _build_002_main_menu() -> void:
 	vb.add_child(st)
 	vb.add_child(HSeparator.new())
 
-	_btn_continue = _mk_btn("menu_continue", func():
-		var slot := SaveSystem.get_latest_slot()
-		if not slot.is_empty():
-			var d := SaveSystem.load_game(slot)
-			if not d.is_empty():
-				SceneLoader.load_level(String(d.get("level_id", "level_01")))
-	)
+	_btn_continue = _mk_btn("menu_continue", _on_menu_continue_pressed)
 	vb.add_child(_btn_continue)
-	vb.add_child(_mk_btn("menu_new_game", func(): _mgr.push_window("UI-WIN-003")))
-	vb.add_child(_mk_btn("menu_chapters", func():
-		_rebuild_chapters()
-		_mgr.push_window("UI-WIN-004")
-	))
-	vb.add_child(_mk_btn("menu_load", func():
-		_save_mode_is_save = false
-		_rebuild_save_slots()
-		_mgr.push_window("UI-WIN-005")
-	))
-	vb.add_child(_mk_btn("menu_settings", func(): _mgr.push_window("UI-WIN-008")))
-	vb.add_child(_mk_btn("menu_credits", func(): _mgr.push_window("UI-WIN-020")))
-	vb.add_child(_mk_btn("menu_quit", func():
-		_mgr.request_confirm("quit_confirm", func(): _mgr.get_tree().quit(), func(): pass)
-	))
+	vb.add_child(_mk_btn("menu_new_game", _on_push_window.bind("UI-WIN-003")))
+	vb.add_child(_mk_btn("menu_chapters", _on_menu_chapters_pressed))
+	vb.add_child(_mk_btn("menu_load", _on_menu_load_pressed))
+	vb.add_child(_mk_btn("menu_settings", _on_push_window.bind("UI-WIN-008")))
+	vb.add_child(_mk_btn("menu_credits", _on_push_window.bind("UI-WIN-020")))
+	vb.add_child(_mk_btn("menu_quit", _on_menu_quit_pressed))
 	refresh_menu_buttons()
+
+
+func _on_menu_continue_pressed() -> void:
+	var slot: String = SaveSystem.get_latest_slot()
+	if not slot.is_empty():
+		var d: Dictionary = SaveSystem.load_game(slot)
+		if not d.is_empty():
+			SceneLoader.load_level(String(d.get("level_id", "level_01")))
+
+
+func _on_push_window(win_id: String) -> void:
+	_mgr.push_window(win_id)
+
+
+func _on_pop_window() -> void:
+	_mgr.pop_window()
+
+
+func _on_hide_window(win_id: String) -> void:
+	_mgr.hide_window(win_id)
+
+
+func _on_menu_chapters_pressed() -> void:
+	_rebuild_chapters()
+	_mgr.push_window("UI-WIN-004")
+
+
+func _on_menu_load_pressed() -> void:
+	_save_mode_is_save = false
+	_rebuild_save_slots()
+	_mgr.push_window("UI-WIN-005")
+
+
+func _on_menu_quit_pressed() -> void:
+	_mgr.request_confirm("quit_confirm", _on_quit_confirmed)
+
+
+func _on_quit_confirmed() -> void:
+	_mgr.get_tree().quit()
 
 
 func refresh_menu_buttons() -> void:
@@ -240,12 +288,7 @@ func _build_003_difficulty() -> void:
 	for pair in [["easy", "diff_easy", "diff_easy_desc"], ["normal", "diff_normal", "diff_normal_desc"], ["hard", "diff_hard", "diff_hard_desc"]]:
 		var diff_id: String = pair[0]
 		var box := VBoxContainer.new()
-		var b := _mk_btn(pair[1], func():
-			Settings.set_value("difficulty", diff_id)
-			Settings.save_settings()
-			_mgr.pop_window()
-			_mgr.start_new_game("level_01")
-		)
+		var b := _mk_btn(pair[1], _on_difficulty_selected.bind(diff_id))
 		var desc := Label.new()
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 		desc.add_theme_font_size_override("font_size", 16)
@@ -259,7 +302,14 @@ func _build_003_difficulty() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_reg_txt(hint, "diff_change_hint")
 	vb.add_child(hint)
-	vb.add_child(_mk_btn("btn_back", func(): _mgr.pop_window()))
+	vb.add_child(_mk_btn("btn_back", _on_pop_window))
+
+
+func _on_difficulty_selected(diff_id: String) -> void:
+	Settings.set_value("difficulty", diff_id)
+	Settings.save_settings()
+	_mgr.pop_window()
+	_mgr.start_new_game("level_01")
 
 
 func _build_004_chapters() -> void:
@@ -314,14 +364,16 @@ func _rebuild_chapters() -> void:
 		b.text = tr("ch_completed") if completed else (tr("btn_start") if playable else tr("ch_locked"))
 		b.disabled = not playable
 		if playable:
-			b.pressed.connect(func():
-				AudioManager.play_ui("ui_confirm")
-				_mgr.pop_window()
-				_mgr.start_new_game(lid)
-			)
+			b.pressed.connect(_on_chapter_start_pressed.bind(lid))
 		hb.add_child(b)
 		row.add_child(hb)
 		_chapters_box.add_child(row)
+
+
+func _on_chapter_start_pressed(lid: String) -> void:
+	AudioManager.play_ui("ui_confirm")
+	_mgr.pop_window()
+	_mgr.start_new_game(lid)
 
 
 func _build_005_save_load() -> void:
@@ -358,39 +410,57 @@ func _rebuild_save_slots() -> void:
 		if _save_mode_is_save and slot_id != "autosave":
 			var sb := Button.new()
 			sb.text = tr("btn_save")
-			sb.pressed.connect(func():
-				if not meta.is_empty():
-					_mgr.request_confirm("save_overwrite_confirm", func():
-						SaveSystem.save_game(slot_id)
-						_rebuild_save_slots()
-					)
-				else:
-					SaveSystem.save_game(slot_id)
-					_rebuild_save_slots()
-			)
+			sb.pressed.connect(_on_save_slot_pressed.bind(slot_id, not meta.is_empty()))
 			row.add_child(sb)
 		elif not meta.is_empty() and not bool(meta.get("corrupt", false)):
 			var lb := Button.new()
 			lb.text = tr("btn_load")
-			lb.pressed.connect(func():
-				var d := SaveSystem.load_game(slot_id)
-				if not d.is_empty():
-					_mgr.pop_window()
-					SceneLoader.load_level(String(d.get("level_id", "level_01")))
-			)
+			lb.pressed.connect(_on_load_slot_pressed.bind(slot_id))
 			row.add_child(lb)
 		if not meta.is_empty():
 			var db := Button.new()
 			db.text = tr("btn_delete")
-			db.pressed.connect(func():
-				_mgr.request_confirm("save_delete_confirm", func():
-					SaveSystem.delete_slot(slot_id)
-					_rebuild_save_slots()
-				)
-			)
+			db.pressed.connect(_on_delete_slot_pressed.bind(slot_id))
 			row.add_child(db)
 		_save_slots_box.add_child(row)
 		idx += 1
+
+
+func _infer_stage_from_checkpoint() -> int:
+	var cp: String = GameState.current_checkpoint
+	if cp.begins_with("SCN-L01-"):
+		var s: String = cp.substr(8)
+		if s.is_valid_int():
+			return int(s)
+	return 1
+
+
+func _on_save_slot_pressed(slot_id: String, has_existing: bool) -> void:
+	if has_existing:
+		_mgr.request_confirm("save_overwrite_confirm", _on_save_slot_confirmed.bind(slot_id))
+	else:
+		_on_save_slot_confirmed(slot_id)
+
+
+func _on_save_slot_confirmed(slot_id: String) -> void:
+	SaveSystem.save_game(slot_id, {"stage": _infer_stage_from_checkpoint()})
+	_rebuild_save_slots()
+
+
+func _on_load_slot_pressed(slot_id: String) -> void:
+	var d: Dictionary = SaveSystem.load_game(slot_id)
+	if not d.is_empty():
+		_mgr.pop_window()
+		SceneLoader.load_level(String(d.get("level_id", "level_01")))
+
+
+func _on_delete_slot_pressed(slot_id: String) -> void:
+	_mgr.request_confirm("save_delete_confirm", _on_delete_slot_confirmed.bind(slot_id))
+
+
+func _on_delete_slot_confirmed(slot_id: String) -> void:
+	SaveSystem.delete_slot(slot_id)
+	_rebuild_save_slots()
 
 
 func _build_006_loading() -> void:
@@ -440,26 +510,82 @@ func _build_007_pause() -> void:
 	_reg_txt(_pause_cut_lbl, "pause_cutscene_hint")
 	_pause_cut_lbl.visible = false
 	vb.add_child(_pause_cut_lbl)
-	vb.add_child(_mk_btn("btn_resume", func(): _mgr.resume_from_pause()))
-	vb.add_child(_mk_btn("pause_objectives", func(): _mgr.toggle_overlay("UI-WIN-015")))
-	vb.add_child(_mk_btn("menu_settings", func(): _mgr.push_window("UI-WIN-008")))
-	vb.add_child(_mk_btn("btn_save", func():
-		_save_mode_is_save = true
-		_rebuild_save_slots()
-		_mgr.push_window("UI-WIN-005")
-	))
-	vb.add_child(_mk_btn("btn_restart_chapter", func():
-		_mgr.request_confirm("restart_confirm", func():
-			_mgr.pop_window()
-			_mgr.start_new_game(GameState.current_level_id if not GameState.current_level_id.is_empty() else "level_01")
-		)
-	))
-	vb.add_child(_mk_btn("btn_main_menu", func(): _mgr.return_to_main_menu()))
+	_pause_skip_cut_btn = _mk_btn("btn_skip_cutscene", _on_pause_skip_cutscene_pressed)
+	_pause_skip_cut_btn.visible = false
+	vb.add_child(_pause_skip_cut_btn)
+	vb.add_child(_mk_btn("btn_resume", _on_pause_resume_pressed))
+	vb.add_child(_mk_btn("pause_objectives", _on_pause_objectives_pressed))
+	vb.add_child(_mk_btn("menu_settings", _on_pause_settings_pressed))
+	vb.add_child(_mk_btn("btn_save", _on_pause_save_pressed))
+	vb.add_child(_mk_btn("btn_restart_chapter", _on_pause_restart_pressed))
+	vb.add_child(_mk_btn("btn_main_menu", _on_pause_main_menu_pressed))
+
+
+func _on_pause_resume_pressed() -> void:
+	_mgr.resume_from_pause()
+
+
+func _on_pause_skip_cutscene_pressed() -> void:
+	set_pause_cutscene_hint(false)
+	if _mgr == null:
+		return
+	_mgr.pop_window()
+	AudioManager.set_ducking(false)
+	var cp: CutscenePlayer = _find_cutscene_player(_mgr.get_tree().root)
+	if cp != null:
+		cp.stop_and_skip()
+	if GameState.current_state == GameState.State.PAUSE:
+		var target: int = GameState.previous_state
+		if target in [GameState.State.PAUSE, GameState.State.BOOT, GameState.State.MAIN_MENU, GameState.State.CUTSCENE]:
+			target = GameState.State.GAMEPLAY_EGO
+		GameState.change_to(target, true)
+
+
+func _find_cutscene_player(node: Node) -> CutscenePlayer:
+	if node == null:
+		return null
+	if node is CutscenePlayer:
+		return node as CutscenePlayer
+	for child: Node in node.get_children():
+		var found: CutscenePlayer = _find_cutscene_player(child)
+		if found != null:
+			return found
+	return null
+
+
+func _on_pause_objectives_pressed() -> void:
+	_mgr.toggle_overlay("UI-WIN-015")
+
+
+func _on_pause_settings_pressed() -> void:
+	_mgr.push_window("UI-WIN-008")
+
+
+func _on_pause_save_pressed() -> void:
+	_save_mode_is_save = true
+	_rebuild_save_slots()
+	_mgr.push_window("UI-WIN-005")
+
+
+func _on_pause_restart_pressed() -> void:
+	_mgr.request_confirm("restart_confirm", _on_pause_restart_confirmed)
+
+
+func _on_pause_restart_confirmed() -> void:
+	_mgr.pop_window()
+	var lvl: String = GameState.current_level_id if not GameState.current_level_id.is_empty() else "level_01"
+	_mgr.start_new_game(lvl)
+
+
+func _on_pause_main_menu_pressed() -> void:
+	_mgr.return_to_main_menu()
 
 
 func set_pause_cutscene_hint(show_hint: bool) -> void:
 	if _pause_cut_lbl:
 		_pause_cut_lbl.visible = show_hint
+	if _pause_skip_cut_btn:
+		_pause_skip_cut_btn.visible = show_hint
 
 
 func _build_008_settings() -> void:
@@ -468,6 +594,7 @@ func _build_008_settings() -> void:
 	vb.add_child(_mk_title("settings_title"))
 	var tabs := TabContainer.new()
 	tabs.custom_minimum_size = Vector2(720, 410)
+	_settings_tabs = tabs
 	vb.add_child(tabs)
 
 	# Graphics tab
@@ -481,10 +608,7 @@ func _build_008_settings() -> void:
 	q_row.add_child(ql)
 	for qpair in [["high", "set_q_high"], ["medium", "set_q_medium"], ["low", "set_q_low"]]:
 		var qk: String = qpair[0]
-		var qb := _mk_btn(qpair[1], func():
-			Settings.apply_quality_preset(qk)
-			_mgr.mark_settings_dirty(true)
-		)
+		var qb := _mk_btn(qpair[1], _on_settings_quality_pressed.bind(qk))
 		q_row.add_child(qb)
 	g.add_child(q_row)
 	for chk in [["fullscreen", "set_fullscreen"], ["vsync", "set_vsync"], ["ssao", "set_ssao"], ["ssil", "set_ssil"], ["glow", "set_glow"], ["fog", "set_fog"], ["cam_shake", "set_cam_shake"]]:
@@ -514,7 +638,7 @@ func _build_008_settings() -> void:
 	c.add_child(_mk_toggle("vibration", "set_vibration"))
 	var bind_lbl := Label.new()
 	bind_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
-	bind_lbl.text = "WASD / Stick | E Interagieren | F Taschenlampe | V / MMB Perspektive | Tab Charaktere | M Karte | J Ziele | Esc Pause"
+	_reg_txt(bind_lbl, "controls_summary")
 	c.add_child(bind_lbl)
 	tabs.add_child(c)
 
@@ -531,10 +655,7 @@ func _build_008_settings() -> void:
 		var loc_id: String = loc
 		var lb := Button.new()
 		lb.text = loc.to_upper()
-		lb.pressed.connect(func():
-			Settings.set_value("language", loc_id)
-			_mgr.mark_settings_dirty(true)
-		)
+		lb.pressed.connect(_on_settings_language_pressed.bind(loc_id))
 		lang_row.add_child(lb)
 	gm.add_child(lang_row)
 	gm.add_child(_mk_slider("subtitle_size", "set_subtitle_size", 18.0, 32.0, 1.0))
@@ -557,36 +678,56 @@ func _build_008_settings() -> void:
 	var btns := HBoxContainer.new()
 	btns.alignment = BoxContainer.ALIGNMENT_END
 	btns.add_theme_constant_override("separation", 10)
-	btns.add_child(_mk_btn("btn_reset", func():
-		Settings.reset_defaults()
-		_mgr.mark_settings_dirty(false)
-	))
-	btns.add_child(_mk_btn("btn_apply", func():
-		Settings.save_settings()
-		_mgr.mark_settings_dirty(false)
-		_mgr.pop_window()
-	))
-	btns.add_child(_mk_btn("btn_back", func():
-		if _mgr._settings_dirty:
-			_mgr.request_confirm("unsaved_settings_confirm", func():
-				_mgr.mark_settings_dirty(false)
-				_mgr.pop_window()
-			)
-		else:
-			_mgr.pop_window()
-	))
+	btns.add_child(_mk_btn("btn_reset", _on_settings_reset_pressed))
+	btns.add_child(_mk_btn("btn_apply", _on_settings_apply_pressed))
+	btns.add_child(_mk_btn("btn_back", _on_settings_back_pressed))
 	vb.add_child(btns)
+
+
+func _on_settings_quality_pressed(qk: String) -> void:
+	Settings.apply_quality_preset(qk)
+	_mgr.mark_settings_dirty(true)
+
+
+func _on_settings_language_pressed(loc_id: String) -> void:
+	Settings.set_value("language", loc_id)
+	_mgr.mark_settings_dirty(true)
+
+
+func _on_settings_reset_pressed() -> void:
+	Settings.reset_defaults()
+	_mgr.mark_settings_dirty(false)
+
+
+func _on_settings_apply_pressed() -> void:
+	Settings.save_settings()
+	_mgr.mark_settings_dirty(false)
+	_mgr.pop_window()
+
+
+func _on_settings_back_pressed() -> void:
+	if _mgr._settings_dirty:
+		_mgr.request_confirm("unsaved_settings_confirm", _on_settings_discard_confirmed)
+	else:
+		_mgr.pop_window()
+
+
+func _on_settings_discard_confirmed() -> void:
+	_mgr.mark_settings_dirty(false)
+	_mgr.pop_window()
 
 
 func _mk_toggle(key: String, label_key: String) -> CheckButton:
 	var cb := CheckButton.new()
 	_reg_txt(cb, label_key)
 	cb.button_pressed = bool(Settings.get_value(key, false))
-	cb.toggled.connect(func(v):
-		Settings.set_value(key, v)
-		_mgr.mark_settings_dirty(true)
-	)
+	cb.toggled.connect(_on_setting_toggled.bind(key))
 	return cb
+
+
+func _on_setting_toggled(v: bool, key: String) -> void:
+	Settings.set_value(key, v)
+	_mgr.mark_settings_dirty(true)
 
 
 func _mk_slider(key: String, label_key: String, mn: float, mx: float, st: float) -> HBoxContainer:
@@ -600,17 +741,41 @@ func _mk_slider(key: String, label_key: String, mn: float, mx: float, st: float)
 	s.step = st
 	s.value = float(Settings.get_value(key, mn))
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s.value_changed.connect(func(v):
-		Settings.set_value(key, v)
-		_mgr.mark_settings_dirty(true)
-	)
+	s.value_changed.connect(_on_setting_slider_changed.bind(key))
 	row.add_child(l)
 	row.add_child(s)
 	return row
 
 
+func _on_setting_slider_changed(v: float, key: String) -> void:
+	Settings.set_value(key, v)
+	_mgr.mark_settings_dirty(true)
+
+
 func _build_009_hud_ego() -> void:
 	var r := _make_root("UI-WIN-009", false)
+	_hud_beacon = ObjectiveBeacon.new()
+	_hud_beacon.name = "ObjectiveBeacon"
+	r.add_child(_hud_beacon)
+
+	# Top-center heading compass
+	var compass_panel := PanelContainer.new()
+	compass_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	compass_panel.offset_left = -220
+	compass_panel.offset_top = 18
+	compass_panel.offset_right = 220
+	compass_panel.offset_bottom = 58
+	compass_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud_compass_lbl = Label.new()
+	_hud_compass_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hud_compass_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hud_compass_lbl.add_theme_font_size_override("font_size", 16)
+	_hud_compass_lbl.add_theme_color_override("font_color", Color(0.95, 0.90, 0.80))
+	_hud_compass_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	compass_panel.add_child(_hud_compass_lbl)
+	r.add_child(compass_panel)
+	_refresh_compass_label()
+
 	# Crosshair
 	var ch := ColorRect.new()
 	ch.size = Vector2(6, 6)
@@ -736,16 +901,8 @@ func _build_010_hud_bird() -> void:
 	bhb.add_child(_hud_bird_sel)
 	for cmd_pair in [["move", "hud_cmd_move"], ["push", "hud_cmd_push"], ["hold", "hud_cmd_hold"], ["interact", "hud_cmd_interact"], ["drive", "hud_cmd_drive"]]:
 		var cmd_id: String = cmd_pair[0]
-		bhb.add_child(_mk_btn(cmd_pair[1], func():
-			var rig := _mgr.get_tree().get_first_node_in_group("perspective_rig") as PerspectiveRig
-			if rig:
-				rig.set_command_mode(cmd_id)
-		))
-	bhb.add_child(_mk_btn("hud_ego_mode", func():
-		var rig := _mgr.get_tree().get_first_node_in_group("perspective_rig") as PerspectiveRig
-		if rig:
-			rig.toggle_perspective()
-	))
+		bhb.add_child(_mk_btn(cmd_pair[1], _on_bird_cmd_pressed.bind(cmd_id)))
+	bhb.add_child(_mk_btn("hud_ego_mode", _on_bird_toggle_ego_pressed))
 	_hud_bird_err = Label.new()
 	_hud_bird_err.add_theme_color_override("font_color", Color(0.92, 0.30, 0.22))
 	_hud_bird_err.add_theme_font_size_override("font_size", 15)
@@ -753,6 +910,18 @@ func _build_010_hud_bird() -> void:
 	bvb.add_child(_hud_bird_err)
 	bot.add_child(bvb)
 	r.add_child(bot)
+
+
+func _on_bird_cmd_pressed(cmd_id: String) -> void:
+	var rig: PerspectiveRig = _mgr.get_tree().get_first_node_in_group("perspective_rig") as PerspectiveRig
+	if rig != null:
+		rig.set_command_mode(cmd_id)
+
+
+func _on_bird_toggle_ego_pressed() -> void:
+	var rig: PerspectiveRig = _mgr.get_tree().get_first_node_in_group("perspective_rig") as PerspectiveRig
+	if rig != null:
+		rig.toggle_perspective()
 
 
 func _build_011_char_switch() -> void:
@@ -790,9 +959,7 @@ func _build_013_dialogue() -> void:
 	_dlg_speaker.add_theme_color_override("font_color", Color(0.84, 0.44, 0.22))
 	_dlg_speaker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_r.add_child(_dlg_speaker)
-	top_r.add_child(_mk_btn("btn_history", func():
-		_dlg_history_panel.visible = not _dlg_history_panel.visible
-	))
+	top_r.add_child(_mk_btn("btn_history", _on_dlg_history_toggled))
 	vb.add_child(top_r)
 	_dlg_text = Label.new()
 	_dlg_text.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -872,33 +1039,282 @@ func _build_015_objectives() -> void:
 
 func _build_016_map() -> void:
 	var r := _make_root("UI-WIN-016", true)
-	var vb := _centered_panel(r, Vector2(820, 420))
+	var vb := _centered_panel(r, Vector2(820, 440))
 	vb.add_child(_mk_title("map_title"))
-	var map_bg := Panel.new()
-	map_bg.custom_minimum_size = Vector2(760, 220)
-	var train_rect := ColorRect.new()
-	train_rect.position = Vector2(180, 95)
-	train_rect.size = Vector2(280, 32)
-	train_rect.color = Color(0.26, 0.34, 0.44, 0.95)
-	map_bg.add_child(train_rect)
-	var tunnel_l := Label.new()
-	tunnel_l.position = Vector2(20, 20)
-	tunnel_l.text = "← Tunnel / Portal   |   [RE 47]   |   Weiche   |   Seitengang   |   Wartungsschacht →"
-	map_bg.add_child(tunnel_l)
-	var goal_dot := ColorRect.new()
-	goal_dot.position = Vector2(680, 98)
-	goal_dot.size = Vector2(18, 18)
-	goal_dot.color = Color(0.84, 0.44, 0.22, 1.0)
-	map_bg.add_child(goal_dot)
-	vb.add_child(map_bg)
-	var leg := Label.new()
-	leg.text = "%s  ·  %s  ·  %s" % [tr("map_legend_train"), tr("map_legend_player"), tr("map_legend_goal")]
-	leg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(leg)
-	vb.add_child(_mk_btn("btn_close", func():
-		_mgr.hide_window("UI-WIN-016")
-		GameState.change_to(GameState.State.GAMEPLAY_BIRD if GameState.is_bird_eye else GameState.State.GAMEPLAY_EGO)
-	))
+	_map_area_lbl = Label.new()
+	_map_area_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_map_area_lbl.add_theme_font_size_override("font_size", 16)
+	_map_area_lbl.add_theme_color_override("font_color", Color(0.95, 0.56, 0.18))
+	vb.add_child(_map_area_lbl)
+	_map_canvas = Control.new()
+	_map_canvas.custom_minimum_size = Vector2(760, 240)
+	_map_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_canvas.draw.connect(_on_map_canvas_draw)
+	vb.add_child(_map_canvas)
+	_map_legend_lbl = Label.new()
+	_map_legend_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_map_legend_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_map_legend_lbl.add_theme_font_size_override("font_size", 15)
+	vb.add_child(_map_legend_lbl)
+	_refresh_map_texts()
+	vb.add_child(_mk_btn("btn_close", _on_map_close_pressed))
+
+
+func _on_map_close_pressed() -> void:
+	_mgr.hide_window("UI-WIN-016")
+	GameState.change_to(GameState.State.GAMEPLAY_BIRD if GameState.is_bird_eye else GameState.State.GAMEPLAY_EGO)
+
+
+func update_live_map(player_pos: Vector3, player_yaw: float, lena_pos: Vector3, train_z: float, zombies: Array, goal_pos: Vector3, area_key: String = "") -> void:
+	_map_player_pos = player_pos
+	_map_player_yaw = player_yaw
+	_map_lena_pos = lena_pos
+	_map_train_z = train_z
+	_map_zombies = zombies.duplicate()
+	_map_goal_pos = goal_pos
+	_map_has_goal = is_finite(goal_pos.x) and is_finite(goal_pos.y) and is_finite(goal_pos.z) and goal_pos.length_squared() < 1e8
+	_map_area_key = area_key if not area_key.is_empty() else _infer_area_key(player_pos, train_z)
+	_refresh_compass_label()
+	_refresh_map_texts()
+
+
+func set_objective_beacon(pos: Vector3, label_text: String = "") -> void:
+	if _hud_beacon:
+		_hud_beacon.set_target(pos, label_text)
+
+
+func clear_objective_beacon() -> void:
+	if _hud_beacon:
+		_hud_beacon.clear_target()
+
+
+func get_objective_beacon() -> ObjectiveBeacon:
+	return _hud_beacon
+
+
+func _heading_from_yaw(yaw: float) -> String:
+	var keys: Array[String] = [
+		"hud_compass_n",
+		"hud_compass_ne",
+		"hud_compass_e",
+		"hud_compass_se",
+		"hud_compass_s",
+		"hud_compass_sw",
+		"hud_compass_w",
+		"hud_compass_nw",
+	]
+	var fallbacks: Array[String] = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
+	var fwd_x: float = -sin(yaw)
+	var fwd_z: float = -cos(yaw)
+	var deg: float = rad_to_deg(atan2(fwd_x, -fwd_z))
+	var idx: int = int(floor(fposmod(deg + 22.5, 360.0) / 45.0)) % 8
+	var k: String = keys[idx]
+	var translated: String = tr(k)
+	return translated if translated != k else fallbacks[idx]
+
+
+func _infer_area_key(pos: Vector3, train_z: float) -> String:
+	if pos.z > 165.0:
+		return "area_viaduct"
+	if pos.z > 65.0:
+		return "area_valley_town"
+	if pos.z > 18.0:
+		return "area_forest_approach"
+	if pos.z <= -39.5:
+		return "area_shaft"
+	if pos.z >= -1.5 and pos.z <= 7.0 and pos.x >= 1.9:
+		return "area_siding"
+	if absf(pos.x) < 1.85:
+		if pos.z >= train_z - 8.3 and pos.z < train_z - 3.8:
+			return "area_cab"
+		if pos.z >= train_z - 3.8 and pos.z <= train_z + 4.6:
+			return "area_wagon1"
+		if pos.z > train_z + 4.6 and pos.z <= train_z + 13.2:
+			return "area_wagon2"
+	return "area_tunnel"
+
+
+func _refresh_compass_label() -> void:
+	if _hud_compass_lbl == null:
+		return
+	var area_k: String = _map_area_key if not _map_area_key.is_empty() else _infer_area_key(_map_player_pos, _map_train_z)
+	_hud_compass_lbl.text = "%s  ·  %s" % [_heading_from_yaw(_map_player_yaw), tr(area_k)]
+
+
+func _refresh_map_texts() -> void:
+	if _map_area_lbl:
+		var area_k: String = _map_area_key if not _map_area_key.is_empty() else _infer_area_key(_map_player_pos, _map_train_z)
+		_map_area_lbl.text = "%s  ·  %s" % [_heading_from_yaw(_map_player_yaw), tr(area_k)]
+	if _map_legend_lbl:
+		_map_legend_lbl.text = "%s  ·  %s  ·  %s  ·  %s  ·  %s" % [
+			tr("map_legend_train"),
+			tr("map_legend_player"),
+			tr("map_legend_lena"),
+			tr("map_legend_zombie"),
+			tr("map_legend_goal"),
+		]
+	if _map_canvas:
+		_map_canvas.queue_redraw()
+
+
+func _world_to_map(world_pos: Vector3, canvas_size: Vector2) -> Vector2:
+	var z_left: float = 24.0
+	var z_right: float = -48.0
+	var x_top: float = -6.0
+	var x_bot: float = 7.0
+	var nx: float = clampf((z_left - world_pos.z) / (z_left - z_right), 0.02, 0.98)
+	var ny: float = clampf((world_pos.x - x_top) / (x_bot - x_top), 0.06, 0.94)
+	return Vector2(nx * canvas_size.x, ny * canvas_size.y)
+
+
+func _on_map_canvas_draw() -> void:
+	if _map_canvas == null:
+		return
+	var csize: Vector2 = _map_canvas.size
+	if csize.x <= 1.0 or csize.y <= 1.0:
+		csize = Vector2(760.0, 240.0)
+
+	# Tactical backdrop + border
+	_map_canvas.draw_rect(Rect2(Vector2.ZERO, csize), Color(0.05, 0.065, 0.085, 0.96), true)
+	_map_canvas.draw_rect(Rect2(Vector2.ZERO, csize), Color(0.26, 0.32, 0.40, 0.92), false, 1.5)
+
+	# Subtle 10m grid lines
+	for gz in [20.0, 10.0, 0.0, -10.0, -20.0, -30.0, -40.0]:
+		var gx: float = _world_to_map(Vector3(0.0, 0.0, gz), csize).x
+		_map_canvas.draw_line(Vector2(gx, 8.0), Vector2(gx, csize.y - 8.0), Color(0.14, 0.17, 0.22, 0.55), 1.0)
+
+	# Tunnel corridor + rear-right side passage (Z=+1.8..+6.6) + maintenance shaft geometry
+	var wall_top_l: Vector2 = _world_to_map(Vector3(-4.05, 0.0, 18.0), csize)
+	var wall_top_r: Vector2 = _world_to_map(Vector3(-4.05, 0.0, -39.5), csize)
+	var wall_bot_l: Vector2 = _world_to_map(Vector3(4.05, 0.0, 18.0), csize)
+	var wall_bot_s1: Vector2 = _world_to_map(Vector3(4.05, 0.0, 6.6), csize)
+	var wall_bot_s2: Vector2 = _world_to_map(Vector3(4.05, 0.0, 1.8), csize)
+	var wall_bot_r: Vector2 = _world_to_map(Vector3(4.05, 0.0, -39.5), csize)
+	var wall_col := Color(0.36, 0.42, 0.48, 0.85)
+	_map_canvas.draw_line(wall_top_l, wall_top_r, wall_col, 2.0)
+	_map_canvas.draw_line(wall_bot_l, wall_bot_s1, wall_col, 2.0)
+	_map_canvas.draw_line(wall_bot_s2, wall_bot_r, wall_col, 2.0)
+
+	# Side passage alcove (physically behind RearWagon after drive: Z=+1.8..+6.6)
+	var sp_tl: Vector2 = _world_to_map(Vector3(4.05, 0.0, 6.6), csize)
+	var sp_br: Vector2 = _world_to_map(Vector3(6.4, 0.0, 1.8), csize)
+	_map_canvas.draw_rect(Rect2(sp_tl, sp_br - sp_tl), Color(0.11, 0.14, 0.18, 0.85), true)
+	_map_canvas.draw_rect(Rect2(sp_tl, sp_br - sp_tl), wall_col, false, 1.5)
+
+	# Maintenance shaft chamber
+	var sh_tl: Vector2 = _world_to_map(Vector3(-2.0, 0.0, -39.5), csize)
+	var sh_br: Vector2 = _world_to_map(Vector3(2.0, 0.0, -47.0), csize)
+	_map_canvas.draw_rect(Rect2(sh_tl, sh_br - sh_tl), Color(0.10, 0.16, 0.22, 0.90), true)
+	_map_canvas.draw_rect(Rect2(sh_tl, sh_br - sh_tl), Color(0.45, 0.65, 0.82, 0.85), false, 1.5)
+
+	# Main track + rear-right siding track ((0, -0.5) -> (3.4, +3.8))
+	var tr_start: Vector2 = _world_to_map(Vector3(0.0, 0.0, 23.0), csize)
+	var tr_end: Vector2 = _world_to_map(Vector3(0.0, 0.0, -45.5), csize)
+	_map_canvas.draw_line(tr_start, tr_end, Color(0.32, 0.36, 0.42, 0.85), 3.0)
+	var sid_start: Vector2 = _world_to_map(Vector3(0.0, 0.0, -0.5), csize)
+	var sid_end: Vector2 = _world_to_map(Vector3(3.4, 0.0, 3.8), csize)
+	_map_canvas.draw_line(sid_start, sid_end, Color(0.45, 0.40, 0.32, 0.85), 2.5)
+
+	# Live widened RE 47 train position (W=+-1.76m, Cab -8.0..-3.8, Car1 -3.8..+4.6, Rear +4.6..+13.0)
+	var cab_tl: Vector2 = _world_to_map(Vector3(-1.76, 0.0, _map_train_z - 3.8), csize)
+	var cab_br: Vector2 = _world_to_map(Vector3(1.76, 0.0, _map_train_z - 8.0), csize)
+	var c1_tl: Vector2 = _world_to_map(Vector3(-1.76, 0.0, _map_train_z + 4.6), csize)
+	var c1_br: Vector2 = _world_to_map(Vector3(1.76, 0.0, _map_train_z - 3.8), csize)
+	var rc_tl: Vector2 = _world_to_map(Vector3(-1.76, 0.0, _map_train_z + 13.0), csize)
+	var rc_br: Vector2 = _world_to_map(Vector3(1.76, 0.0, _map_train_z + 4.6), csize)
+	_map_canvas.draw_rect(Rect2(rc_tl, rc_br - rc_tl), Color(0.18, 0.24, 0.32, 0.92), true)
+	_map_canvas.draw_rect(Rect2(rc_tl, rc_br - rc_tl), Color(0.42, 0.52, 0.64, 0.90), false, 1.2)
+	_map_canvas.draw_rect(Rect2(c1_tl, c1_br - c1_tl), Color(0.48, 0.16, 0.16, 0.95), true)
+	_map_canvas.draw_rect(Rect2(c1_tl, c1_br - c1_tl), Color(0.76, 0.34, 0.30, 0.95), false, 1.4)
+	_map_canvas.draw_rect(Rect2(cab_tl, cab_br - cab_tl), Color(0.58, 0.18, 0.18, 0.95), true)
+	_map_canvas.draw_rect(Rect2(cab_tl, cab_br - cab_tl), Color(0.86, 0.42, 0.36, 0.95), false, 1.5)
+
+	# Localized landmark labels synced with actual tunnel layout
+	var font: Font = _map_canvas.get_theme_default_font()
+	if font == null:
+		font = ThemeDB.fallback_font
+	if font:
+		var lbl_col := Color(0.70, 0.75, 0.80, 0.90)
+		_map_canvas.draw_string(font, _world_to_map(Vector3(-5.0, 0.0, 21.0), csize), tr("map_label_portal"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, lbl_col)
+		var train_lbl_pos: Vector2 = _world_to_map(Vector3(-3.3, 0.0, _map_train_z + 1.5), csize)
+		_map_canvas.draw_string(font, train_lbl_pos, tr("map_lbl_train"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.92, 0.88, 0.84, 0.95))
+		_map_canvas.draw_string(font, _world_to_map(Vector3(4.5, 0.0, -0.8), csize), tr("map_label_switch"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, lbl_col)
+		_map_canvas.draw_string(font, _world_to_map(Vector3(4.7, 0.0, 5.8), csize), tr("map_label_side"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, lbl_col)
+		_map_canvas.draw_string(font, _world_to_map(Vector3(-5.0, 0.0, -39.5), csize), tr("map_label_shaft"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, lbl_col)
+
+	var colorblind: bool = bool(Settings.get_value("colorblind_markers", false))
+
+	# Goal diamond
+	if _map_has_goal:
+		var gp: Vector2 = _world_to_map(_map_goal_pos, csize)
+		var goal_col: Color = Color(0.20, 0.86, 1.0, 0.98) if colorblind else Color(0.95, 0.56, 0.18, 0.98)
+		var g_pts := PackedVector2Array([
+			gp + Vector2(0.0, -8.5),
+			gp + Vector2(8.5, 0.0),
+			gp + Vector2(0.0, 8.5),
+			gp + Vector2(-8.5, 0.0),
+		])
+		_map_canvas.draw_colored_polygon(g_pts, goal_col)
+
+	# Zombie threat dots
+	var z_col: Color = Color(1.0, 0.62, 0.12, 0.98) if colorblind else Color(0.92, 0.26, 0.22, 0.95)
+	for z_item in _map_zombies:
+		var z_pos: Vector3 = Vector3.ZERO
+		var z_valid: bool = false
+		if z_item is Node3D:
+			var zn: Node3D = z_item as Node3D
+			if is_instance_valid(zn) and zn.visible:
+				if zn is ZombieController and (zn as ZombieController).state == ZombieController.ZState.DEAD:
+					continue
+				z_pos = zn.global_position
+				z_valid = true
+		elif z_item is Vector3:
+			z_pos = z_item as Vector3
+			z_valid = true
+		elif z_item is Dictionary:
+			var zd: Dictionary = z_item as Dictionary
+			if zd.has("pos"):
+				z_pos = zd["pos"]
+				z_valid = true
+			elif zd.has("position"):
+				z_pos = zd["position"]
+				z_valid = true
+		if z_valid:
+			var zp: Vector2 = _world_to_map(z_pos, csize)
+			if colorblind:
+				var tri := PackedVector2Array([
+					zp + Vector2(0.0, -6.5),
+					zp + Vector2(6.0, 5.0),
+					zp + Vector2(-6.0, 5.0),
+				])
+				_map_canvas.draw_colored_polygon(tri, z_col)
+			else:
+				_map_canvas.draw_circle(zp, 5.5, Color(0.04, 0.05, 0.07, 0.95))
+				_map_canvas.draw_circle(zp, 4.2, z_col)
+
+	# Lena companion dot
+	if is_finite(_map_lena_pos.x) and is_finite(_map_lena_pos.z) and _map_lena_pos.length_squared() < 1e8:
+		var lp: Vector2 = _world_to_map(_map_lena_pos, csize)
+		_map_canvas.draw_circle(lp, 6.0, Color(0.04, 0.05, 0.07, 0.95))
+		_map_canvas.draw_circle(lp, 4.5, Color(0.36, 0.80, 0.90, 0.98))
+
+	# Player position + live heading cone/arrow
+	var pp: Vector2 = _world_to_map(_map_player_pos, csize)
+	var fwd_wx: float = -sin(_map_player_yaw)
+	var fwd_wz: float = -cos(_map_player_yaw)
+	var map_dir: Vector2 = Vector2(-fwd_wz, fwd_wx)
+	if map_dir.length_squared() < 0.0001:
+		map_dir = Vector2(1.0, 0.0)
+	map_dir = map_dir.normalized()
+	var map_perp: Vector2 = Vector2(-map_dir.y, map_dir.x)
+	var p_arrow := PackedVector2Array([
+		pp + map_dir * 10.0,
+		pp - map_dir * 6.0 + map_perp * 6.0,
+		pp - map_dir * 3.0,
+		pp - map_dir * 6.0 - map_perp * 6.0,
+	])
+	_map_canvas.draw_circle(pp, 7.5, Color(0.04, 0.05, 0.07, 0.88))
+	_map_canvas.draw_colored_polygon(p_arrow, Color(0.98, 0.94, 0.82, 1.0))
 
 
 func _build_017_gameover() -> void:
@@ -912,19 +1328,32 @@ func _build_017_gameover() -> void:
 	_go_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_go_reason)
 	vb.add_child(_go_stats)
-	vb.add_child(_mk_btn("btn_load_checkpoint", func():
-		GameState.attempts += 1
-		var d := SaveSystem.load_game("autosave")
-		if d.is_empty():
-			_mgr.start_new_game("level_01")
-		else:
-			SceneLoader.load_level(String(d.get("level_id", "level_01")))
-	))
-	vb.add_child(_mk_btn("btn_restart_chapter", func():
-		GameState.attempts += 1
+	vb.add_child(_mk_btn("btn_load_checkpoint", _on_gameover_load_checkpoint_pressed))
+	vb.add_child(_mk_btn("btn_restart_chapter", _on_gameover_restart_pressed))
+	vb.add_child(_mk_btn("btn_main_menu", _on_return_main_menu_pressed))
+
+
+func _on_dlg_history_toggled() -> void:
+	if _dlg_history_panel != null:
+		_dlg_history_panel.visible = not _dlg_history_panel.visible
+
+
+func _on_gameover_load_checkpoint_pressed() -> void:
+	GameState.attempts += 1
+	var d: Dictionary = SaveSystem.load_game("autosave")
+	if d.is_empty():
 		_mgr.start_new_game("level_01")
-	))
-	vb.add_child(_mk_btn("btn_main_menu", func(): _mgr.return_to_main_menu()))
+	else:
+		SceneLoader.load_level(String(d.get("level_id", "level_01")))
+
+
+func _on_gameover_restart_pressed() -> void:
+	GameState.attempts += 1
+	_mgr.start_new_game("level_01")
+
+
+func _on_return_main_menu_pressed() -> void:
+	_mgr.return_to_main_menu()
 
 
 func _build_018_level_complete() -> void:
@@ -940,12 +1369,9 @@ func _build_018_level_complete() -> void:
 	saved_l.add_theme_color_override("font_color", Color(0.76, 0.36, 0.20))
 	_reg_txt(saved_l, "lvl_complete_saved")
 	vb.add_child(saved_l)
-	vb.add_child(_mk_btn("menu_chapters", func():
-		_rebuild_chapters()
-		_mgr.push_window("UI-WIN-004")
-	))
-	vb.add_child(_mk_btn("menu_credits", func(): _mgr.push_window("UI-WIN-020")))
-	vb.add_child(_mk_btn("btn_main_menu", func(): _mgr.return_to_main_menu()))
+	vb.add_child(_mk_btn("menu_chapters", _on_menu_chapters_pressed))
+	vb.add_child(_mk_btn("menu_credits", _on_push_window.bind("UI-WIN-020")))
+	vb.add_child(_mk_btn("btn_main_menu", _on_return_main_menu_pressed))
 
 
 func _build_019_confirm() -> void:
@@ -1113,14 +1539,16 @@ func refresh_roster(roster: Array) -> void:
 			b.text = "%s — %s" % [tr(String(entry.get("name_key", ""))), tr("char_locked_l1") if locked else tr(String(entry.get("role_key", "")))]
 			b.disabled = locked
 			var idx := int(entry.get("index", 0))
-			b.pressed.connect(func():
-				var sw := _mgr.get_tree().get_first_node_in_group("character_switch") as CharacterSwitchManager
-				if sw:
-					sw.switch_to_index(idx)
-				_mgr.hide_window("UI-WIN-011")
-			)
+			b.pressed.connect(_on_roster_switch_pressed.bind(idx))
 			row.add_child(b)
 			_roster_list_box.add_child(row)
+
+
+func _on_roster_switch_pressed(idx: int) -> void:
+	var sw: CharacterSwitchManager = _mgr.get_tree().get_first_node_in_group("character_switch") as CharacterSwitchManager
+	if sw != null:
+		sw.switch_to_index(idx)
+	_mgr.hide_window("UI-WIN-011")
 
 
 func refresh_inventory(items: Dictionary) -> void:
@@ -1172,16 +1600,22 @@ func show_dialogue(speaker: String, text_key: String, options: Array, history: A
 			var b := Button.new()
 			b.text = tr(String(opt.get("label_key", "btn_ok")))
 			var cb: Callable = opt.get("callback", Callable())
-			b.pressed.connect(func():
-				AudioManager.play_ui("ui_click")
-				EventBus.dialogue_closed.emit()
-				if cb.is_valid():
-					cb.call()
-			)
+			b.pressed.connect(_on_dialogue_option_pressed.bind(cb))
 			_dlg_opts.add_child(b)
 		if options.is_empty():
-			var ok_b := _mk_btn("btn_ok", func(): EventBus.dialogue_closed.emit())
+			var ok_b := _mk_btn("btn_ok", _on_dialogue_close_pressed)
 			_dlg_opts.add_child(ok_b)
+
+
+func _on_dialogue_option_pressed(cb: Callable) -> void:
+	AudioManager.play_ui("ui_click")
+	EventBus.dialogue_closed.emit()
+	if cb.is_valid():
+		cb.call()
+
+
+func _on_dialogue_close_pressed() -> void:
+	EventBus.dialogue_closed.emit()
 
 
 func show_tutorial(text_key: String) -> void:

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/components/interactable.gd" id="1_ic"]
 [ext_resource type="PackedScene" path="res://assets/models/prp/ast_prp_tuer_seite.glb" id="2_mesh"]
+[ext_resource type="Script" path="res://scripts/components/door_controller.gd" id="3_dc"]
 
 [sub_resource type="BoxShape3D" id="box_door"]
 size = Vector3(1.02, 2.08, 0.10)
@@ -10,6 +11,7 @@ size = Vector3(1.02, 2.08, 0.10)
 size = Vector3(1.25, 2.15, 0.90)
 
 [node name="DoorSide" type="Node3D"]
+script = ExtResource("3_dc")
 
 [node name="Hinge" type="Node3D" parent="."]
 

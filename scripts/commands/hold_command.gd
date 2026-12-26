@@ -8,7 +8,12 @@ func _init(p_actor: Node) -> void:
 
 
 func execute(_delta: float) -> bool:
-	if actor and actor.has_method("hold_position"):
+	if cancelled:
+		return true
+	if not is_instance_valid(actor):
+		finished.emit(false)
+		return true
+	if actor.has_method("hold_position"):
 		actor.call("hold_position")
 	finished.emit(true)
 	return true

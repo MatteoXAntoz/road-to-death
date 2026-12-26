@@ -17,6 +17,7 @@ var nav_agent: NavigationAgent3D
 var anim_driver: AnimationDriver
 var _patrol_idx: int = 0
 var _stagger_timer: float = 0.0
+var _stagger_pulse_timer: float = 0.0
 var _stagger_vel: Vector3 = Vector3.ZERO
 var _attack_cooldown: float = 0.0
 var _groan_timer: float = 3.5
@@ -31,12 +32,18 @@ func _ready() -> void:
 	collision_mask = PhysicsLayers.MASK_SOLID_ACTORS | PhysicsLayers.MASK_PLAYER
 	nav_agent = get_node_or_null("NavigationAgent3D") as NavigationAgent3D
 	anim_driver = get_node_or_null("AnimationDriver") as AnimationDriver
-	EventBus.noise_made.connect(_on_noise_made)
+	if not EventBus.noise_made.is_connected(_on_noise_made):
+		EventBus.noise_made.connect(_on_noise_made)
 	if initial_trapped:
 		state = ZState.TRAPPED
 	elif not patrol_points.is_empty():
 		state = ZState.PATROL
 	_ai_tick_timer = randf_range(0.0, 0.25)
+
+
+func _exit_tree() -> void:
+	if EventBus.noise_made.is_connected(_on_noise_made):
+		EventBus.noise_made.disconnect(_on_noise_made)
 
 
 func set_trapped(trapped: bool) -> void:
@@ -61,7 +68,13 @@ func apply_stagger(push_vel: Vector3, duration: float = 1.65) -> void:
 		return
 	state = ZState.STAGGERED
 	_stagger_timer = duration
-	_stagger_vel = push_vel
+	_stagger_pulse_timer = 0.20
+	var horiz: Vector3 = Vector3(push_vel.x, 0.0, push_vel.z)
+	if horiz.length() < 0.1:
+		horiz = global_transform.basis.z * 3.8
+	_stagger_vel = horiz * 1.35
+	if is_on_floor():
+		velocity.y = 2.1
 	AudioManager.play_sfx_3d("sfx_zombie_snarl", global_position, -2.0, randf_range(0.9, 1.1))
 
 
@@ -76,7 +89,7 @@ func _on_noise_made(world_pos: Vector3, radius: float, _source_id: String) -> vo
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
-	else:
+	elif velocity.y < 0.0:
 		velocity.y = 0.0
 
 	if not _active_for_ai or state == ZState.DEAD:
@@ -94,14 +107,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		if anim_driver:
-			anim_driver.update_locomotion(delta, 0.0, true, false)
+			anim_driver.play_pound_door(delta)
 		return
 
 	if state == ZState.STAGGERED:
 		_stagger_timer -= delta
 		velocity.x = _stagger_vel.x
 		velocity.z = _stagger_vel.z
-		_stagger_vel = _stagger_vel.lerp(Vector3.ZERO, delta * 5.0)
+		if _stagger_pulse_timer > 0.0:
+			_stagger_pulse_timer -= delta
+		else:
+			_stagger_vel = _stagger_vel.lerp(Vector3.ZERO, delta * 6.5)
 		move_and_slide()
 		if anim_driver:
 			anim_driver.update_locomotion(delta, 0.0, true, true)
@@ -114,14 +130,14 @@ func _physics_process(delta: float) -> void:
 		_ai_tick_timer = 0.16  # Staggered AI updates (SYS-024)
 		_evaluate_sensors()
 
-	var spd := zombie_data.move_speed if zombie_data else 2.2
+	var spd: float = zombie_data.move_speed if zombie_data else 2.2
 	match state:
 		ZState.IDLE:
 			velocity.x = lerpf(velocity.x, 0.0, delta * 8.0)
 			velocity.z = lerpf(velocity.z, 0.0, delta * 8.0)
 		ZState.PATROL:
 			if not patrol_points.is_empty():
-				var dest := patrol_points[_patrol_idx]
+				var dest: Vector3 = patrol_points[_patrol_idx]
 				if global_position.distance_to(dest) < 0.8:
 					_patrol_idx = (_patrol_idx + 1) % patrol_points.size()
 				else:
@@ -133,7 +149,7 @@ func _physics_process(delta: float) -> void:
 				_steer_toward(investigate_pos, spd * 0.82, delta)
 		ZState.CHASE:
 			if is_instance_valid(target_actor):
-				var dist := global_position.distance_to(target_actor.global_position)
+				var dist: float = global_position.distance_to(target_actor.global_position)
 				if dist < 1.45:
 					_try_attack_actor(target_actor)
 					velocity.x = 0.0
@@ -143,17 +159,45 @@ func _physics_process(delta: float) -> void:
 			else:
 				state = ZState.PATROL
 		ZState.ATTACK_BARRICADE:
-			if target_barricade and not target_barricade.is_broken:
+			velocity.x = 0.0
+			velocity.z = 0.0
+			if is_instance_valid(target_barricade) and target_barricade.is_locked and not target_barricade.is_broken:
+				var bar_parent: Node3D = target_barricade.get_parent() as Node3D
+				if is_instance_valid(bar_parent):
+					var to_bar: Vector3 = bar_parent.global_position - global_position
+					to_bar.y = 0.0
+					if to_bar.length() > 0.05:
+						var dir: Vector3 = to_bar.normalized()
+						rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), delta * 8.0)
 				if _attack_cooldown <= 0.0:
 					_attack_cooldown = 1.35
 					target_barricade.take_damage(zombie_data.barricade_damage if zombie_data else 10.0)
 			else:
 				target_barricade = null
-				state = ZState.CHASE
+				state = ZState.CHASE if is_instance_valid(target_actor) else ZState.PATROL
 
 	move_and_slide()
+	if state == ZState.CHASE:
+		_check_chase_barricade_collision()
 	if anim_driver:
-		anim_driver.update_locomotion(delta, Vector2(velocity.x, velocity.z).length(), true, false)
+		if state == ZState.ATTACK_BARRICADE:
+			anim_driver.play_pound_door(delta)
+		else:
+			anim_driver.update_locomotion(delta, Vector2(velocity.x, velocity.z).length(), true, false)
+
+
+func _check_chase_barricade_collision() -> void:
+	for i: int in range(get_slide_collision_count()):
+		var col: KinematicCollision3D = get_slide_collision(i)
+		var collider: Node = col.get_collider() as Node
+		if collider != null and collider.is_in_group("barricade"):
+			var bc: BarricadeComponent = collider.get_node_or_null("BarricadeComponent") as BarricadeComponent
+			if is_instance_valid(bc) and bc.is_locked and not bc.is_broken:
+				target_barricade = bc
+				state = ZState.ATTACK_BARRICADE
+				velocity.x = 0.0
+				velocity.z = 0.0
+				return
 
 
 func _evaluate_sensors() -> void:

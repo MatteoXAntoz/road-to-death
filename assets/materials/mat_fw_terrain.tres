@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/vfx/firewatch_terrain.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/grass_sun_color = Color(0.62, 0.52, 0.20, 1)
+shader_parameter/grass_forest_color = Color(0.14, 0.29, 0.20, 1)
+shader_parameter/cliff_warm_color = Color(0.50, 0.34, 0.24, 1)
+shader_parameter/cliff_cool_color = Color(0.16, 0.25, 0.33, 1)
+shader_parameter/trackbed_color = Color(0.24, 0.22, 0.20, 1)
+shader_parameter/shadow_tint = Color(0.10, 0.24, 0.33, 1)
+shader_parameter/rim_sun_color = Color(1.0, 0.70, 0.34, 1)
